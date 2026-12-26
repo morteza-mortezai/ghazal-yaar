@@ -995,6 +995,7 @@
   "Unable to continue": "Tidak dapat melanjutkan",
   "Unable to refresh products. Check the server connection and try again.": "Tidak dapat memperbarui item. Periksa koneksi server dan coba lagi.",
   "Unassigned": "Belum ditetapkan",
+  "Uncategorised": "Uncategorised",
   "Undo": "Urungkan",
   "Unknown": "Tidak diketahui",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "Buka kunci lagi setelah terhubung atau minta manajer menyambungkan kembali ponsel ini. Pesanan Anda tersimpan.",
@@ -1095,6 +1096,9 @@
   "order": "pesanan",
   "orders": "pesanan",
   "person": "orang",
+  "people": "orang",
+  "guest": "Tamu",
+  "guests": "Tamu",
   "pick at least {0}": "pilih minimal {0}",
   "pick one": "pilih satu",
   "ready to send": "siap dikirim",
@@ -1309,6 +1313,5 @@
   "Custom wording": "Kata-kata khusus",
   "Standard wording": "Kata-kata standar",
   "Managed by your shop. Saved wording works offline.": "Dikelola oleh toko Anda. Kata-kata yang disimpan berfungsi secara offline.",
-  "Uses the standard app language.": "Menggunakan bahasa aplikasi standar.",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "Menggunakan bahasa aplikasi standar."
 }

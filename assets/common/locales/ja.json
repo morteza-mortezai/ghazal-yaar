@@ -995,6 +995,7 @@
   "Unable to continue": "続行できません",
   "Unable to refresh products. Check the server connection and try again.": "商品を更新できません。サーバー接続を確認して再試行してください。",
   "Unassigned": "未割り当て",
+  "Uncategorised": "Uncategorised",
   "Undo": "元に戻す",
   "Unknown": "不明",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "接続後に再度ロックを解除するか、管理者にこのスマートフォンを再接続してもらってください。注文は保存されています。",
@@ -1095,6 +1096,9 @@
   "order": "件の注文",
   "orders": "件の注文",
   "person": "名",
+  "people": "名",
+  "guest": "お客様",
+  "guests": "お客様",
   "pick at least {0}": "{0}個以上選択",
   "pick one": "1つ選択",
   "ready to send": "送信できます",
@@ -1309,6 +1313,5 @@
   "Custom wording": "カスタム文言",
   "Standard wording": "標準文言",
   "Managed by your shop. Saved wording works offline.": "あなたのお店が管理しています。保存した文言はオフラインでも使えます。",
-  "Uses the standard app language.": "標準アプリ言語を使用します。",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "標準アプリ言語を使用します。"
 }

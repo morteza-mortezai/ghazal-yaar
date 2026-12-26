@@ -995,6 +995,7 @@
   "Unable to continue": "आगे नहीं बढ़ सके",
   "Unable to refresh products. Check the server connection and try again.": "उत्पाद रीफ़्रेश नहीं कर सके। सर्वर कनेक्शन जाँचकर फिर कोशिश करें।",
   "Unassigned": "किसी को नहीं सौंपा",
+  "Uncategorised": "Uncategorised",
   "Undo": "पूर्ववत करें",
   "Unknown": "अज्ञात",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "जुड़ने पर फिर अनलॉक करें या मैनेजर से फोन फिर जोड़ने को कहें। आपके ऑर्डर सहेजे हैं।",
@@ -1095,6 +1096,9 @@
   "order": "ऑर्डर",
   "orders": "ऑर्डर",
   "person": "व्यक्ति",
+  "people": "लोग",
+  "guest": "मेहमान",
+  "guests": "मेहमान",
   "pick at least {0}": "कम से कम {0} चुनें",
   "pick one": "एक चुनें",
   "ready to send": "भेजने के लिए तैयार",
@@ -1309,6 +1313,5 @@
   "Custom wording": "कस्टम वर्डिंग",
   "Standard wording": "मानक शब्दांकन",
   "Managed by your shop. Saved wording works offline.": "आपकी दुकान द्वारा प्रबंधित किया जाता है। सहेजा गया शब्द ऑफ़लाइन काम करता है।",
-  "Uses the standard app language.": "मानक ऐप भाषा का उपयोग करता है।",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "मानक ऐप भाषा का उपयोग करता है।"
 }

@@ -995,6 +995,7 @@
   "Unable to continue": "无法继续",
   "Unable to refresh products. Check the server connection and try again.": "无法刷新商品。请检查服务器连接后重试。",
   "Unassigned": "未分配",
+  "Uncategorised": "Uncategorised",
   "Undo": "撤销",
   "Unknown": "未知",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "连接后请再次解锁，或让经理重新连接这部手机。您的订单已保存。",
@@ -1095,6 +1096,9 @@
   "order": "个订单",
   "orders": "个订单",
   "person": "人",
+  "people": "人",
+  "guest": "客人",
+  "guests": "客人",
   "pick at least {0}": "至少选择 {0} 项",
   "pick one": "选择一项",
   "ready to send": "可以发送",
@@ -1309,6 +1313,5 @@
   "Custom wording": "自定义措辞",
   "Standard wording": "标准措辞",
   "Managed by your shop. Saved wording works offline.": "由您的商店管理。保存的措辞可以离线使用。",
-  "Uses the standard app language.": "使用标准应用程序语言。",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "使用标准应用程序语言。"
 }

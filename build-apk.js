@@ -47,6 +47,7 @@ function run(command, cwd = __dirname) {
  * that toolchain installed; it just could not run this file.
  */
 const isWindows = process.platform === 'win32';
+const pathDelimiter = path.delimiter;
 const npm = isWindows ? 'npm.cmd' : 'npm';
 const npx = isWindows ? 'npx.cmd' : 'npx';
 /* `.\` matters: cmd.exe on a machine with NoDefaultCurrentDirectoryInExePath
@@ -61,7 +62,7 @@ if (!javaHome) {
 }
 
 process.env.JAVA_HOME = javaHome;
-process.env.PATH = `${path.join(javaHome, 'bin')};${process.env.PATH}`;
+process.env.PATH = `${path.join(javaHome, 'bin')}${pathDelimiter}${process.env.PATH}`;
 console.log(`Using JDK: ${javaHome}`);
 
 /*
@@ -86,21 +87,52 @@ if (!looksLikeSdk(process.env.ANDROID_HOME) && !looksLikeSdk(process.env.ANDROID
 
   const localSdk = path.join(__dirname, '.android-build-tools', 'android-sdk');
   const legacyLocalSdk = path.resolve(__dirname, '..', 'apk-converter', '.android-build-tools', 'android-sdk');
+  const studioSdk = path.join(os.homedir(), 'Android', 'Sdk');
   const defaultSdk = path.join('C:\\Users', os.userInfo().username, 'AppData', 'Local', 'Android', 'Sdk');
-  const sdk = fs.existsSync(localSdk)
-    ? localSdk
-    : fs.existsSync(defaultSdk)
-      ? defaultSdk
-      : fs.existsSync(legacyLocalSdk)
-        ? legacyLocalSdk
-        : null;
+  const candidates = [localSdk, studioSdk, defaultSdk, legacyLocalSdk];
+  const sdk = candidates.find((dir) => looksLikeSdk(dir)) || null;
 
   if (sdk) {
     process.env.ANDROID_HOME = sdk;
     process.env.ANDROID_SDK_ROOT = sdk;
-    process.env.PATH = `${path.join(sdk, 'platform-tools')};${path.join(sdk, 'cmdline-tools', 'latest', 'bin')};${process.env.PATH}`;
+    process.env.PATH = [
+      path.join(sdk, 'platform-tools'),
+      path.join(sdk, 'cmdline-tools', 'latest', 'bin'),
+      process.env.PATH
+    ].join(pathDelimiter);
     console.log(`Using Android SDK: ${sdk}`);
   }
+}
+
+const androidDir = path.join(__dirname, 'android');
+const sdkRoot = looksLikeSdk(process.env.ANDROID_HOME)
+  ? process.env.ANDROID_HOME
+  : looksLikeSdk(process.env.ANDROID_SDK_ROOT)
+    ? process.env.ANDROID_SDK_ROOT
+    : null;
+
+if (!sdkRoot) {
+  console.error(`
+Android SDK not found. Gradle needs platform 36 and build-tools (see android/variables.gradle).
+
+Install Android Studio (SDK usually at ~/Android/Sdk), or command-line tools:
+
+  mkdir -p ~/Android/Sdk/cmdline-tools
+  # unpack Google's "commandlinetools-linux-*" into cmdline-tools/latest/
+  yes | ~/Android/Sdk/cmdline-tools/latest/bin/sdkmanager \\
+    "platform-tools" "platforms;android-36" "build-tools;34.0.0"
+
+Then export ANDROID_HOME=~/Android/Sdk and re-run, or place the SDK under:
+
+  ${path.join(__dirname, '.android-build-tools', 'android-sdk')}
+`);
+  process.exit(1);
+}
+
+const localPropertiesPath = path.join(androidDir, 'local.properties');
+const sdkDirLine = `sdk.dir=${sdkRoot.replace(/\\/g, '\\\\')}\n`;
+if (!fs.existsSync(localPropertiesPath) || fs.readFileSync(localPropertiesPath, 'utf8') !== sdkDirLine) {
+  fs.writeFileSync(localPropertiesPath, sdkDirLine, 'utf8');
 }
 
 const isRelease = process.argv.includes('--release');
@@ -108,7 +140,6 @@ const gradleTask = isRelease ? 'assembleRelease' : 'assembleDebug';
 const apkRelativePath = isRelease
   ? path.join('app', 'build', 'outputs', 'apk', 'release', 'app-release.apk')
   : path.join('app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk');
-const androidDir = path.join(__dirname, 'android');
 
 console.log(`\nBuilding Captain ${isRelease ? 'release' : 'debug'} APK...`);
 run(`${npm} run build`);

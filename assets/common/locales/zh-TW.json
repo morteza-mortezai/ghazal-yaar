@@ -995,6 +995,7 @@
   "Unable to continue": "無法繼續",
   "Unable to refresh products. Check the server connection and try again.": "無法重新整理商品。請檢查伺服器連線後再試一次。",
   "Unassigned": "未分配",
+  "Uncategorised": "Uncategorised",
   "Undo": "復原",
   "Unknown": "未知",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "連線後請再次解鎖，或讓經理重新連線這部手機。您的訂單已儲存。",
@@ -1095,6 +1096,9 @@
   "order": "個訂單",
   "orders": "個訂單",
   "person": "人",
+  "people": "人",
+  "guest": "客人",
+  "guests": "客人",
   "pick at least {0}": "至少選擇 {0} 項",
   "pick one": "選擇一項",
   "ready to send": "可以傳送",
@@ -1309,6 +1313,5 @@
   "Custom wording": "自定義詞彙",
   "Standard wording": "標準文字",
   "Managed by your shop. Saved wording works offline.": "由您的商店管理。保存的詞彙可離線使用。",
-  "Uses the standard app language.": "使用標準應用程式語言。",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "使用標準應用程式語言。"
 }

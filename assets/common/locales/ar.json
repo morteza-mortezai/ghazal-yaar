@@ -995,6 +995,7 @@
   "Unable to continue": "تعذرت المتابعة",
   "Unable to refresh products. Check the server connection and try again.": "تعذر تحديث الأصناف. تحقق من الاتصال بالخادم وحاول مجددًا.",
   "Unassigned": "غير معيّن",
+  "Uncategorised": "Uncategorised",
   "Undo": "تراجع",
   "Unknown": "غير معروف",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "افتح القفل مجددًا بعد الاتصال أو اطلب من مديرك إعادة توصيل هذا الهاتف. طلباتك محفوظة.",
@@ -1095,6 +1096,9 @@
   "order": "طلب",
   "orders": "طلبات",
   "person": "شخص",
+  "people": "أشخاص",
+  "guest": "ضيف",
+  "guests": "الضيوف",
   "pick at least {0}": "اختر {0} على الأقل",
   "pick one": "اختر واحدًا",
   "ready to send": "جاهز للإرسال",
@@ -1309,6 +1313,5 @@
   "Custom wording": "صياغة مخصصة",
   "Standard wording": "صياغة قياسية",
   "Managed by your shop. Saved wording works offline.": "تدار من قبل متجرك. الصياغة المحفوظة تعمل دون اتصال بالإنترنت.",
-  "Uses the standard app language.": "يستخدم لغة التطبيق القياسية.",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "يستخدم لغة التطبيق القياسية."
 }

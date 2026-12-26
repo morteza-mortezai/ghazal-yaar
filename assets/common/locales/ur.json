@@ -995,6 +995,7 @@
   "Unable to continue": "جاری نہیں رکھا جاسکتا",
   "Unable to refresh products. Check the server connection and try again.": "اشیا تازہ نہیں ہوسکیں۔ سرور کا کنکشن چیک کرکے دوبارہ کوشش کریں۔",
   "Unassigned": "غیر تفویض شدہ",
+  "Uncategorised": "Uncategorised",
   "Undo": "واپس کریں",
   "Unknown": "نامعلوم",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "منسلک ہونے پر دوبارہ ان لاک کریں یا مینیجر سے اس فون کو دوبارہ منسلک کرنے کو کہیں۔ آپ کے آرڈرز محفوظ ہیں۔",
@@ -1095,6 +1096,9 @@
   "order": "آرڈر",
   "orders": "آرڈرز",
   "person": "فرد",
+  "people": "افراد",
+  "guest": "مہمان",
+  "guests": "مہمان",
   "pick at least {0}": "کم از کم {0} منتخب کریں",
   "pick one": "ایک منتخب کریں",
   "ready to send": "بھیجنے کے لیے تیار",
@@ -1309,6 +1313,5 @@
   "Custom wording": "اپنی مرضی کے الفاظ",
   "Standard wording": "معیاری الفاظ",
   "Managed by your shop. Saved wording works offline.": "آپ کی دکان کے ذریعہ منظم محفوظ الفاظ آف لائن کام کرتے ہیں۔",
-  "Uses the standard app language.": "معیاری ایپ زبان استعمال کرتا ہے۔",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "معیاری ایپ زبان استعمال کرتا ہے۔"
 }

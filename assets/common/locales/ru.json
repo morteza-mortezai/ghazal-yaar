@@ -995,6 +995,7 @@
   "Unable to continue": "Невозможно продолжить",
   "Unable to refresh products. Check the server connection and try again.": "Не удалось обновить товары. Проверьте подключение к серверу и повторите попытку.",
   "Unassigned": "Не назначено",
+  "Uncategorised": "Uncategorised",
   "Undo": "Отменить",
   "Unknown": "Неизвестно",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "Разблокируйте после подключения или попросите менеджера подключить телефон заново. Заказы сохранены.",
@@ -1095,6 +1096,9 @@
   "order": "заказ",
   "orders": "заказы",
   "person": "гость",
+  "people": "гости",
+  "guest": "Гость",
+  "guests": "Гости",
   "pick at least {0}": "выберите не менее {0}",
   "pick one": "выберите один",
   "ready to send": "готово к отправке",
@@ -1309,6 +1313,5 @@
   "Custom wording": "Настраиваемая формулировка",
   "Standard wording": "Стандартная формулировка",
   "Managed by your shop. Saved wording works offline.": "Управляется вашим магазином. Сохраненная редакция работает в автономном режиме.",
-  "Uses the standard app language.": "Использует стандартный язык приложения.",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "Использует стандартный язык приложения."
 }

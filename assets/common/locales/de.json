@@ -995,6 +995,7 @@
   "Unable to continue": "Fortfahren nicht möglich",
   "Unable to refresh products. Check the server connection and try again.": "Produkte konnten nicht aktualisiert werden. Serververbindung prüfen und erneut versuchen.",
   "Unassigned": "Nicht zugewiesen",
+  "Uncategorised": "Uncategorised",
   "Undo": "Rückgängig",
   "Unknown": "Unbekannt",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "Bei Verbindung erneut entsperren oder Leitung um Neuverbindung bitten. Bestellungen sind gespeichert.",
@@ -1095,6 +1096,9 @@
   "order": "Bestellung",
   "orders": "Bestellungen",
   "person": "Person",
+  "people": "Personen",
+  "guest": "Gast",
+  "guests": "Gäste",
   "pick at least {0}": "mindestens {0} wählen",
   "pick one": "eins wählen",
   "ready to send": "bereit zum Senden",
@@ -1309,6 +1313,5 @@
   "Custom wording": "Benutzerdefinierter Wortlaut",
   "Standard wording": "Standardformulierung",
   "Managed by your shop. Saved wording works offline.": "Wird von Ihrem Shop verwaltet. Gespeicherte Formulierungen funktionieren offline.",
-  "Uses the standard app language.": "Verwendet die Standard-App-Sprache.",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "Verwendet die Standard-App-Sprache."
 }

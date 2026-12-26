@@ -995,6 +995,7 @@
   "Unable to continue": "આગળ વધી શકાતું નથી",
   "Unable to refresh products. Check the server connection and try again.": "ઉત્પાદનો રિફ્રેશ થઈ શકતાં નથી. સર્વર જોડાણ તપાસીને ફરી પ્રયાસ કરો.",
   "Unassigned": "સોંપેલું નથી",
+  "Uncategorised": "Uncategorised",
   "Undo": "પૂર્વવત્ કરો",
   "Unknown": "અજાણ્યું",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "જોડાય ત્યારે ફરી અનલૉક કરો અથવા મેનેજરને આ ફોન ફરી જોડવા કહો. તમારા ઓર્ડર સાચવેલા છે.",
@@ -1095,6 +1096,9 @@
   "order": "ઓર્ડર",
   "orders": "ઓર્ડર",
   "person": "વ્યક્તિ",
+  "people": "લોકો",
+  "guest": "મહેમાન",
+  "guests": "મહેમાનો",
   "pick at least {0}": "ઓછામાં ઓછાં {0} પસંદ કરો",
   "pick one": "એક પસંદ કરો",
   "ready to send": "મોકલવા તૈયાર",
@@ -1309,6 +1313,5 @@
   "Custom wording": "કસ્ટમ શબ્દો",
   "Standard wording": "માનક શબ્દસમૂહ",
   "Managed by your shop. Saved wording works offline.": "તમારી દુકાન દ્વારા સંચાલિત. સાચવેલ શબ્દસમૂહ ઑફલાઇન કાર્ય કરે",
-  "Uses the standard app language.": "પ્રમાણભૂત એપ્લિકેશન ભાષાનો ઉપયોગ કરે છે.",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "પ્રમાણભૂત એપ્લિકેશન ભાષાનો ઉપયોગ કરે છે."
 }

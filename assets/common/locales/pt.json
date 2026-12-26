@@ -995,6 +995,7 @@
   "Unable to continue": "Não é possível continuar",
   "Unable to refresh products. Check the server connection and try again.": "Não é possível atualizar produtos. Verifique a ligação ao servidor e tente novamente.",
   "Unassigned": "Por atribuir",
+  "Uncategorised": "Uncategorised",
   "Undo": "Desfazer",
   "Unknown": "Desconhecido",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "Desbloqueie quando ligado ou peça ao responsável para voltar a ligar o telefone. Os pedidos estão guardados.",
@@ -1095,6 +1096,9 @@
   "order": "pedido",
   "orders": "pedidos",
   "person": "pessoa",
+  "people": "pessoas",
+  "guest": "Pessoa",
+  "guests": "Pessoas",
   "pick at least {0}": "escolha pelo menos {0}",
   "pick one": "escolha um",
   "ready to send": "pronto a enviar",
@@ -1309,6 +1313,5 @@
   "Custom wording": "Redação personalizada",
   "Standard wording": "Redação padrão",
   "Managed by your shop. Saved wording works offline.": "Gerenciado por sua loja. O texto salvo funciona offline.",
-  "Uses the standard app language.": "Usa o idioma padrão do aplicativo.",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "Usa o idioma padrão do aplicativo."
 }

@@ -995,6 +995,7 @@
   "Unable to continue": "Impossible de continuer",
   "Unable to refresh products. Check the server connection and try again.": "Actualisation des produits impossible. Vérifiez la connexion au serveur et réessayez.",
   "Unassigned": "Non attribué",
+  "Uncategorised": "Uncategorised",
   "Undo": "Annuler",
   "Unknown": "Inconnu",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "Déverrouillez une fois connecté ou demandez au responsable de reconnecter ce téléphone. Vos commandes sont enregistrées.",
@@ -1095,6 +1096,9 @@
   "order": "commande",
   "orders": "commandes",
   "person": "personne",
+  "people": "personnes",
+  "guest": "Convive",
+  "guests": "Couverts",
   "pick at least {0}": "choisissez au moins {0}",
   "pick one": "choisissez-en un",
   "ready to send": "prêt à envoyer",
@@ -1309,6 +1313,5 @@
   "Custom wording": "Libellé personnalisé",
   "Standard wording": "Libellé standard",
   "Managed by your shop. Saved wording works offline.": "Géré par votre boutique. Le libellé enregistré fonctionne hors connexion.",
-  "Uses the standard app language.": "Utilise le langage standard de l'application.",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "Utilise le langage standard de l'application."
 }

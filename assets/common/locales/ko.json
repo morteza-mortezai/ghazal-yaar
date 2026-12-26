@@ -995,6 +995,7 @@
   "Unable to continue": "계속할 수 없습니다",
   "Unable to refresh products. Check the server connection and try again.": "상품을 새로고침할 수 없습니다. 서버 연결을 확인한 뒤 다시 시도하세요.",
   "Unassigned": "미배정",
+  "Uncategorised": "Uncategorised",
   "Undo": "실행 취소",
   "Unknown": "알 수 없음",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "연결 후 다시 잠금을 해제하거나 관리자에게 이 휴대전화의 재연결을 요청하세요. 주문은 저장되어 있습니다.",
@@ -1095,6 +1096,9 @@
   "order": "건의 주문",
   "orders": "건의 주문",
   "person": "명",
+  "people": "명",
+  "guest": "손님",
+  "guests": "손님",
   "pick at least {0}": "최소 {0}개 선택",
   "pick one": "하나 선택",
   "ready to send": "전송 준비됨",
@@ -1309,6 +1313,5 @@
   "Custom wording": "맞춤 문구",
   "Standard wording": "표준 문구",
   "Managed by your shop. Saved wording works offline.": "매장에서 관리합니다.저장된 문구는 오프라인에서도 작동합니다.",
-  "Uses the standard app language.": "표준 앱 언어를 사용합니다.",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "표준 앱 언어를 사용합니다."
 }

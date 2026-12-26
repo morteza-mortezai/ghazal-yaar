@@ -995,6 +995,7 @@
   "Unable to continue": "Không thể tiếp tục",
   "Unable to refresh products. Check the server connection and try again.": "Không thể làm mới sản phẩm. Kiểm tra kết nối máy chủ rồi thử lại.",
   "Unassigned": "Chưa gán",
+  "Uncategorised": "Uncategorised",
   "Undo": "Hoàn tác",
   "Unknown": "Không rõ",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "Mở khóa lại khi có kết nối hoặc nhờ quản lý kết nối lại điện thoại. Các đơn hàng đã được lưu.",
@@ -1095,6 +1096,9 @@
   "order": "đơn hàng",
   "orders": "đơn hàng",
   "person": "khách",
+  "people": "khách",
+  "guest": "Khách",
+  "guests": "Khách",
   "pick at least {0}": "chọn ít nhất {0}",
   "pick one": "chọn một",
   "ready to send": "sẵn sàng gửi",
@@ -1309,6 +1313,5 @@
   "Custom wording": "Từ ngữ tùy chỉnh",
   "Standard wording": "Từ ngữ tiêu chuẩn",
   "Managed by your shop. Saved wording works offline.": "Được quản lý bởi cửa hàng của bạn. Từ ngữ đã lưu hoạt động ngoại tuyến.",
-  "Uses the standard app language.": "Sử dụng ngôn ngữ ứng dụng tiêu chuẩn.",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "Sử dụng ngôn ngữ ứng dụng tiêu chuẩn."
 }

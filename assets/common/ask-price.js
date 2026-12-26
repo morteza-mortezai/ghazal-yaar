@@ -24,6 +24,36 @@
 
   let asking = null;
   let quickTax = null;
+
+  function persianPriceUi() {
+    return (
+      root.GhazalFormat?.persianUi?.() ||
+      /^fa/i.test(root.document?.documentElement?.lang || '')
+    );
+  }
+
+  function priceSignLabel() {
+    if (persianPriceUi()) {
+      return root.GhazalFormat?.CURRENCY_ADAPTER?.displayLabel || 'تومان';
+    }
+    return root.CaptainMoney?.current?.().currencySymbol || '₹';
+  }
+
+  /** Rupee prefix in LTR; تومان suffix when Persian UI (matches CaptainMoney display). */
+  function syncPriceField() {
+    const field = document.getElementById('ask-price-field');
+    const sign = document.getElementById('ask-price-sign');
+    const input = document.getElementById('ask-price-input');
+    if (!field || !sign || !input) return;
+
+    const fa = persianPriceUi();
+    sign.textContent = priceSignLabel();
+    sign.translate = !fa;
+    field.classList.toggle('is-suffix-unit', fa);
+    if (fa) field.append(input, sign);
+    else field.append(sign, input);
+  }
+
   function taxPreview() {
     const box = document.getElementById('ask-price-tax');
     if (!box) return;
@@ -75,7 +105,8 @@
         min-height: 56px;
       }
       #ask-price-field:focus-within { border-color: #2563eb; }
-      #ask-price-sign { font-size: 20px; font-weight: 700; color: #64748b; }
+      #ask-price-sign { font-size: 20px; font-weight: 700; color: #64748b; flex-shrink: 0; }
+      #ask-price-field.is-suffix-unit #ask-price-sign { font-size: 15px; font-weight: 600; }
       #ask-price-input {
         flex: 1 1 auto; min-width: 0; border: 0; outline: none;
         /* 18px or larger, or iOS zooms the whole page on focus and the waiter
@@ -237,6 +268,7 @@
        the second must not inherit the first's furniture. */
     const sign = document.getElementById('ask-price-sign');
     if (sign) sign.style.display = '';
+    syncPriceField();
     input.setAttribute('inputmode', 'decimal');
     input.setAttribute('aria-label', 'Price per item');
     document.getElementById('ask-price-why').textContent = 'Enter the price per item before adding it to the order.';

@@ -995,6 +995,7 @@
   "Unable to continue": "కొనసాగించలేకపోయింది",
   "Unable to refresh products. Check the server connection and try again.": "ఉత్పత్తులు రిఫ్రెష్ చేయలేకపోయింది. సర్వర్ కనెక్షన్ తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
   "Unassigned": "కేటాయించలేదు",
+  "Uncategorised": "Uncategorised",
   "Undo": "చర్యరద్దు చేయి",
   "Unknown": "తెలియదు",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "కనెక్ట్ అయినప్పుడు మళ్లీ అన్‌లాక్ చేయండి లేదా ఈ ఫోన్‌ను మళ్లీ కనెక్ట్ చేయమని మేనేజర్‌ను అడగండి. మీ ఆర్డర్లు భద్రంగా ఉన్నాయి.",
@@ -1095,6 +1096,9 @@
   "order": "ఆర్డర్",
   "orders": "ఆర్డర్లు",
   "person": "వ్యక్తి",
+  "people": "వ్యక్తులు",
+  "guest": "అతిథి",
+  "guests": "అతిథులు",
   "pick at least {0}": "కనీసం {0} ఎంచుకోండి",
   "pick one": "ఒకటి ఎంచుకోండి",
   "ready to send": "పంపడానికి సిద్ధం",
@@ -1309,6 +1313,5 @@
   "Custom wording": "అనుకూల పదాలు",
   "Standard wording": "ప్రామాణిక పదాలు",
   "Managed by your shop. Saved wording works offline.": "మీ షాప్ చేత నిర్వహించబడుతుంది. సేవ్ చేసిన పదాలు ఆఫ్లైన్లో పనిచేస్తాయి.",
-  "Uses the standard app language.": "ప్రామాణిక అనువర్తన భాషను ఉపయోగిస్తుంది.",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "ప్రామాణిక అనువర్తన భాషను ఉపయోగిస్తుంది."
 }

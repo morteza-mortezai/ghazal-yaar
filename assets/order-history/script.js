@@ -747,6 +747,7 @@ function restoreTableFilterState() {
 // Render orders
 function renderOrders() {
     const safe = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const t = value => window.I18N?.t(value) || value;
     const container = document.getElementById('orders-list');
     const emptyState = document.getElementById('empty-state');
 
@@ -800,14 +801,14 @@ function renderOrders() {
                     </span>
                 </div>
                 <div class="order-status">
-                    <span class="status-badge status-${safe(order.status)}">${safe(order.status)}</span>
+                    <span class="status-badge status-${safe(order.status)}">${safe(orderStatusLabel(order.status))}</span>
                 </div>
             </div>
             <div class="order-details">
                 <div class="order-meta">
                     <span class="order-time">
                         <i class="fas fa-clock"></i>
-                        ${formatDateTime(order.created_at || order.created_date)}
+                        <time translate="no">${safe(formatDateTime(order.created_at || order.created_date))}</time>
                     </span>
                     <span class="order-total">
                         ${CaptainMoney.html(order.total_amount)}
@@ -820,7 +821,7 @@ function renderOrders() {
                     ${(order.items || []).length > 2 ? `... +${(order.items || []).length - 2} more` : ''}
                 </div>
             </div>
-            <span class="history-view-label"><span>View order</span><span aria-hidden="true"> →</span></span>
+            <span class="history-view-label"><span>${safe(t('View order'))}</span><span class="history-view-arrow" aria-hidden="true">→</span></span>
             </button>
             ${location.pathname.endsWith('/order-history.html') || order.status === 'cancelled' || order.status === 'completed' ? '' : `
         <button type="button" class="history-more-button" data-history-more="${safe(order._id)}" aria-label="More options" aria-haspopup="dialog"><span aria-hidden="true">•••</span></button><div class="order-actions" hidden>
@@ -917,7 +918,7 @@ function viewOrderDetails(orderId) {
     const detailsHtml = `
       <section class="history-detail-context"><h2 translate="no">#${safe(order.order_id || order._id)}</h2>
         <p><span>Table</span> <bdi>${safe(order.table_number)}</bdi> · <span>${safe(order.dine_type || 'Dine-in')}</span> · <span>Guests</span> <bdi>${safe(order.person_count || 1)}</bdi></p>
-        <p><span>${safe(order.status)}</span> · <time translate="no">${safe(formatDateTime(order.created_at || order.created_date))}</time></p>
+        <p><span>${safe(orderStatusLabel(order.status))}</span> · <time translate="no">${safe(formatDateTime(order.created_at || order.created_date))}</time></p>
         ${order.customer_name ? `<p translate="no">${safe(order.customer_name)}</p>` : ''}
       </section>
       ${window.ServiceRounds && Array.isArray(order.kitchen_rounds) ? ServiceRounds.render(order) : `<section class="history-detail-items">${(order.items || []).map(item => `<div class="${struck(item,order).trim()}"><span><strong translate="no">${safe(item.name)}</strong>${item.note || item.notes ? `<small translate="no">${safe(item.note || item.notes)}</small>` : ''}</span><span translate="no">× ${safe(item.quantity)}</span><span>${CaptainMoney.html(item.price)}</span></div>`).join('')}</section>`}
@@ -2409,6 +2410,13 @@ function clearNewItems() {
 }
 
 // Utility functions
+function orderStatusLabel(status) {
+    const raw = String(status ?? '').trim();
+    if (!raw) return '';
+    const key = raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase();
+    return window.I18N?.t(key) || key;
+}
+
 function formatDateTime(dateString) {
     if (window.GhazalDate?.formatDateTime) return window.GhazalDate.formatDateTime(dateString);
     const raw = dateString?.$date ?? dateString;

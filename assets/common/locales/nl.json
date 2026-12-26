@@ -995,6 +995,7 @@
   "Unable to continue": "Kan niet doorgaan",
   "Unable to refresh products. Check the server connection and try again.": "Producten vernieuwen mislukt. Controleer de serververbinding en probeer opnieuw.",
   "Unassigned": "Niet toegewezen",
+  "Uncategorised": "Uncategorised",
   "Undo": "Ongedaan maken",
   "Unknown": "Onbekend",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "Ontgrendel na verbinden of laat de leidinggevende de telefoon opnieuw verbinden. Uw bestellingen zijn opgeslagen.",
@@ -1095,6 +1096,9 @@
   "order": "bestelling",
   "orders": "bestellingen",
   "person": "persoon",
+  "people": "personen",
+  "guest": "Gast",
+  "guests": "Gasten",
   "pick at least {0}": "kies minstens {0}",
   "pick one": "kies één",
   "ready to send": "klaar om te versturen",
@@ -1309,6 +1313,5 @@
   "Custom wording": "Aangepaste formulering",
   "Standard wording": "Standaardformulering",
   "Managed by your shop. Saved wording works offline.": "Beheerd door je winkel. Opgeslagen tekst werkt offline.",
-  "Uses the standard app language.": "Maakt gebruik van de standaardtaal van de app.",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "Maakt gebruik van de standaardtaal van de app."
 }

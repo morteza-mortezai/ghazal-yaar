@@ -995,6 +995,7 @@
   "Unable to continue": "Devam edilemiyor",
   "Unable to refresh products. Check the server connection and try again.": "Ürünler yenilenemiyor. Sunucu bağlantısını kontrol edip yeniden deneyin.",
   "Unassigned": "Atanmamış",
+  "Uncategorised": "Uncategorised",
   "Undo": "Geri al",
   "Unknown": "Bilinmiyor",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "Bağlantı kurulduğunda yeniden kilidi açın veya yöneticinizden bu telefonu yeniden bağlamasını isteyin. Siparişleriniz kaydedildi.",
@@ -1095,6 +1096,9 @@
   "order": "sipariş",
   "orders": "siparişler",
   "person": "kişi",
+  "people": "kişiler",
+  "guest": "Misafir",
+  "guests": "Misafirler",
   "pick at least {0}": "en az {0} seçin",
   "pick one": "birini seçin",
   "ready to send": "gönderilmeye hazır",
@@ -1309,6 +1313,5 @@
   "Custom wording": "Özel ifadeler",
   "Standard wording": "Standart ifadeler",
   "Managed by your shop. Saved wording works offline.": "Mağazanız tarafından yönetiliyor. Kaydedilen ifadeler çevrimdışı çalışır.",
-  "Uses the standard app language.": "Standart uygulama dilini kullanır.",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "Standart uygulama dilini kullanır."
 }

@@ -995,6 +995,7 @@
   "Unable to continue": "अगाडि बढ्न सकिएन",
   "Unable to refresh products. Check the server connection and try again.": "उत्पादन ताजा गर्न सकिएन। सर्भर जडान जाँचेर फेरि प्रयास गर्नुहोस्।",
   "Unassigned": "नतोकिएको",
+  "Uncategorised": "Uncategorised",
   "Undo": "पहिलेको अवस्थामा फर्काउनुहोस्",
   "Unknown": "अज्ञात",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "जोडिएपछि फेरि अनलक गर्नुहोस् वा प्रबन्धकलाई फोन फेरि जोड्न भन्नुहोस्। अर्डर सुरक्षित छन्।",
@@ -1095,6 +1096,9 @@
   "order": "अर्डर",
   "orders": "अर्डरहरू",
   "person": "व्यक्ति",
+  "people": "व्यक्तिहरू",
+  "guest": "अतिथि",
+  "guests": "अतिथिहरू",
   "pick at least {0}": "कम्तीमा {0} छान्नुहोस्",
   "pick one": "एउटा छान्नुहोस्",
   "ready to send": "पठाउन तयार",
@@ -1309,6 +1313,5 @@
   "Custom wording": "अनुकूलित शब्दावली",
   "Standard wording": "मानक शब्दावली",
   "Managed by your shop. Saved wording works offline.": "तपाईंको पसलद्वारा व्यवस्थापन गरिन्छ। सुरक्षित गरिएको शब्दावली अफलाइन पनि काम गर्छ।",
-  "Uses the standard app language.": "एपको मानक भाषा प्रयोग गर्छ।",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "एपको मानक भाषा प्रयोग गर्छ।"
 }

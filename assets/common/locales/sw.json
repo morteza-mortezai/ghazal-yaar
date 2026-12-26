@@ -995,6 +995,7 @@
   "Unable to continue": "Haiwezi kuendelea",
   "Unable to refresh products. Check the server connection and try again.": "Haiwezi kuonyesha bidhaa upya. Angalia muunganisho wa seva kisha ujaribu tena.",
   "Unassigned": "Haijagawiwa",
+  "Uncategorised": "Uncategorised",
   "Undo": "Tendua",
   "Unknown": "Haijulikani",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "Fungua tena ukiunganishwa au mwombe meneja aunganishe simu hii tena. Maagizo yako yamehifadhiwa.",
@@ -1095,6 +1096,9 @@
   "order": "agizo",
   "orders": "maagizo",
   "person": "mtu",
+  "people": "watu",
+  "guest": "Mgeni",
+  "guests": "Wageni",
   "pick at least {0}": "chagua angalau {0}",
   "pick one": "chagua moja",
   "ready to send": "tayari kutumwa",
@@ -1309,6 +1313,5 @@
   "Custom wording": "Maneno maalum",
   "Standard wording": "Maneno ya kawaida",
   "Managed by your shop. Saved wording works offline.": "Inasimamiwa na duka lako. Maneno iliyohifadhiwa inafanya kazi nje",
-  "Uses the standard app language.": "Inatumia lugha ya kawaida ya programu.",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "Inatumia lugha ya kawaida ya programu."
 }

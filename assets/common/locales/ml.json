@@ -995,6 +995,7 @@
   "Unable to continue": "തുടരാനാകുന്നില്ല",
   "Unable to refresh products. Check the server connection and try again.": "ഉൽപ്പന്നങ്ങൾ പുതുക്കാനാകുന്നില്ല. സർവർ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
   "Unassigned": "ആർക്കും നൽകിയിട്ടില്ല",
+  "Uncategorised": "Uncategorised",
   "Undo": "പഴയപടിയാക്കുക",
   "Unknown": "അറിയില്ല",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "ബന്ധിപ്പിച്ചശേഷം വീണ്ടും അൺലോക്ക് ചെയ്യുക അല്ലെങ്കിൽ ഫോൺ വീണ്ടും ബന്ധിപ്പിക്കാൻ മാനേജരോട് പറയുക. നിങ്ങളുടെ ഓർഡറുകൾ സൂക്ഷിച്ചിട്ടുണ്ട്.",
@@ -1095,6 +1096,9 @@
   "order": "ഓർഡർ",
   "orders": "ഓർഡറുകൾ",
   "person": "ആൾ",
+  "people": "ആളുകൾ",
+  "guest": "അതിഥി",
+  "guests": "അതിഥികൾ",
   "pick at least {0}": "കുറഞ്ഞത് {0} തിരഞ്ഞെടുക്കുക",
   "pick one": "ഒന്ന് തിരഞ്ഞെടുക്കുക",
   "ready to send": "അയയ്ക്കാൻ തയ്യാർ",
@@ -1309,6 +1313,5 @@
   "Custom wording": "ഇഷ്ടാനുസൃത പദങ്ങൾ",
   "Standard wording": "സ്റ്റാൻഡേർഡ് പദങ്ങൾ",
   "Managed by your shop. Saved wording works offline.": "നിങ്ങളുടെ ഷോപ്പ് കൈകാര്യം ചെയ്യുന്നു. സംരക്ഷിച്ച പദങ്ങൾ ഓഫ്ലൈനിൽ പ്രവർത്തിക്കുന്നു.",
-  "Uses the standard app language.": "സ്റ്റാൻഡേർഡ് അപ്ലിക്കേഷൻ ഭാഷ ഉപയോഗിക്കുന്നു.",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "സ്റ്റാൻഡേർഡ് അപ്ലിക്കേഷൻ ഭാഷ ഉപയോഗിക്കുന്നു."
 }

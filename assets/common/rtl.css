@@ -61,7 +61,7 @@ html[dir="rtl"] .auth-header .setup-settings {
 
 html[dir="rtl"] .connection-navigation .setup-back > span[aria-hidden="true"],
 html[dir="rtl"] #connection-orders > span[aria-hidden="true"],
-html[dir="rtl"] .bill-head .back-link {
+html[dir="rtl"] .back-link {
   display: inline-block;
   transform: scaleX(-1);
 }
@@ -129,6 +129,25 @@ html[dir="rtl"] .kot-sliding-panel {
   box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
 }
 
-html[dir="rtl"] .order-workspace .order-action-arrow {
+html[dir="rtl"] .order-workspace .order-action-arrow,
+html[dir="rtl"] .history-view-arrow,
+html[dir="rtl"] .history-action-arrow {
   transform: scaleX(-1);
+}
+
+html[dir="rtl"] .status-badge {
+  text-transform: none;
+}
+
+html[dir="rtl"] .order-time time {
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] #ask-price-field {
+  direction: rtl;
+}
+
+html[dir="rtl"] #ask-price-tax strong {
+  direction: ltr;
+  unicode-bidi: isolate;
 }

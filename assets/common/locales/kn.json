@@ -995,6 +995,7 @@
   "Unable to continue": "ಮುಂದುವರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ",
   "Unable to refresh products. Check the server connection and try again.": "ಉತ್ಪನ್ನಗಳನ್ನು ನವೀಕರಿಸಲಾಗಲಿಲ್ಲ. ಸರ್ವರ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "Unassigned": "ಯಾರಿಗೂ ಹಂಚಿಲ್ಲ",
+  "Uncategorised": "Uncategorised",
   "Undo": "ಹಿಂದಿನ ಸ್ಥಿತಿಗೆ ಮರಳಿಸಿ",
   "Unknown": "ತಿಳಿದಿಲ್ಲ",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "ಸಂಪರ್ಕವಾದಾಗ ಮತ್ತೆ ಅನ್‌ಲಾಕ್ ಮಾಡಿ ಅಥವಾ ಫೋನ್ ಮತ್ತೆ ಸಂಪರ್ಕಿಸಲು ಮ್ಯಾನೇಜರ್‌ಗೆ ಹೇಳಿ. ನಿಮ್ಮ ಆರ್ಡರ್‌ಗಳು ಉಳಿದಿವೆ.",
@@ -1095,6 +1096,9 @@
   "order": "ಆರ್ಡರ್",
   "orders": "ಆರ್ಡರ್‌ಗಳು",
   "person": "ವ್ಯಕ್ತಿ",
+  "people": "ವ್ಯಕ್ತಿಗಳು",
+  "guest": "ಅತಿಥಿ",
+  "guests": "ಅತಿಥಿಗಳು",
   "pick at least {0}": "ಕನಿಷ್ಠ {0} ಆಯ್ಕೆಮಾಡಿ",
   "pick one": "ಒಂದನ್ನು ಆಯ್ಕೆಮಾಡಿ",
   "ready to send": "ಕಳುಹಿಸಲು ಸಿದ್ಧ",
@@ -1309,6 +1313,5 @@
   "Custom wording": "ಕಸ್ಟಮ್ ಮಾತುಗಳು",
   "Standard wording": "ಸ್ಟ್ಯಾಂಡರ್ಡ್ ಪದಗಳು",
   "Managed by your shop. Saved wording works offline.": "ನಿಮ್ಮ ಅಂಗಡಿಯಿಂದ ನಿರ್ವಹಿಸಲ್ಪಡುತ್ತದೆ. ಉಳಿಸಿದ ಮಾತುಗಳು ಆಫ್ಲೈನ್ನಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ.",
-  "Uses the standard app language.": "ಪ್ರಮಾಣಿತ ಅಪ್ಲಿಕೇಶನ್ ಭಾಷೆಯನ್ನು ಬಳಸುತ್ತದೆ.",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "ಪ್ರಮಾಣಿತ ಅಪ್ಲಿಕೇಶನ್ ಭಾಷೆಯನ್ನು ಬಳಸುತ್ತದೆ."
 }

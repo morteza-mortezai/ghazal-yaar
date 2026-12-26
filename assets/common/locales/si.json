@@ -995,6 +995,7 @@
   "Unable to continue": "ඉදිරියට යා නොහැක",
   "Unable to refresh products. Check the server connection and try again.": "නිෂ්පාදන යාවත්කාලීන කළ නොහැක. සේවාදායක සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
   "Unassigned": "පවරා නැත",
+  "Uncategorised": "Uncategorised",
   "Undo": "අහෝසි කරන්න",
   "Unknown": "නොදනී",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "සම්බන්ධ වූ විට නැවත අගුල අරින්න හෝ දුරකථනය නැවත සම්බන්ධ කරන ලෙස කළමනාකරුට කියන්න. ඇණවුම් සුරැකී ඇත.",
@@ -1095,6 +1096,9 @@
   "order": "ඇණවුම",
   "orders": "ඇණවුම්",
   "person": "පුද්ගලයා",
+  "people": "පුද්ගලයින්",
+  "guest": "අමුත්තා",
+  "guests": "අමුත්තන්",
   "pick at least {0}": "අවම වශයෙන් {0}ක් තෝරන්න",
   "pick one": "එකක් තෝරන්න",
   "ready to send": "යැවීමට සූදානම්",
@@ -1309,6 +1313,5 @@
   "Custom wording": "අභිරුචි වචන",
   "Standard wording": "සම්මත වචන",
   "Managed by your shop. Saved wording works offline.": "ඔබේ වෙළඳසැල විසින් කළමනාකරණය කරනු ලැබේ. සුරකින වචන නොබැඳි ක්රියා කරයි.",
-  "Uses the standard app language.": "සම්මත යෙදුම් භාෂාව භාවිතා කරයි.",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "සම්මත යෙදුම් භාෂාව භාවිතා කරයි."
 }

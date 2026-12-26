@@ -995,6 +995,7 @@
   "Unable to continue": "ดำเนินการต่อไม่ได้",
   "Unable to refresh products. Check the server connection and try again.": "รีเฟรชสินค้าไม่ได้ ตรวจสอบการเชื่อมต่อเซิร์ฟเวอร์แล้วลองอีกครั้ง",
   "Unassigned": "ยังไม่กำหนด",
+  "Uncategorised": "Uncategorised",
   "Undo": "เลิกทำ",
   "Unknown": "ไม่ทราบ",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "ปลดล็อกอีกครั้งเมื่อเชื่อมต่อ หรือขอให้ผู้จัดการเชื่อมต่อโทรศัพท์ใหม่ ออเดอร์บันทึกไว้แล้ว",
@@ -1095,6 +1096,9 @@
   "order": "ออเดอร์",
   "orders": "ออเดอร์",
   "person": "คน",
+  "people": "คน",
+  "guest": "ลูกค้า",
+  "guests": "จำนวนลูกค้า",
   "pick at least {0}": "เลือกอย่างน้อย {0}",
   "pick one": "เลือกหนึ่งรายการ",
   "ready to send": "พร้อมส่ง",
@@ -1309,6 +1313,5 @@
   "Custom wording": "คำที่กำหนดเอง",
   "Standard wording": "คำมาตรฐาน",
   "Managed by your shop. Saved wording works offline.": "จัดการโดยร้านค้าของคุณคำที่บันทึกไว้ทำงานแบบออฟไลน์",
-  "Uses the standard app language.": "ใช้ภาษาแอพมาตรฐาน",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "ใช้ภาษาแอพมาตรฐาน"
 }

@@ -995,6 +995,7 @@
   "Unable to continue": "पुढे जाता येत नाही",
   "Unable to refresh products. Check the server connection and try again.": "उत्पादने रिफ्रेश करता येत नाहीत. सर्व्हर जोडणी तपासून पुन्हा प्रयत्न करा.",
   "Unassigned": "नेमलेले नाही",
+  "Uncategorised": "Uncategorised",
   "Undo": "पूर्ववत करा",
   "Unknown": "अज्ञात",
   "Unlock again when connected, or ask your manager to reconnect this phone. Your orders are saved.": "जोडल्यावर पुन्हा अनलॉक करा किंवा व्यवस्थापकांना हा फोन पुन्हा जोडायला सांगा. तुमच्या ऑर्डर जतन आहेत.",
@@ -1095,6 +1096,9 @@
   "order": "ऑर्डर",
   "orders": "ऑर्डर",
   "person": "व्यक्ती",
+  "people": "व्यक्ती",
+  "guest": "पाहुणा",
+  "guests": "पाहुणे",
   "pick at least {0}": "किमान {0} निवडा",
   "pick one": "एक निवडा",
   "ready to send": "पाठवण्यासाठी तयार",
@@ -1309,6 +1313,5 @@
   "Custom wording": "सानुकूल शब्",
   "Standard wording": "मानक शब्द",
   "Managed by your shop. Saved wording works offline.": "आपल्या दुकानाने व्यवस्थापित जतन केलेले शब्द ऑफलाइ",
-  "Uses the standard app language.": "मानक अॅप भाषा वापरते.",
-  "Uncategorised": "Uncategorised"
+  "Uses the standard app language.": "मानक अॅप भाषा वापरते."
 }
