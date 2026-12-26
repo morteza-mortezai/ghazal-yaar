@@ -49,8 +49,13 @@ html[dir="rtl"] .paper-menu-picker [data-results] button {
   text-align: start;
 }
 
-html[dir="rtl"] .setup-settings {
+html[dir="rtl"] .auth-header .setup-language {
   margin-inline-start: auto;
+  margin-left: 0;
+}
+
+html[dir="rtl"] .auth-header .setup-settings {
+  margin-inline-start: 0;
   margin-left: 0;
 }
 

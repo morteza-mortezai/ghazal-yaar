@@ -35,13 +35,22 @@
 }
 
 .auth-header {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) minmax(76px, 100px) 44px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
-.auth-header .setup-language {
-  margin: 0;
+.auth-header .brand-circle {
+  flex: 0 0 40px;
+}
+.auth-header .brand-text {
+  flex: 1 1 auto;
   min-width: 0;
+}
+.auth-header .setup-language {
+  flex: 0 1 100px;
+  min-width: 76px;
+  margin-inline-start: auto;
 }
 .auth-header .setup-language select {
   width: 100%;
@@ -49,6 +58,7 @@
   padding-inline: 6px;
 }
 .auth-header .setup-settings {
+  flex: 0 0 44px;
   margin: 0;
 }
 #connection-addresses .ui-field {

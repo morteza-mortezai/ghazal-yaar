@@ -67,7 +67,6 @@ const extra = {
   Share: 'سهم',
   Shared: 'مشترک',
   Shellfish: 'صدف',
-  Signed: 'واردشده',
   Selling: 'فروش',
   'One more': 'یک مورد دیگر',
   'Only in the shop': 'فقط در فروشگاه',
@@ -85,7 +84,10 @@ function gloss(text) {
   let out = applyGlossary(text);
   const pairs = Object.entries(allTerms).sort((a, b) => b[0].length - a[0].length);
   for (const [from, to] of pairs) {
-    const re = new RegExp(from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+    const re = new RegExp(
+      `\\b${from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`,
+      'gi',
+    );
     out = out.replace(re, to);
   }
   return out.replace(/\u064A/g, '\u06CC').replace(/\u0643/g, '\u06A9');

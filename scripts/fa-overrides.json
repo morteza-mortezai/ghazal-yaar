@@ -190,5 +190,12 @@
   "Sign in with your account": "ورود با حساب خود",
   "Sign in with your password.": "با رمز عبور وارد شوید.",
   "Select your till, then enter the manager’s pairing code.": "صندوق را انتخاب کنید، سپس کد جفت‌سازی مدیر را وارد کنید.",
-  "· Update required for pairing": "· برای جفت‌سازی به‌روزرسانی لازم است"
+  "· Update required for pairing": "· برای جفت‌سازی به‌روزرسانی لازم است",
+  "SHOP": "فروشگاه",
+  "Username / Email": "نام کاربری / ایمیل",
+  "Keep me signed in": "ورود من را به خاطر بسپار",
+  "Use a PIN": "استفاده از پین",
+  "Use a PIN (optional)": "استفاده از پین (اختیاری)",
+  "Use a PIN on this phone (optional)": "استفاده از پین روی این گوشی (اختیاری)",
+  "Signed in": "وارد شده"
 }
