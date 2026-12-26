@@ -27,7 +27,7 @@
     const label=node(doc,'span','pc-method-label');label.append(node(doc,'span','',method.label));
     if(method.description)label.append(node(doc,'small','pc-method-description',method.description));
     const arrow=node(doc,'span','pc-method-arrow');arrow.setAttribute('aria-hidden','true');arrow.append(icon(doc,'arrow'));
-    button.replaceChildren(tile,label,arrow);button.classList.add('pc-method');button.dataset.posnicConnection='method';
+    button.replaceChildren(tile,label,arrow);button.classList.add('pc-method');button.dataset.posnicConnection='method';button.setAttribute('translate','no');
     // Existing click listeners and form semantics stay owned by the host app.
     return button;
   }
@@ -43,7 +43,7 @@
   function renderWelcome(container,{logo,onContinue,...options}) {
     if(typeof onContinue!=='function')throw new TypeError('onContinue is required');
     const content=model.welcome(options),doc=container.ownerDocument;
-    const wrapper=node(doc,'div','pc-welcome');wrapper.dataset.posnicConnection='welcome';
+    const wrapper=node(doc,'div','pc-welcome');wrapper.dataset.posnicConnection='welcome';wrapper.setAttribute('translate','no');
     const brand=node(doc,'div','pc-welcome-brand'),name=node(doc,'div');
     name.append(node(doc,'strong','',content.name),node(doc,'small','',content.subtitle));brand.append(image(doc,logo,42),name);
     const art=node(doc,'div','pc-welcome-art');art.setAttribute('aria-hidden','true');

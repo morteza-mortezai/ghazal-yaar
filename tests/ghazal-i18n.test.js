@@ -40,6 +40,78 @@ test('Ghazal defaults to Persian fa-IR without English fallback', () => {
   assert.ok(context.I18N.missingKeys().includes('Completely unknown sentence'));
 });
 
+test('translate=no keeps connection-setup copy out of the Persian missing-key walker', () => {
+  const context = contextWithGhazal();
+  const storage = new Map();
+  context.localStorage = {
+    getItem: (k) => storage.get(k),
+    setItem: (k, v) => storage.set(k, v),
+  };
+  function text(value) {
+    return { nodeType: 3, nodeValue: value, parentElement: null };
+  }
+  function element() {
+    const node = {
+      nodeType: 1,
+      attributes: {},
+      childNodes: [],
+      hasAttribute(name) {
+        return Object.prototype.hasOwnProperty.call(this.attributes, name);
+      },
+      getAttribute(name) {
+        return this.attributes[name];
+      },
+      setAttribute(name, value) {
+        this.attributes[name] = value;
+      },
+      append(child) {
+        child.parentElement = this;
+        this.childNodes.push(child);
+      },
+      querySelectorAll() {
+        return [];
+      },
+      closest() {
+        for (let cursor = this; cursor; cursor = cursor.parentElement) {
+          if (cursor.hasAttribute?.('translate') && cursor.getAttribute('translate') === 'no') return cursor;
+        }
+        return null;
+      },
+    };
+    return node;
+  }
+  context.NodeFilter = { SHOW_TEXT: 4 };
+  context.document = {
+    documentElement: { lang: '', dir: '', dataset: {} },
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    addEventListener: () => {},
+    hidden: false,
+    createTreeWalker(root) {
+      const queue = [...(root.childNodes || [])];
+      return {
+        nextNode() {
+          const node = queue.shift();
+          if (node?.childNodes?.length) queue.unshift(...node.childNodes);
+          return node || null;
+        },
+      };
+    },
+  };
+  context.I18N.register('fa', { 'Find your shop': 'فروشگاه خود را پیدا کنید' });
+  context.I18N.use('fa', { remember: false });
+  const translated = context.I18N.t('Find your shop');
+  const bare = text(translated);
+  context.I18N.apply(bare);
+  assert.equal(bare.nodeValue, translated);
+  const wrapper = element();
+  wrapper.setAttribute('translate', 'no');
+  const kept = text(translated);
+  wrapper.append(kept);
+  context.I18N.apply(wrapper);
+  assert.equal(kept.nodeValue, translated);
+});
+
 test('Persian-only mode exposes a single language in the picker list', () => {
   const context = contextWithGhazal();
   assert.equal(context.GHAZAL_APP.PERSIAN_ONLY, true);

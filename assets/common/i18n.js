@@ -96,30 +96,87 @@
   function skipped(node) {
     return !!(node.nodeType === 1 ? node : node.parentElement)?.closest?.(SKIP);
   }
+  /** True when the string is an English catalog key for the active locale (not rendered output). */
+  function isCatalogKey(source) {
+    const text = normalize(source);
+    if (!text) return false;
+    const words = packs[current] || {};
+    if (Object.prototype.hasOwnProperty.call(words, text)) return true;
+    for (const entry of patterns[current] || []) {
+      if (entry.re.test(text)) return true;
+    }
+    if (text.includes(' · ')) return text.split(' · ').every(part => isCatalogKey(part));
+    const counted = text.match(/^(\d+(?:\.\d+)?)\s+(.+)$/);
+    if (counted) return isCatalogKey(counted[2]);
+    return false;
+  }
+  function renderFromKey(source, key, result) {
+    return result === key ? source : source.replace(source.trim(), result);
+  }
   function translateText(node) {
     if (skipped(node)) return;
     let saved = originals.get(node);
-    // A renderer can reuse a node for a different status or count.
-    if (!saved || node.nodeValue !== saved.rendered) saved = { source: node.nodeValue };
-    const text = normalize(saved.source);
-    const result = t(text);
-    saved.rendered = result === text ? saved.source : saved.source.replace(saved.source.trim(), result);
+    const live = node.nodeValue;
+    if (saved?.foreign) {
+      if (live === saved.rendered || live === saved.source) return;
+      saved = null;
+    }
+    if (saved?.key && live === saved.rendered) {
+      const result = t(saved.key);
+      const rendered = renderFromKey(saved.source, saved.key, result);
+      if (rendered !== saved.rendered) {
+        saved.rendered = rendered;
+        node.nodeValue = rendered;
+      }
+      originals.set(node, saved);
+      return;
+    }
+    if (!saved || live !== saved.rendered) {
+      const text = normalize(live);
+      if (!isCatalogKey(text)) {
+        originals.set(node, { source: live, rendered: live, foreign: true });
+        return;
+      }
+      saved = { source: live, key: text };
+    }
+    const result = t(saved.key);
+    saved.rendered = renderFromKey(saved.source, saved.key, result);
     originals.set(node, saved);
     if (node.nodeValue !== saved.rendered) node.nodeValue = saved.rendered;
   }
+  function translateAttributeValue(element, name) {
+    const value = element.getAttribute(name);
+    const saved = attributes.get(element) || {};
+    let entry = saved[name];
+    if (entry?.foreign) {
+      if (value === entry.rendered || value === entry.source) return;
+      entry = null;
+    }
+    if (entry?.key && value === entry.rendered) {
+      entry = { ...entry, rendered: t(entry.key) };
+      saved[name] = entry;
+      attributes.set(element, saved);
+      if (value !== entry.rendered) element.setAttribute(name, entry.rendered);
+      return;
+    }
+    const text = normalize(value);
+    if (!isCatalogKey(text)) {
+      entry = { source: value, rendered: value, foreign: true };
+      saved[name] = entry;
+      attributes.set(element, saved);
+      return;
+    }
+    entry = { source: value, key: text, rendered: t(text) };
+    saved[name] = entry;
+    attributes.set(element, saved);
+    if (value !== entry.rendered) element.setAttribute(name, entry.rendered);
+  }
   function translateAttributes(element) {
     if (!element.hasAttribute || skipped(element)) return;
-    const saved = attributes.get(element) || {};
     for (const name of ATTRS) {
       if (!element.hasAttribute(name)) continue;
-      const value = element.getAttribute(name);
-      let entry = saved[name];
-      if (!entry || value !== entry.rendered) entry = { source: value };
-      entry.rendered = t(entry.source);
-      saved[name] = entry;
-      if (value !== entry.rendered) element.setAttribute(name, entry.rendered);
+      translateAttributeValue(element, name);
     }
-    attributes.set(element, saved);
   }
   function apply(node) {
     if (!node || skipped(node)) return;

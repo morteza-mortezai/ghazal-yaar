@@ -599,11 +599,15 @@ test("setup fits a small phone and keeps discovery controls reachable", async ({
   await page.setViewportSize({ width: 320, height: 640 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto("/index.html");
-  await expect(page.getByRole('dialog')).toContainText('First-time setup');
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText('راه‌اندازی اولیه');
+  await expect(dialog).not.toContainText('…');
   await expect(page.locator('.pc-welcome-art')).toBeVisible();
   await expect(page.locator('.pc-welcome-step')).toHaveCount(3);
+  await expect(page.locator('.pc-welcome-number')).toHaveText(['1', '2', '3']);
+  await expect(page.locator('.pc-welcome-step').nth(0)).toContainText('فروشگاه');
   await page.screenshot({path:'test-artifacts/setup-welcome-320.png'});
-  await page.getByRole('button',{name:'Set up this phone'}).click();
+  await page.getByRole('button', { name: 'راه‌اندازی این گوشی' }).click();
   await expect(page.locator('#captain-code-toggle')).toBeHidden();
   await expect(page.locator('#captain-address-toggle')).toBeHidden();
   for (const id of [
