@@ -32,6 +32,7 @@
 
     function when(value) {
         if (!value) return '';
+        if (window.GhazalDate?.formatTime) return window.GhazalDate.formatTime(value);
         const then = new Date(value);
         if (isNaN(then.getTime())) return '';
         try {

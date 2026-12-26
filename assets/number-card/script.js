@@ -65,8 +65,12 @@
     if (stamp) {
       /* Which printing this is. Two cards on a wall with no dates on them is
          how a shop ends up reading the old one. */
-      stamp.textContent =
-        rows.length + ' dishes, printed ' + new Date().toLocaleDateString();
+      const printed =
+        window.GhazalDate?.formatDateTime ? window.GhazalDate.formatDateTime(new Date()) : new Date().toLocaleDateString();
+      const dishCount = window.GhazalFormat?.formatNumber
+        ? window.GhazalFormat.formatNumber(rows.length)
+        : String(rows.length);
+      stamp.textContent = dishCount + ' dishes, printed ' + printed;
     }
   }
 

@@ -14,14 +14,8 @@
 
     const at = (id) => document.getElementById(id);
 
-    const money = (amount) => {
-        const number = Number(amount) || 0;
-        try {
-            return number.toLocaleString(undefined, { maximumFractionDigits: 2 });
-        } catch (e) {
-            return String(Math.round(number));
-        }
-    };
+    const money = (amount) =>
+        window.CaptainMoney?.display ? window.CaptainMoney.display(amount) : String(Number(amount) || 0);
 
     /* ------------------------------------------------------------- who */
 

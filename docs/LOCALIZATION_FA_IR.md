@@ -66,54 +66,56 @@ Run `scripts/tamil-gaps.js` pattern for fa: any English visible when `posnic.lan
 
 ## Numbers (Persian digits)
 
-**Current behavior:** `Intl.NumberFormat` and ASCII digits in `I18N` substitution; no Persian digit shaping in `money.js` or `i18n.js`.
-
-**ghazal yaar requirements:**
+**Implemented (2026-12-26):** `assets/common/ghazal-format.js` — `GhazalFormat.formatNumber`, `toPersianDigits`, `fromPersianDigits`. `I18N.format` replaces numeric placeholders with Persian digits when `GHAZAL_APP.PERSIAN_ONLY` is active.
 
 | Context | Rule |
 |---------|------|
-| UI quantities, counts, table labels shown to staff | Prefer **۰۱۲۳۴۵۶۷۸۹** |
-| Phone PIN keypad | Often Western digits on keyboards — UI may show Persian labels but accept ASCII input (verify with UX) |
-| Mixed strings | `I18N.format` preserves substituted segments — implement `formatNumber` helper for fa-IR |
-| API payloads | **Do not** send Persian digits to API unless server documents support; keep normalized ASCII in JSON |
-
-**Implementation note (future):** Central helper e.g. `GhazalDigits.forDisplay(n)` used by `CaptainMoney.display` overlay and status strings.
+| UI quantities, counts, table labels shown to staff | **۰۱۲۳۴۵۶۷۸۹** via `GhazalFormat.formatNumber(n)` |
+| Phone PIN / barcodes / URLs / order IDs | **Western digits** — do not run digit conversion on identifiers |
+| Mixed strings | Use `toPersianDigits` only on the numeric segments you control |
+| API payloads | **ASCII digits** in JSON (e.g. `GregorianDayKey` for `/sales/myDay`) |
 
 ## Currency (Toman)
 
-**Current behavior (`assets/common/money.js`):**
+**Storage & math (`assets/common/money.js`):** unchanged — branch policy in `posnic.money.<branchId>`, `toMinor` / `fromMinor`, bill `*Minor` fields.
 
-- Currency from server/branch stored in `posnic.money.<branchId>` with `currencyCode`, `currencySymbol`, `currencyDigits`.
-- Default fallback when missing: `{"currency":"₹","currencyCode":"INR"}`.
-- Amounts: minor units (`toMinor` / `fromMinor`); display via `Intl.NumberFormat` or `symbol + number`.
-- Bills from `/captain/v1/bill` expose `currency`, `currencyDigits`, `totalMinor`, etc. (see tests).
-
-**Ghazal requirements (approved):**
+**Display (ghazal yaar):** `ghazal-format.js` patches `CaptainMoney.display`, `.html`, and `.format` when Persian UI is active:
 
 | Rule | Detail |
 |------|--------|
-| User-facing unit | **تومان** (Toman) |
-| Rial | Do **not** show Rial to end users unless legally required in a specific receipt context (see legal verification in `PRODUCT_DECISIONS.md`) |
-| Backend units | **Preserve as returned/stored until verified** — no client conversion until Ghazal POS documents minor units |
-| Conversion | After verification only: **one shared policy** with server; display-layer preferred |
-| Symbol | Use «تومان» and Persian grouping — avoid ₹/$ remnants |
+| Label | **تومان** (narrow no-break space before unit) |
+| Decimals | **None** on screen — `Math.round` on major-unit amounts |
+| Separators | Persian thousands **٬** |
+| Digits | Persian via `formatNumber` |
+| Conversion | **`CURRENCY_ADAPTER.conversionEnabled: false`** until Ghazal POS documents units |
 
-**Risk:** Incorrect double conversion if both server labels and client convert prematurely.
+### Backend monetary unit audit (Posnic reference — **not** Ghazal POS)
+
+| Evidence | Finding |
+|----------|---------|
+| Default `CaptainMoney.remember` fallback | `INR`, symbol `₹`, typically `currencyDigits: 2` |
+| `/items/accessQr` → `data.money` | Stored per branch; drives `CaptainMoney.current()` |
+| Product/cart/order fields (`price`, `total_amount`) | **Major** shop-currency amounts (same unit as server menus) |
+| Captain bill/payment APIs (`totalMinor`, `amountMinor`, …) | **Minor** units: value / `10^currencyDigits` → major for display |
+| Iranian Rial/Toman | **Not verified** for Ghazal; no Rial↔Toman scale applied in client |
+
+To enable conversion after backend sign-off: set `GhazalFormat.CURRENCY_ADAPTER.conversionEnabled` and `displayScale` in one place only (document in `docs/DECISIONS.md`).
 
 ## Dates and time (Jalali / Shamsi)
 
-**Current behavior:** No Jalali library in dependencies; dates formatted with JavaScript `Date` / locale strings in various screens (order history, shifts). **Investigation required** per screen.
+**Implemented (2026-12-26):**
 
-**Ghazal requirements:**
+| Piece | Location |
+|-------|----------|
+| Calendar conversion | `assets/common/jalaali.js` (vendored **jalaali-js** 1.2.8) + npm `jalaali-js` for Node tests |
+| Display API | `GhazalDate.formatDateTime`, `formatDate`, `formatTime`, `parseApiDate`, `gregorianDayKey` |
+| Picker | `GhazalDate.attachDatePicker` / `[data-jalali-date]` (no native `type="date"` in app today) |
 
 | Context | Rule |
 |---------|------|
-| Display dates | Jalali calendar with Persian month names |
-| Time | 24-hour common in Iran; clarify AM/PM strings removal |
-| Date pickers | If any native `<input type="date">` exists, verify WebView behavior — may need custom picker |
-| Server timestamps | ISO/`$date` from API — convert at display only |
-
-**Libraries:** Not present today; adding one is a **future implementation decision** (e.g. lightweight `jalaali-js`) — document-only phase does not mandate a package.
+| User-facing dates | Jalali **YYYY/MM/DD** with Persian digits; long form uses Persian month names |
+| Time | 24-hour via `fa-IR` `toLocaleTimeString` + Persian digits |
+| API / DB | Keep ISO/Gregorian/`$date` — convert at UI boundary only (`gregorianDayKey` for `day=` query params) |
 
 ## Typography and punctuation
 

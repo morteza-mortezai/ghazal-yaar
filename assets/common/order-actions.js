@@ -120,12 +120,13 @@
         add(t('Order saved on server'));
         add(t('Kitchen display'),'h3');
         const displays=response.data.displays || [];
-        for(const display of displays)add(display.till+' · '+t('Last confirmed on display: {0}').replace('{0}',new Date(display.at).toLocaleString()));
+        const fmtAt=v=>root.GhazalDate?.formatDateTime?root.GhazalDate.formatDateTime(v):new Date(v).toLocaleString();
+        for(const display of displays)add(display.till+' · '+t('Last confirmed on display: {0}').replace('{0}',fmtAt(display.at)));
         if(!displays.some(display=>display.recent))add(t('No recent display confirmation. Check the kitchen screen.'));
         const reports=response.data.reports || [];
         if(!reports.length)add(t('Waiting for the desktop printer report.'));
         for(const report of reports){
-          add(new Date(report.at).toLocaleString(),'h3');
+          add(fmtAt(report.at),'h3');
           for(const printer of report.printers){
             add(printer.name+' · '+t({accepted:'Accepted by printer system',failed:'Printing failed',pending:'Printing pending',unknown:'Check printer before retrying'}[printer.state] || 'Printing pending'));
             if(printer.reason)add(printer.reason);

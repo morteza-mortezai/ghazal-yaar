@@ -41,7 +41,7 @@
       at('shift-enabled').checked = result.enabled;
       const shift = result.shift;
       message(shift ? 'On shift' : result.enabled ? 'Not on shift' : 'Ask your manager to enable mobile attendance.');
-      if (shift) at('shift-time').textContent = new Date(shift.clockIn).toLocaleString();
+      if (shift) at('shift-time').textContent = window.GhazalDate?.formatDateTime ? window.GhazalDate.formatDateTime(shift.clockIn) : new Date(shift.clockIn).toLocaleString();
       const otherBranch = shift && shift.branchId !== result.branchId;
       if (otherBranch) message('End your open shift at its original branch.');
       at('shift-action').hidden = otherBranch || (!shift && !result.enabled);
@@ -63,7 +63,8 @@
       if (result.confirmed !== true || !result.shift?.id) throw new Error('unconfirmed');
       if (shift && result.shift.status === 'closed') {
         message('Shift ended');
-        at('shift-time').textContent = new Date(result.shift.clockIn).toLocaleString() + ' – ' + new Date(result.shift.clockOut).toLocaleString();
+        const fmt = (v) => (window.GhazalDate?.formatDateTime ? window.GhazalDate.formatDateTime(v) : new Date(v).toLocaleString());
+        at('shift-time').textContent = fmt(result.shift.clockIn) + ' – ' + fmt(result.shift.clockOut);
         state = null; at('shift-action').hidden = true;
       } else { busy = false; await load(); }
     } catch (error) {

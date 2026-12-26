@@ -86,7 +86,7 @@ function scan(dir) {
     else if (
       e.name.endsWith(".js") &&
       !e.name.endsWith(".min.js") &&
-      !/^(i18n|lang-ta|item-localization\.js|languages\.js|speech\.js|voice-order\.js|sounds-like)/.test(
+      !/^(i18n|lang-ta|item-localization\.js|languages\.js|speech\.js|voice-order\.js|sounds-like|ghazal-format\.js|jalaali\.js)/.test(
         e.name,
       )
     ) {

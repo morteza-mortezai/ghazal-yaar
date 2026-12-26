@@ -222,7 +222,8 @@
       const card = document.createElement("article");
       card.className = "pending-order-card";
       const title = document.createElement("strong");
-      title.textContent = `${row.body?.kiosk_table_no ? "Table " + row.body.kiosk_table_no : "Order"} · ${new Date(row.at).toLocaleTimeString()} · ${row.state === "attention" ? "Needs attention" : row.state === "blocked" ? "Reconnect required" : "Waiting to send"}`;
+      const atLabel = window.GhazalDate?.formatTime ? window.GhazalDate.formatTime(row.at) : new Date(row.at).toLocaleTimeString();
+      title.textContent = `${row.body?.kiosk_table_no ? "Table " + row.body.kiosk_table_no : "Order"} · ${atLabel} · ${row.state === "attention" ? "Needs attention" : row.state === "blocked" ? "Reconnect required" : "Waiting to send"}`;
       const items = document.createElement("p");
       items.setAttribute("translate", "no");
       items.textContent = (row.body?.items || [])

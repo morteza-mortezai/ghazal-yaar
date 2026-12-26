@@ -115,6 +115,24 @@ Files to update: `ARCHITECTURE.md`, `LOCALIZATION_FA_IR.md`, `IMPLEMENTATION_ROA
 6. Always test affected screens.
 7. Always update documentation after architectural changes.
 
+## Iranian numbers, currency, and dates (fa-IR)
+
+Load order on HTML pages: `money.js` → `jalaali.js` → `ghazal-format.js` (after `app-identity.js` when present).
+
+| Need | Use |
+|------|-----|
+| Money on screen | `CaptainMoney.display(amount)` or `.html` — patched to Toman + Persian digits in Persian UI |
+| Non-money counts | `GhazalFormat.formatNumber(n)` or `I18N.format('… {0} …', [n])` |
+| API / cart math | `CaptainMoney.toMinor` / `fromMinor` — **never** Persian digits in JSON |
+| Show a timestamp | `GhazalDate.formatDateTime(apiValue)` — accepts `$date` / `$numberLong` |
+| API day filter | `GhazalDate.gregorianDayKey(localDate)` → `YYYY-MM-DD` Gregorian |
+| Jalali picker | `data-jalali-date` on `<input>` or `GhazalDate.attachDatePicker(el)` |
+
+Do **not** add per-screen `toFixed`, `Intl` currency, or `toLocaleDateString` for staff UI — route through the helpers above.
+
+**Tests:** `node --test tests/ghazal-format.test.js`  
+**Build gate:** `npm run i18n:audit` (excludes `ghazal-format.js` / `jalaali.js` technical strings).
+
 ## Key file quick reference
 
 | Concern | File |
@@ -122,7 +140,8 @@ Files to update: `ARCHITECTURE.md`, `LOCALIZATION_FA_IR.md`, `IMPLEMENTATION_ROA
 | API client | `config.js` |
 | Auth/session | `assets/common/access.js` |
 | i18n | `assets/common/i18n.js`, `locales/en.json` |
-| Money | `assets/common/money.js` |
+| Money (math + storage) | `assets/common/money.js` |
+| fa-IR display | `assets/common/ghazal-format.js`, `assets/common/jalaali.js` |
 | Cart/offline | `indexedDB.js` |
 | Navigation | `assets/common/navigation.js` |
 | Build | `vite.config.mjs` |

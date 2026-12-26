@@ -4,6 +4,14 @@ All notable changes to the **ghazal yaar project documentation** are recorded he
 
 ## [Unreleased]
 
+### Added — 2026-12-26 (Phase 6: Persian numbers, currency display, Jalali dates)
+
+- `assets/common/ghazal-format.js`, `assets/common/jalaali.js` (jalaali-js 1.2.8), `assets/common/ghazal-format.css`.
+- Persian digits, grouped Toman display (no decimal places), `CURRENCY_ADAPTER` with conversion off until backend verified.
+- `GhazalDate` APIs and optional Jalali picker; wired on order history, shifts, sales, payments, thank-you, KOT helpers.
+- Tests: `tests/ghazal-format.test.js`; `i18n:audit` excludes technical localization modules.
+- Documentation: `LOCALIZATION_FA_IR.md`, `DEVELOPMENT_GUIDELINES.md`, `DECISIONS.md`, `IMPLEMENTATION_ROADMAP.md`.
+
 ### Added — 2026-12-26 (Phase 5: RTL implementation)
 
 - `assets/common/rtl.css` linked from all 17 application HTML entry points; document defaults `lang="fa-IR" dir="rtl"`.

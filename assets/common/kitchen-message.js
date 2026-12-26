@@ -192,7 +192,7 @@
   }
   function historyPlayer(job) {
     const row=document.createElement('article');row.className='voice-history-item';
-    const label=document.createElement('p');label.className='voice-message-time';label.textContent=new Date(job.created).toLocaleString();
+    const label=document.createElement('p');label.className='voice-message-time';label.textContent=root.GhazalDate?.formatDateTime?root.GhazalDate.formatDateTime(job.created):new Date(job.created).toLocaleString();
     const track=document.createElement('div');track.className='voice-track';
     const play=document.createElement('button');play.type='button';play.className='voice-history-play';
     const audio=document.createElement('audio');audio.hidden=true;audio.preload='none';

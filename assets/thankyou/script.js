@@ -32,14 +32,16 @@ async function renderAndPrint() {
         return;
     }
 
-    const formatted = new Date().toLocaleString('en-GB', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true
-    });
+    const formatted = window.GhazalDate?.formatDateTime
+        ? window.GhazalDate.formatDateTime(new Date())
+        : new Date().toLocaleString('en-GB', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true
+        });
 
     $("#branch-name").text(receiptData.branch_name || "POS");
     $("#orderDate").text(formatted);
@@ -125,7 +127,9 @@ async function generatePdfFromHtmlFile() {
     // Use jQuery to find and update the elements
     $externalDoc.find('#branchName').text(receiptData.branch_name);
     $externalDoc.find('#orderToken').text(receiptData.tokenId);
-    $externalDoc.find('#orderDate').text(new Date().toLocaleString());
+    $externalDoc.find('#orderDate').text(
+        window.GhazalDate?.formatDateTime ? window.GhazalDate.formatDateTime(new Date()) : new Date().toLocaleString()
+    );
     $externalDoc.find('#orderTypePrint').text(orderType);
     $externalDoc.find('#subtotal').text(CaptainMoney.display(receiptData.subtotal));
     $externalDoc.find('#discount').text("-" + CaptainMoney.display(receiptData.discount));

@@ -103,18 +103,21 @@ Phases assume **documentation approval** before code changes. Tasks reference th
 
 ## Phase 6: Persian typography, numbers, dates, currency
 
-| Tasks | Affected areas |
-|-------|----------------|
-| Persian digit formatter | `money.js` or wrapper |
-| Toman display policy (with backend team) | `CaptainMoney.display`, bill review |
-| Jalali date formatting | order-history, shift, sales |
-| Date picker investigation | Any `input type=date` |
-| `Intl` locale `fa-IR` for numbers where appropriate | money, counts |
+**Status:** Complete (application code, 2026-12-26). Backend Toman/Rial conversion still **disabled** pending Ghazal POS verification.
 
-**Dependencies:** Ghazal POS monetary API spec  
-**Risks:** Double conversion Rial/Toman; wrong minor units  
-**Acceptance:** Product owner sign-off on price display; dates in Shamsi on history  
-**Testing:** `money.test.js` extensions; manual bill fixtures  
+| Tasks | Status |
+|-------|--------|
+| `GhazalFormat` + Persian digits | Done — `assets/common/ghazal-format.js` |
+| Toman display (no conversion) | Done — patches `CaptainMoney.display` / `.html` / `.format` |
+| Jalali dates + vendored `jalaali-js` | Done — `assets/common/jalaali.js`, `GhazalDate.*` |
+| Screen audit (money + dates) | Done — cart, products, KOT, payments, history, me, thankyou, … |
+| Jalali date picker | Done — `[data-jalali-date]` / `attachDatePicker` (no native date inputs today) |
+| Tests | Done — `tests/ghazal-format.test.js` |
+
+**Dependencies:** Ghazal POS monetary API spec for enabling `CURRENCY_ADAPTER.conversionEnabled`  
+**Risks:** Double conversion if adapter enabled without server alignment  
+**Acceptance:** Persian digits + تومان on money screens; Jalali on history/shifts/receipts; `npm run i18n:audit` pass  
+**Testing:** `node --test tests/ghazal-format.test.js`; `npm run build` on Node ≥ 22  
 
 ---
 

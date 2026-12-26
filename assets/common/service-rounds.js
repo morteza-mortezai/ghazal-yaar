@@ -4,8 +4,10 @@
   const escape = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const serveIcon = `<svg class="serve-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16h18M5 13a7 7 0 0 1 10-6M3 19h18M11 4h2M16 9l2 2 4-5"/></svg>`;
   function time(value) {
+    if (!value) return '';
+    if (root.GhazalDate?.formatDateTime) return root.GhazalDate.formatDateTime(value);
     const date = new Date(value);
-    return value && Number.isFinite(date.getTime()) ? date.toLocaleString(undefined, {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) : '';
+    return Number.isFinite(date.getTime()) ? date.toLocaleString(undefined, {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) : '';
   }
   function render(order, editable = false) {
     if (!Array.isArray(order.kitchen_rounds)) return '';

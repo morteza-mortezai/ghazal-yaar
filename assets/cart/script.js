@@ -150,7 +150,7 @@ $(document).ready(async function () {
     });
 
     document.getElementById('cart-qty').textContent = itemCount;
-    document.getElementById('cart-total').textContent = totalAmount.toFixed(2);
+    document.getElementById('cart-total').textContent = CaptainMoney.display(totalAmount);
 
     // if old summary-display is still used somewhere:
     const summary = document.getElementById('summary-display');

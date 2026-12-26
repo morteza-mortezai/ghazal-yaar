@@ -1479,11 +1479,15 @@
       <button type="button" class="vp-btn" data-icon="true" data-act="again"
         aria-label="Say more" title="Say more">&#127908;</button>
       <button type="button" class="vp-btn" data-act="bill" ${count ? '' : 'disabled'}>${
-        count ? '&#8377;' + money.toFixed(0) : 'Bill'
+        count
+          ? root.CaptainMoney?.display
+            ? root.CaptainMoney.display(money)
+            : '&#8377;' + money.toFixed(0)
+          : 'Bill'
       }</button>
       <button type="button" class="vp-btn" data-primary="true" data-act="place" ${
         count ? '' : 'disabled'
-      }>Send ${count ? count + ' ' : ''}to kitchen</button>`;
+      }>Send ${count ? (root.GhazalFormat?.formatNumber ? root.GhazalFormat.formatNumber(count) : count + ' ') : ''}to kitchen</button>`;
   }
 
   function render() {

@@ -2410,6 +2410,7 @@ function clearNewItems() {
 
 // Utility functions
 function formatDateTime(dateString) {
+    if (window.GhazalDate?.formatDateTime) return window.GhazalDate.formatDateTime(dateString);
     const raw = dateString?.$date ?? dateString;
     if (raw === undefined || raw === null || raw === '') return '—';
     const date = new Date(raw?.$numberLong !== undefined ? Number(raw.$numberLong) : raw);
