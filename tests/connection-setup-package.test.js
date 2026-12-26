@@ -23,11 +23,11 @@ test('each app supplies its own copy and translations without changing other con
   const pos=setup.welcome({name:'Posnic POS',steps:['Open your till'],copy:{continueLabel:'Set up this till'},translate:key=>'t:'+key});
   assert.equal(pos.continueLabel,'t:Set up this till');
   assert.deepEqual(pos.steps,['t:Open your till']);
-  assert.equal(setup.welcome({name:'Captain'}).continueLabel,'Set up this phone');
+  assert.equal(setup.welcome({name:'ghazal yaar'}).continueLabel,'Set up this phone');
   assert.equal(setup.methods({translate:key=>'t:'+key})[0].label,'t:Search this Wi-Fi');
 });
-test('Captain translations cover the extracted shared copy in every bundled language',()=>{
-  const content=setup.welcome({name:'Captain'});
+test('ghazal yaar translations cover the extracted shared copy in every bundled language',()=>{
+  const content=setup.welcome({name:'ghazal yaar'});
   const keys=[...[...setup.methods(),...setup.cloudRoles()].flatMap(method=>[method.label,method.description].filter(Boolean)),content.subtitle,content.title,content.eyebrow,content.description,content.continueLabel,...content.steps];
   const folder=require('node:path').join(__dirname,'../assets/common/locales');
   for(const file of fs.readdirSync(folder).filter(file=>file.endsWith('.json')&&file!=='manifest.json')){

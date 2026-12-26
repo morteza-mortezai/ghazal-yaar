@@ -1,8 +1,8 @@
-# Ghazal Serve — Project Overview
+# ghazal yaar — Project Overview
 
 ## Document status
 
-This document describes the **Captain** codebase as it exists in this repository (package name `captain`, version **1.3.30**, AGPL-3.0) and frames the **Ghazal Serve** product vision. Proposed Ghazal-specific behavior is labeled explicitly.
+This document describes the **Captain** codebase as it exists in this repository (package name `captain`, version **1.3.30**, AGPL-3.0) and frames the **ghazal yaar** product vision. Proposed Ghazal-specific behavior is labeled explicitly.
 
 ## Product purpose (current: Captain)
 
@@ -17,9 +17,9 @@ Captain is a **mobile order-taking companion** for the Posnic POS ecosystem. Res
 
 Source description (`package.json`): *"Order-taking app for restaurant floor staff. Talks to a Posnic POS server on the shop Wi-Fi or in the cloud."*
 
-## Ghazal Serve vision (proposed)
+## ghazal yaar vision (proposed)
 
-**Ghazal Serve** (working name) is a fork of Captain repositioned for the **Iran market**:
+**ghazal yaar** (working name) is a fork of Captain repositioned for the **Iran market**:
 
 | Goal | Description |
 |------|-------------|

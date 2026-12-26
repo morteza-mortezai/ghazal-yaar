@@ -742,7 +742,7 @@
     UNREACHABLE: 'Could not reach it. Check the phone is online and the address is right.',
     TIMED_OUT: 'It did not answer in time. It may be slow, or not listening.',
     REFUSED: 'It answered, but refused: ',
-    NOT_POSNIC: 'Something answered, but it is not a Posnic server.',
+    NOT_POSNIC: 'Something answered, but it is not a Ghazal POS server.',
     UNREADABLE: 'It answered with something this app could not read.',
   };
 
@@ -2362,9 +2362,11 @@
 
         if (title) title.textContent = local ? 'The till is not responding' : 'The shop server is not responding';
         if (body) {
+          const offlineLan = 'Cannot connect to the shop server. Make sure Ghazal POS is running on the till and both devices are on the same network, then try again. Closing the Ghazal POS window is OK if it is still running in the system tray.';
+          const offlineCloud = 'Cannot connect to the shop server. Check your internet connection, then try again.';
           body.textContent = local
-            ? 'Cannot connect to the shop server. Make sure Posnic is running on the till and both devices are on the same network, then try again. Closing the Posnic window is OK if it is still running in the system tray.'
-            : 'Cannot connect to the shop server. Check your internet connection, then try again.';
+            ? (window.I18N?.t(offlineLan) || offlineLan)
+            : (window.I18N?.t(offlineCloud) || offlineCloud);
         }
         if (url) url.textContent = server.baseUrl || '';
 

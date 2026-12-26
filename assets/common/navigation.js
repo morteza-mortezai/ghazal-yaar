@@ -22,7 +22,7 @@
     if (!routes.some(([path]) => path === current)) return;
     const nav = document.createElement("nav");
     nav.className = "captain-navigation";
-    nav.setAttribute("aria-label", "Captain");
+    nav.setAttribute("aria-label", "ghazal yaar");
     for (const [path, label, icon] of routes) {
       const link = document.createElement("a");
       link.href = path;

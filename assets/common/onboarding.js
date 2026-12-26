@@ -59,8 +59,8 @@
       address: "Connect to your shop",
       code: "Enter pairing code",
       wifi: "Find shop on Wi-Fi",
-      cloud: "Sign in with Posnic Cloud",
-      'cloud-choice': 'Posnic Cloud',
+      cloud: "Sign in with Ghazal Cloud",
+      'cloud-choice': 'Ghazal Cloud',
       'cloud-address': 'Shop address',
       settings: "Connection settings",
       other: "Other ways to connect",
@@ -186,15 +186,15 @@
         const failure = POSNIC.discovery.probe.lastFailure;
         throw new Error(
           failure?.reason === "REFUSED"
-            ? "The till refused this connection. Ask your manager to check Captain access."
+            ? "The till refused this connection. Ask your manager to check ghazal yaar access."
             : failure?.reason === "NOT_POSNIC"
-              ? "This address is not a Posnic till. Check the address with your manager."
+              ? "This address is not a Ghazal POS till. Check the address with your manager."
               : "The till is not answering. Check the shop Wi-Fi and address, then retry or scan its QR.",
         );
       }
       if (!hit?.info?.features?.captainAccessV1)
         throw new Error(
-          "Update Posnic on this till to approve Captain phones. Address sign-in remains available.",
+          "Update Ghazal POS on this till to approve ghazal yaar phones. Address sign-in remains available.",
         );
       if (!$("captain-confirm").checked)
         throw new Error(
@@ -289,7 +289,7 @@
     if (signal.aborted) return;
     if (!network.wifi || !network.ip) {
       showView('start');
-      throw new Error("Wi-Fi is off. Sign in with Posnic to find your shop, or scan its QR.");
+      throw new Error("Wi-Fi is off. Sign in with Ghazal to find your shop, or scan its QR.");
     }
     const subnet = network.ip.split(".").slice(0, 3).join(".");
     if (
@@ -404,7 +404,7 @@
         count
           ? ""
           : seen.length
-            ? "An address answered but refused access. Ask your manager to check the till address and Captain access."
+            ? "An address answered but refused access. Ask your manager to check the till address and ghazal yaar access."
             : "No compatible till found. Check that the till is open and both devices use the shop Wi-Fi, not guest Wi-Fi. Retry or scan its QR.",
       );
   }
@@ -490,7 +490,7 @@
     note("Connecting to your shop…");
     const capabilities = await accountRequest("GET", "/api/mobile/capabilities", null, signal);
     if (!capabilities.applications?.includes("captain"))
-      throw new Error("Captain cloud approval is not available on this account server yet. Use the till’s QR or local address.");
+      throw new Error("ghazal yaar cloud approval is not available on this account server yet. Use the till’s QR or local address.");
     const verifier = CaptainAccess.random();
     const challenge = btoa(
       String.fromCharCode(...new Uint8Array(await sha(verifier))),
@@ -505,7 +505,7 @@
         application: "captain",
         codeChallenge: challenge,
         deviceId: POSNIC.thisDevice.deviceId(),
-        deviceName: "Posnic Captain",
+        deviceName: "ghazal yaar",
         intent,
       },
       signal,
@@ -514,7 +514,7 @@
     if (url.origin !== origin || url.pathname !== "/api/mobile/authorize")
       throw new Error("Invalid account approval address.");
     note(
-      "Approve Captain in your browser. Matching code: " +
+      "Approve ghazal yaar in your browser. Matching code: " +
         pending.request.slice(-6).toUpperCase() +
         ". Then return here.",
     );

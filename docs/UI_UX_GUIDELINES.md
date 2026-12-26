@@ -1,8 +1,8 @@
-# UI/UX guidelines — Ghazal Serve
+# UI/UX guidelines — ghazal yaar
 
 ## Design philosophy
 
-Ghazal Serve should read as a **modern Iranian restaurant operations app**, not a localized skin of Captain. Reuse Captain’s **proven interaction patterns** (floor-first, offline queue, 48px targets) but adjust typography, color, copy, and RTL layout for Iran.
+ghazal yaar should read as a **modern Iranian restaurant operations app**, not a localized skin of Captain. Reuse Captain’s **proven interaction patterns** (floor-first, offline queue, 48px targets) but adjust typography, color, copy, and RTL layout for Iran.
 
 Captain’s shared design intent is documented in comments at the top of `assets/common/design.css`:
 
@@ -19,7 +19,7 @@ Captain’s shared design intent is documented in comments at the top of `assets
 - **UI font:** Inter variable (`assets/vendor/inter/InterVariable.woff2`) via `design.css`
 - Weights 100–900
 
-### Ghazal Serve (recommended)
+### ghazal yaar (recommended)
 
 | Role | Font recommendation | Notes |
 |------|---------------------|--------|
@@ -143,7 +143,7 @@ Errors should use **clear Persian**; preserve `ApiError.code` for logic, not dis
 
 ## Differentiation from Captain (UX)
 
-| Area | Ghazal Serve emphasis |
+| Area | ghazal yaar emphasis |
 |------|------------------------|
 | Language | No language picker clutter — Persian default |
 | Currency | Toman-first display |

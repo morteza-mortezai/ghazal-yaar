@@ -9,7 +9,7 @@ test('globe offers actionable sign-in, cancellation preserves Wi-Fi, and login l
  await page.evaluate(async()=>{await POSNIC.session.start({base:'http://192.168.1.20:5555/api',token:'wifi-token',shopKey:'smoke-shop-key',user:{id:'user-1'},branches:[{branch_id:'branch-1'}]});POSNIC.server.remember({lan:'http://192.168.1.20:5555/api',cloud:'https://backup.example/api'});POSNIC.server.pin('http://192.168.1.20:5555/api');});
  const globe=page.locator('[data-route-signal=remote]').first();
  await globe.click();const sheet=page.locator('#connection-signin');await expect(sheet).toBeVisible();
- await expect(sheet.getByRole('button',{name:'Sign in with Posnic Cloud',exact:true})).toBeVisible();
+ await expect(sheet.getByRole('button',{name:'Sign in with Ghazal Cloud',exact:true})).toBeVisible();
  await sheet.getByRole('button',{name:'Cancel',exact:true}).click();
  expect(await page.evaluate(()=>POSNIC.server.isLocal)).toBe(true);
  await globe.click();await sheet.locator('[name=username]').fill('staff');await sheet.locator('[name=password]').fill('password');await sheet.locator('[type=submit]').click();
@@ -27,7 +27,7 @@ async function nativePhone(page){
  });
 }
 
-for(const role of ['owner','staff'])test(`Posnic Cloud ${role} finds Internet, then separate staff sign-in preserves the Wi-Fi grant`,async({page})=>{
+for(const role of ['owner','staff'])test(`Ghazal Cloud ${role} finds Internet, then separate staff sign-in preserves the Wi-Fi grant`,async({page})=>{
  await nativePhone(page);await onTheMenu(page,'nothing');await page.goto('/kot-management.html');
  await page.evaluate(async()=>{await POSNIC.session.start({base:'http://192.168.1.20:5555/api',token:'wifi-token',shopKey:'smoke-shop-key',user:{id:'user-1'},branches:[{branch_id:'branch-1'}]});POSNIC.server.remember({lan:'http://192.168.1.20:5555/api',cloud:'https://backup.example/api'});POSNIC.server.pin('http://192.168.1.20:5555/api');});
  await page.route('https://www.posnic.com/**',r=>r.fulfill({json:r.request().url().endsWith('/capabilities')?{applications:['captain']}:r.request().url().endsWith('/requests')?{request:'a'.repeat(43),authorizationUrl:'https://www.posnic.com/api/mobile/authorize?request='+'a'.repeat(43),expiresIn:900}:{baseUrl:'https://backup.example/api',code:'ABCDEF123456',application:'captain',localServers:[]}}));

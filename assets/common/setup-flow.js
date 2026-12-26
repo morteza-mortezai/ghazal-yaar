@@ -67,7 +67,7 @@
   }
   window.CaptainSetupFlow={found,finishSetup};
   document.addEventListener('DOMContentLoaded',()=>{
-    $('captain-cloud-login').textContent=text('Sign in with Posnic Cloud');
+    $('captain-cloud-login').textContent=text('Sign in with Ghazal Cloud');
     $('captain-address-toggle').textContent=text('Shop code or server address');
     // Keep the real discovery, camera and authentication handlers. Only move
     // their controls into the approved hierarchy; no duplicate login flow.
@@ -81,7 +81,7 @@
     PosnicConnectionSetup.cloudRoles({translate:text}).forEach(role=>{
       const button=action(cloudChoices,role.label,()=>role.id==='owner'?CaptainOnboarding.cloudOwner():CaptainOnboarding.cloudStaff(),true);
       button.id='captain-cloud-'+role.id;
-      PosnicConnectionSetupUI.decorateMethod(button,role,{posnicLogo:'packages/connection-setup/assets/posnic-mark.svg'});
+      PosnicConnectionSetupUI.decorateMethod(button,role,{posnicLogo:'packages/connection-setup/assets/ghazal-mark.svg'});
     });
     const other=document.createElement('section');other.id='setup-other-methods';other.hidden=true;
     other.append($('captain-code-toggle'),$('captain-address-toggle'),$('connection-settings'));methods.after(other);
@@ -90,7 +90,7 @@
     const methodControls={qr:'captain-scan',cloud:'captain-cloud-login',other:'setup-other-toggle',code:'captain-code-toggle',address:'captain-address-toggle',settings:'connection-settings'};
     sharedMethods.forEach(method=>{
       const id=methodControls[method.id];
-      if(id)PosnicConnectionSetupUI.decorateMethod($(id),method,{posnicLogo:'packages/connection-setup/assets/posnic-mark.svg'});
+      if(id)PosnicConnectionSetupUI.decorateMethod($(id),method,{posnicLogo:'packages/connection-setup/assets/ghazal-mark.svg'});
     });
     methods.querySelector('.setup-alternatives')?.remove();methods.querySelector('.setup-tools')?.remove();
     const code=action($('staff-signin-form'),'Enter pairing code',()=>CaptainOnboarding.pairingCode(),true);code.id='setup-signin-code';
@@ -104,7 +104,7 @@
     const help=document.createElement('p');help.className='setup-hint setup-session-help';help.textContent=text('Add or change your PIN anytime in Account.');pin.after(help);
     const network=window.Capacitor?.Plugins?.LocalNetwork;
     if(network?.getLocalIp)Promise.race([network.getLocalIp(),new Promise(resolve=>setTimeout(()=>resolve(null),800))]).then(info=>{
-      if(info?.wifi===false){$('setup-wifi-choice').hidden=true;$('captain-cloud-login').classList.add('setup-cloud-recommended');methods.insertBefore($('captain-cloud-login'),$('captain-scan'));const hint=paragraph(methods,'Wi-Fi is off. Sign in with Posnic to find your shop.');methods.prepend(hint);}
+      if(info?.wifi===false){$('setup-wifi-choice').hidden=true;$('captain-cloud-login').classList.add('setup-cloud-recommended');methods.insertBefore($('captain-cloud-login'),$('captain-scan'));const hint=paragraph(methods,'Wi-Fi is off. Sign in with Ghazal to find your shop.');methods.prepend(hint);}
       if(info?.wifi&&/^\d{1,3}(\.\d{1,3}){3}$/.test(info.ip)){
         const prefix=info.ip.split('.').slice(0,3).join('.')+'.';
         const label=document.createElement('label');label.className='setup-label';label.textContent=text('Last number of the billing computer’s address');
@@ -119,7 +119,7 @@
       node.replaceChildren();
       const close=()=>{localStorage.setItem('posnic.setup-intro-seen','1');node.close();node.remove();};
       PosnicConnectionSetupUI.renderWelcome(node,{
-        name:'Captain',logo:'assets/common/captain-mark.svg',translate:text,
+        name:'ghazal yaar',logo:'assets/common/ghazal-mark.svg',translate:text,
         steps:['Find your shop','Sign in once','Start taking orders'],onContinue:close
       });
       node.addEventListener('cancel',e=>{e.preventDefault();close();});node.showModal();

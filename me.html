@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <link rel="icon" type="image/svg+xml" href="assets/common/captain-mark.svg">
+    <link rel="icon" type="image/svg+xml" href="assets/common/ghazal-mark.svg">
     <script src="assets/common/appearance.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -15,6 +15,7 @@
     <script src="assets/common/languages.js"></script>
     <script src="assets/jquery-3.6.0.min.js"></script>
     <!-- Written at build time; absent at a desk, where the page says "dev". -->
+    <script src="assets/common/app-identity.js"></script>
     <script src="app-build.js" onerror="this.remove()"></script>
     <link rel="stylesheet" href="assets/common/confirm.css">
 <script src="assets/common/confirm.js"></script>
@@ -93,8 +94,8 @@
         <section data-me-page="security" hidden>
             <h2 class="me-heading">Make this phone yours</h2>
             <section class="me-card">
-                <label class="me-row"><span class="me-row-label">Keep me signed in<span class="me-row-sub">No password each time Captain opens.</span></span><input id="me-remember-session" type="checkbox" aria-label="Keep me signed in" style="width:22px;height:22px;accent-color:var(--accent)"></label>
-                <label class="me-row"><span class="me-row-label">Use a PIN<span class="me-row-sub">Optional protection when reopening Captain.</span></span><input id="me-pin-enabled" type="checkbox" aria-label="Use a PIN" style="width:22px;height:22px;accent-color:var(--accent)"></label>
+                <label class="me-row"><span class="me-row-label">Keep me signed in<span class="me-row-sub">No password each time ghazal yaar opens.</span></span><input id="me-remember-session" type="checkbox" aria-label="Keep me signed in" style="width:22px;height:22px;accent-color:var(--accent)"></label>
+                <label class="me-row"><span class="me-row-label">Use a PIN<span class="me-row-sub">Optional protection when reopening ghazal yaar.</span></span><input id="me-pin-enabled" type="checkbox" aria-label="Use a PIN" style="width:22px;height:22px;accent-color:var(--accent)"></label>
                 <button type="button" class="me-row" id="me-lock" hidden><span class="me-row-label">Change the PIN</span><span class="me-row-value" id="me-lock-state">Off</span></button>
                 <button type="button" id="me-lock-off" hidden>Turn the lock off</button>
             </section>
@@ -109,7 +110,7 @@
         </section>
         <section data-me-page="preferences" hidden>
             <section class="me-card">
-                <label class="me-field"><span class="me-row-label">Appearance</span><select id="me-appearance" class="ui-field"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select><span class="me-row-sub">Choose how Captain looks on this phone.</span></label>
+                <label class="me-field"><span class="me-row-label">Appearance</span><select id="me-appearance" class="ui-field"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select><span class="me-row-sub">Choose how ghazal yaar looks on this phone.</span></label>
                 <label class="me-field"><span class="me-row-label">Item prices</span><select id="me-item-prices" class="ui-field"><option value="including">Including tax</option><option value="excluding">Excluding tax</option></select></label>
                 <label class="me-row"><span class="me-row-label">Sound alerts</span><input type="checkbox" role="switch" id="me-sound"></label>
                 <label class="me-row" id="me-vibration-row"><span class="me-row-label">Vibration</span><input type="checkbox" role="switch" id="me-vibration"></label>

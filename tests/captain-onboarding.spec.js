@@ -123,7 +123,7 @@ test('first setup without Wi-Fi prioritises Cloud and retains other pairing meth
   });
   await page.reload();
   await expect(page.locator('#setup-wifi-choice')).toBeHidden();
-  await expect(page.locator('#captain-cloud-login')).toHaveAccessibleName('Posnic Cloud');
+  await expect(page.locator('#captain-cloud-login')).toHaveAccessibleName('Ghazal Cloud');
   const cloud=await page.locator('#captain-cloud-login').boundingBox();
   const qr=await page.locator('#captain-scan').boundingBox();
   expect(cloud.y).toBeLessThan(qr.y);

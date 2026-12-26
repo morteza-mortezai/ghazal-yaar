@@ -11,7 +11,7 @@
     const plugin = host.Capacitor?.getPlatform?.() === 'android' && host.Capacitor?.Plugins?.LocalNetwork;
     if (!local || host.Capacitor?.getPlatform?.() !== 'android') return host.fetch(url, options);
     if (!parsed.pathname.startsWith('/api/') || !plugin?.request)
-      throw new Error('Shop Wi-Fi transport is unavailable. Update Captain and try again.');
+      throw new Error('Shop Wi-Fi transport is unavailable. Update ghazal yaar and try again.');
     if (options.signal?.aborted) throw new DOMException('Aborted', 'AbortError');
     // No transport fallback after sending: a timed-out order may already exist.
     const id = host.crypto.randomUUID();

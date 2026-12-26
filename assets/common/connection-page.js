@@ -9,9 +9,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const build = window.POSNIC_BUILD;
   const line = document.getElementById("appVersionLine");
   if (line)
-    line.textContent = build?.version
-      ? "Captain " + build.version
-      : "Captain dev build";
+    line.textContent = window.GHAZAL_APP?.versionLine(build) || (build?.version
+      ? "ghazal yaar " + build.version
+      : "ghazal yaar dev build");
   if (window.SelfTest) SelfTest.fromLocation();
   if (sessionStorage.getItem('captain.link-cloud') === '1') return;
   if (

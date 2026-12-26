@@ -1,12 +1,21 @@
-# Changelog — Ghazal Serve documentation
+# Changelog — ghazal yaar documentation
 
-All notable changes to the **Ghazal Serve project documentation** are recorded here. Application release versioning remains tied to the upstream Captain lineage (`package.json`, currently **1.3.30**) until the Ghazal fork establishes its own version scheme.
+All notable changes to the **ghazal yaar project documentation** are recorded here. Application release versioning remains tied to the upstream Captain lineage (`package.json`, currently **1.3.30**) until the Ghazal fork establishes its own version scheme.
 
 ## [Unreleased]
 
+### Changed — 2026-12-26 (Phase 2: branding — ghazal yaar)
+
+Application identity rebranded from Captain/Posnic to **ghazal yaar** / **Ghazal POS** (English UI and i18n source keys).
+
+- Added `assets/common/ghazal-mark.svg` (placeholder) and `assets/common/app-identity.js`.
+- Sign-in, favicons, about/help/KOT version lines, connection setup cloud labels, and catalog strings updated across 30 locales.
+- `capacitor.config.json` `appName` → `ghazal yaar`; `appId` remains `com.posnic.captain`.
+- Build verification (Node 22): `check:translations`, `i18n:audit`, `vite build`, `check-web-package.js` pass.
+
 ### Added — 2026-12-26 (Phase 1: analysis only)
 
-Initial technical documentation pack for transforming the Captain codebase into **Ghazal Serve**. **No application source code** was modified in this phase.
+Initial technical documentation pack for transforming the Captain codebase into **ghazal yaar**. **No application source code** was modified in this phase.
 
 | Document | Description |
 |----------|-------------|

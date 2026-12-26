@@ -16,7 +16,7 @@ test('standalone host renders only supported methods and disposes its callbacks'
     });
   });
   await expect(page.getByRole('button')).toHaveCount(2);
-  await page.getByRole('button',{name:'Posnic Cloud'}).click();
+  await page.getByRole('button',{name:'Ghazal Cloud'}).click();
   expect(await page.evaluate(()=>selected)).toEqual(['cloud']);
   expect(await page.evaluate(()=>typeof POSNIC)).toBe('undefined');
   expect(await page.locator('img').evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
@@ -47,7 +47,7 @@ test('Captain keeps real cloud, QR and other-method handlers after shared render
   await page.getByRole('button',{name:'Shop code or server address',exact:true}).click();
   await expect(page.locator('#captain-server')).toBeVisible();
   await page.locator('#connection-back').click();
-  await page.getByRole('button',{name:'Posnic Cloud',exact:true}).click();
+  await page.getByRole('button',{name:'Ghazal Cloud',exact:true}).click();
   await expect(page.locator('#captain-cloud-staff')).toBeVisible();
   await page.locator('#captain-cloud-owner').click();
   await expect(page.locator('#captain-note')).toContainText('Install the Android app');

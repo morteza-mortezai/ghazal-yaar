@@ -1,4 +1,4 @@
-# RTL design guidelines — Ghazal Serve
+# RTL design guidelines — ghazal yaar
 
 ## Current RTL support in Captain
 
@@ -22,7 +22,7 @@ Mechanism:
 
 **Gap for Ghazal:** Persian (`fa`) is not in manifest; **no RTL is applied for a Persian build until** manifest + default language are set.
 
-## Ghazal Serve RTL principles
+## ghazal yaar RTL principles
 
 | Principle | Requirement |
 |-----------|-------------|

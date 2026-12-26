@@ -7,7 +7,7 @@
   const definitions = Object.freeze({
     wifi: Object.freeze({label:'Search this Wi-Fi', icon:'wifi', group:'primary'}),
     qr: Object.freeze({label:'Scan shop QR code', icon:'qr', group:'primary'}),
-    cloud: Object.freeze({label:'Posnic Cloud', description:'Connect over the Internet', icon:'posnic', group:'primary'}),
+    cloud: Object.freeze({label:'Ghazal Cloud', description:'Connect over the Internet', icon:'posnic', group:'primary'}),
     other: Object.freeze({label:'Other ways to connect', icon:'more', group:'primary'}),
     code: Object.freeze({label:'Enter pairing code', icon:'code', group:'other'}),
     address: Object.freeze({label:'Shop code or server address', icon:'globe', group:'other'}),
@@ -27,13 +27,13 @@
     for (const id of ids) if (!Object.prototype.hasOwnProperty.call(definitions,id)) throw new TypeError('Unknown connection method: '+id);
     return ids.filter(id=>id!=='wifi'||wifiAvailable).map(id=>Object.freeze({id,...definitions[id],label:translate(definitions[id].label),description:definitions[id].description?translate(definitions[id].description):undefined,recommended:id===(wifiAvailable?'wifi':'cloud')}));
   }
-  function welcome({name,subtitle='By Posnic',steps=['Find your shop','Sign in once'],copy={},translate=value=>value}={}) {
+  function welcome({name,subtitle='Ghazal POS',steps=['Find your shop','Sign in once'],copy={},translate=value=>value}={}) {
     if (typeof name!=='string'||!name.trim()) throw new TypeError('An app name is required');
     return {name,subtitle:translate(subtitle),title:translate(copy.title ?? 'Let’s get you ready.'),eyebrow:translate(copy.eyebrow ?? 'First-time setup'),description:translate(copy.description ?? 'We’ll connect this phone to your shop, then help you sign in. You only need to set this up once.'),steps:steps.map(step=>translate(step)),continueLabel:translate(copy.continueLabel ?? 'Set up this phone')};
   }
   function cloudRoles({translate=value=>value}={}) {
     return [
-      {id:'owner',label:'Owner or admin',description:'Sign in with Posnic. No shop address needed.',icon:'posnic'},
+      {id:'owner',label:'Owner or admin',description:'Sign in with Ghazal. No shop address needed.',icon:'posnic'},
       {id:'staff',label:'Staff',description:'Enter your shop address, then sign in.',icon:'globe'}
     ].map(role=>Object.freeze({...role,label:translate(role.label),description:translate(role.description)}));
   }

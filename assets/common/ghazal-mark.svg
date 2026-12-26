@@ -1,0 +1,10 @@
+<!-- Placeholder Ghazal mark: replace with final brand artwork when available. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" fill="none">
+  <rect width="108" height="108" rx="25" fill="#1B4D3E"/>
+  <g fill="#fff">
+    <ellipse cx="54" cy="52" rx="18" ry="20"/>
+    <circle cx="54" cy="38" r="11"/>
+  </g>
+  <path d="M44 30 38 18M64 30 70 18" stroke="#C9A227" stroke-width="4" stroke-linecap="round"/>
+  <path d="M32 74h44" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+</svg>

@@ -97,7 +97,7 @@ test('THE BUILD CAN BE READ WITHOUT SIGNING OUT', () => {
 
   const js = read('assets', 'kot', 'script.js');
   assert.match(js, /window\.POSNIC_BUILD/);
-  assert.match(js, /'Captain ' \+ build\.version/);
+  assert.match(js, /GHAZAL_APP\?\.versionLine\(build\)|'ghazal yaar ' \+ build\.version/);
 });
 
 test('and a desk build says dev rather than nothing', () => {
@@ -105,7 +105,7 @@ test('and a desk build says dev rather than nothing', () => {
      honest answer is "dev". The onerror keeps a missing file from being a
      console error on every load. */
   assert.match(read('kot-management.html'), /onerror="this\.remove\(\)"/);
-  assert.match(read('assets', 'kot', 'script.js'), /Captain dev build/);
+  assert.match(read('assets', 'kot', 'script.js'), /ghazal yaar dev build/);
 });
 
 test('the number card says what to do with it', () => {

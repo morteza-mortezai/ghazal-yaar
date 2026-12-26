@@ -17,7 +17,7 @@
       dialog.innerHTML = '<h2></h2><p data-help></p><button type="button" data-search></button><div data-results></div><form><label><span data-address-label></span><input name="address" required autocomplete="url"></label><label><span data-user-label></span><input name="username" required autocomplete="username" autocapitalize="none"></label><label><span data-password-label></span><input name="password" type="password" required autocomplete="current-password"></label><p role="status"></p><button type="submit"></button></form><button type="button" data-cloud></button><button type="button" data-cancel></button>';
       dialog.querySelector('h2').textContent = t(kind === 'cloud' ? 'Internet' : 'Shop Wi-Fi');
       dialog.querySelector('[data-help]').textContent = t('Sign in to this shop to start taking orders.');
-      for (const [selector, label] of [['[data-address-label]','Shop code or server address'],['[data-user-label]','Username'],['[data-password-label]','Password'],['[type=submit]','Sign in'],['[data-cloud]','Sign in with Posnic Cloud'],['[data-cancel]','Cancel']]) dialog.querySelector(selector).textContent=t(label);
+      for (const [selector, label] of [['[data-address-label]','Shop code or server address'],['[data-user-label]','Username'],['[data-password-label]','Password'],['[type=submit]','Sign in'],['[data-cloud]','Sign in with Ghazal Cloud'],['[data-cancel]','Cancel']]) dialog.querySelector(selector).textContent=t(label);
       dialog.querySelector('[data-search]').textContent=t('Search this Wi-Fi');
       dialog.querySelector('[data-search]').hidden=kind!=='lan';
       const form=dialog.querySelector('form'), status=dialog.querySelector('[role=status]');

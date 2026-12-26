@@ -1,4 +1,4 @@
-# Implementation roadmap — Ghazal Serve
+# Implementation roadmap — ghazal yaar
 
 Phases assume **documentation approval** before code changes. Tasks reference this repository’s actual layout.
 
@@ -21,6 +21,8 @@ Phases assume **documentation approval** before code changes. Tasks reference th
 ---
 
 ## Phase 2: Branding and application identity
+
+**Status:** Complete (application code, 2026-12-26). Application name **ghazal yaar**; native `appId` unchanged pending approval.
 
 | Tasks | Affected areas |
 |-------|----------------|

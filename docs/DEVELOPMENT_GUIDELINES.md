@@ -1,4 +1,4 @@
-# Development guidelines — Ghazal Serve (for engineers and AI agents)
+# Development guidelines — ghazal yaar (for engineers and AI agents)
 
 ## Before changing code
 

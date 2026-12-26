@@ -199,7 +199,7 @@
           }
           /* A code that is not ours. Keep looking rather than closing the
              camera: the till's code is probably next to whatever this was. */
-          note.textContent = 'That code is not a Posnic shop. Keep looking.';
+          note.textContent = 'That code is not a Ghazal POS shop. Keep looking.';
         }
       }
       setTimeout(tick, SCAN_INTERVAL_MS);

@@ -23,13 +23,13 @@ const { fromMarkup, pack } = require('../scripts/tamil-gaps');
 
 /*
  * English on purpose:
- *   Captain is the product name;
+ *   ghazal yaar is the product name;
  *   the address line is sample text showing the SHAPE of an address;
  *   and "English" is the name of a language in its own language, which is how
  *     every language picker in the world writes it.
  */
 const ENGLISH_ON_PURPOSE = [
-  'Captain',
+  'ghazal yaar',
   'http://192.168.0.12:5555/api','https://azure.posnic.io/api','azure.posnic.io',
   'English',
 ];

@@ -99,9 +99,9 @@ test("all local markup messages are covered except brands and address examples",
   const { fromMarkup } = require("../scripts/tamil-gaps");
   const unchanged = new Set([
     "English",
-    "Captain",
-    "Posnic",
-    "Posnic Cloud",
+    "ghazal yaar",
+    "Ghazal POS",
+    "Ghazal Cloud",
     "http://192.168.0.12:5555/api",
     "https://azure.posnic.io/api",
     "azure.posnic.io",

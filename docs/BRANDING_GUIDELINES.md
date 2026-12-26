@@ -1,13 +1,19 @@
-# Branding guidelines — Ghazal Serve
+# Branding guidelines — ghazal yaar
 
-## New product identity (target)
+## Product identity (implemented, Phase 2 — 2026-12-26)
 
 | Attribute | Value |
 |-----------|--------|
 | Brand | **Ghazal** (غزال) |
-| Application name (working) | **Ghazal Serve** |
+| Application name | **ghazal yaar** |
 | Category | Restaurant staff / waiter handheld app |
 | Audience | Iranian restaurants using Ghazal POS |
+| Primary mark (placeholder) | `assets/common/ghazal-mark.svg` — replace with final brand artwork |
+| App identity helper | `assets/common/app-identity.js` (`window.GHAZAL_APP`) |
+| Native display name | `capacitor.config.json` → `appName: ghazal yaar` |
+| Sign-in subtitle | **Ghazal POS** (was «By Posnic») |
+
+## Historical Captain / Posnic identity (pre-fork reference)
 
 ## Current Captain / Posnic identity (observed)
 
@@ -39,7 +45,7 @@
 
 | Item | Action |
 |------|--------|
-| Sign-in title and headings | Replace «Captain» with «Ghazal Serve» / «غزال» |
+| Sign-in title and headings | Replace «Captain» with «ghazal yaar» / «غزال» |
 | Subtitle «By Posnic» | Replace with Ghazal POS attribution line |
 | `captain-mark.svg` usage in UI | New Ghazal mark SVG/PNG |
 | Favicon and HTML `<title>` tags | Ghazal titles (Persian) |
@@ -109,8 +115,16 @@ Align with `UI_UX_GUIDELINES.md`:
 
 ## Acceptance criteria (branding phase)
 
-- [ ] No user-visible «Captain» or «Posnic» on sign-in, nav, about, or store listing screenshots
-- [ ] Launcher icon and splash show Ghazal mark
-- [ ] Favicon updated in all Vite entry HTML files
-- [ ] `translation-source-exclusions.json` updated for Ghazal product strings
-- [ ] AGPL and third-party notices still accessible
+- [x] No user-visible «Captain» or «Posnic» on sign-in, nav, about, or primary English UI strings (server error passthrough such as `Captain is disabled.` unchanged)
+- [x] Favicon updated to `ghazal-mark.svg` on all Vite HTML entry points
+- [x] `translation-source-exclusions.json` updated for ghazal yaar / Ghazal Cloud
+- [x] AGPL and third-party notices still accessible (`LICENSE`, upstream links on `docs/index.html`)
+- [ ] Final Ghazal logo (placeholder mark in use)
+- [ ] Native launcher icon/splash regenerated on device (`node scripts/install-native-branding.js android|ios` after `cap sync`)
+- [ ] `appId` change to Ghazal bundle ID — **pending explicit approval** (still `com.posnic.captain`)
+
+## Phase 2 implementation notes
+
+- User-facing copy in **all 30 locale catalogs** renamed for keys that contained Captain/Posnic (values in non-English locales received automated brand substitution; full translation quality is Phase 3+).
+- Upstream logo file `assets/common/captain-mark.svg` retained in repo for reference; UI references use `ghazal-mark.svg`.
+- Technical identifiers intentionally unchanged: `com.posnic.captain`, `POSNIC`, `/captain/v1`, `posnic.*` storage, `Captain*` JS globals, `.posnic.io` cloud suffix.

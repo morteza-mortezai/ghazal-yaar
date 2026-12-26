@@ -1,4 +1,4 @@
-# Architecture — Captain / Ghazal Serve codebase
+# Architecture — Captain / ghazal yaar codebase
 
 ## High-level diagram
 

@@ -1,12 +1,12 @@
-# Persian (fa-IR) localization specification — Ghazal Serve
+# Persian (fa-IR) localization specification — ghazal yaar
 
 ## Document status
 
 - **English source today:** `assets/common/locales/en.json` (**1311** string keys).
 - **No Persian locale** exists in `assets/common/locales/manifest.json` (30 languages; none `fa` / `fa-IR`).
-- This document defines **target behavior** for Ghazal Serve and maps **existing mechanisms**.
+- This document defines **target behavior** for ghazal yaar and maps **existing mechanisms**.
 
-## Product language policy (Ghazal Serve)
+## Product language policy (ghazal yaar)
 
 **Approved:** Persian-only user interface (`PRODUCT_DECISIONS.md`).
 
@@ -65,7 +65,7 @@ Run `scripts/tamil-gaps.js` pattern for fa: any English visible when `posnic.lan
 
 **Current behavior:** `Intl.NumberFormat` and ASCII digits in `I18N` substitution; no Persian digit shaping in `money.js` or `i18n.js`.
 
-**Ghazal Serve requirements:**
+**ghazal yaar requirements:**
 
 | Context | Rule |
 |---------|------|
@@ -128,7 +128,7 @@ Setting `dir=rtl` is driven by manifest (`i18n.js`). For Persian, `manifest.json
 
 ## Terminology glossary (English source → approved Persian)
 
-Restaurant and POS terms for Ghazal Serve (draft for linguistic review):
+Restaurant and POS terms for ghazal yaar (draft for linguistic review):
 
 | English (source key / concept) | Persian (proposed) | Notes |
 |----------------------------------|-------------------|--------|
