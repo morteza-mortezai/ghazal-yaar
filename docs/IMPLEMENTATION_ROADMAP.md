@@ -1,0 +1,192 @@
+# Implementation roadmap — Ghazal Serve
+
+Phases assume **documentation approval** before code changes. Tasks reference this repository’s actual layout.
+
+---
+
+## Phase 1: Repository analysis and documentation
+
+**Status:** Complete (this documentation pack).
+
+| Tasks | Outputs |
+|-------|---------|
+| Inspect structure, stack, APIs, i18n, RTL, branding | `docs/*.md` (this set) |
+| Record unknowns for Ghazal POS | Open questions in each doc |
+
+**Dependencies:** None  
+**Risks:** Low  
+**Acceptance:** All required markdown files present; based on code inspection  
+**Testing:** N/A  
+
+---
+
+## Phase 2: Branding and application identity
+
+| Tasks | Affected areas |
+|-------|----------------|
+| Ghazal logo/SVG; replace `captain-mark.svg` references | `assets/common/`, all `*.html` favicons |
+| Update sign-in brand block | `index.html` |
+| `capacitor.config.json` `appName`; evaluate `appId` | Native projects, store listings |
+| Run `install-native-branding.js` with new assets | Android/iOS icons, splash |
+| Update `translation-source-exclusions.json` | `scripts/` |
+| Connection setup host branding | `setup-flow.js`, `packages/connection-setup` consumer |
+| Replace user-visible Captain/Posnic strings in catalog | `en.json` / future `fa.json` |
+
+**Dependencies:** Brand assets from design team  
+**Risks:** App ID change forces reinstall; missed string in JS templates  
+**Acceptance:** Grep audit clean for user-visible Captain/Posnic; launcher shows Ghazal  
+**Testing:** Visual smoke on sign-in; `captain-onboarding.spec.js` adapted for Ghazal  
+
+---
+
+## Phase 3: Persian localization infrastructure
+
+| Tasks | Affected areas |
+|-------|----------------|
+| Add `fa` or `fa-IR` to `manifest.json` (`dir: rtl`) | `assets/common/locales/` |
+| Create `fa.json` (1311 keys) | locales |
+| `npm run i18n:build` | `languages.js` |
+| Default language `fa` for Ghazal flavor (build flag or fork config) | `i18n.js` |
+| Hide/remove language picker | `me.html`, onboarding |
+| Persian font bundling | `design.css`, `vendor/` |
+
+**Dependencies:** Phase 2 for brand strings in catalog  
+**Risks:** Incomplete catalog shows English (tests catch)  
+**Acceptance:** `check:translations` passes; `fa` in manifest  
+**Testing:** `translation-completeness.spec.js`, `all-languages.spec.js` for `fa`  
+
+---
+
+## Phase 4: Complete translation of screens and messages
+
+| Tasks | Affected areas |
+|-------|----------------|
+| Audit hardcoded HTML (me, discount, pending) | `*.html` |
+| Audit JS templates (order-history, kot, products) | `assets/**/*.js` |
+| Translate `<title>` and meta | HTML |
+| Persian help content | `help.html`, `me/help.js` |
+| Review server wording bundle for `locale=fa` | `i18n.js` refreshWording |
+
+**Dependencies:** Phase 3  
+**Risks:** Long error messages; gender/plural Persian  
+**Acceptance:** No English on any screen in Playwright fa locale run  
+**Testing:** Full Playwright suite with `posnic.language=fa` init script  
+
+---
+
+## Phase 5: RTL implementation
+
+| Tasks | Affected areas |
+|-------|----------------|
+| Screen-by-screen CSS audit | See `RTL_DESIGN_GUIDELINES.md` |
+| Fix absolute left/right in kot, cart, order-history | CSS/JS |
+| Navigation and bottom sheet | `app-design.css`, kot |
+| Bootstrap utility audit | Optional RTL CSS |
+| Gesture direction review | `mobile-gestures.js` |
+
+**Dependencies:** Phase 3 (`dir=rtl` on html)  
+**Risks:** Regressions on LTR dev builds if dual-mode kept  
+**Acceptance:** Visual baselines; `html[dir=rtl]` on all screens  
+**Testing:** RTL screenshot tests; device manual pass  
+
+---
+
+## Phase 6: Persian typography, numbers, dates, currency
+
+| Tasks | Affected areas |
+|-------|----------------|
+| Persian digit formatter | `money.js` or wrapper |
+| Toman display policy (with backend team) | `CaptainMoney.display`, bill review |
+| Jalali date formatting | order-history, shift, sales |
+| Date picker investigation | Any `input type=date` |
+| `Intl` locale `fa-IR` for numbers where appropriate | money, counts |
+
+**Dependencies:** Ghazal POS monetary API spec  
+**Risks:** Double conversion Rial/Toman; wrong minor units  
+**Acceptance:** Product owner sign-off on price display; dates in Shamsi on history  
+**Testing:** `money.test.js` extensions; manual bill fixtures  
+
+---
+
+## Phase 7: UI/UX refinement
+
+| Tasks | Affected areas |
+|-------|----------------|
+| Ghazal color tokens | `design.css`, `ui-theme.css` |
+| Polish sign-in and floor for RTL Persian | index, kot |
+| Empty/loading/error copy tone | common modules |
+| Reduce Captain-specific UX debt | Incremental |
+
+**Dependencies:** Phases 4–6  
+**Risks:** Scope creep  
+**Acceptance:** Design review checklist in `UI_UX_GUIDELINES.md`  
+**Testing:** Design specs + Playwright design tests (`*-design.spec.js`)  
+
+---
+
+## Phase 8: Backend integration verification (Ghazal POS)
+
+Aligned with `PRODUCT_DECISIONS.md`: **configurable Ghazal API base URL**, **unchanged `/captain/v1` paths** on client, backend money units verified before display conversion.
+
+| Tasks | Affected areas |
+|-------|----------------|
+| Implement/configurable Ghazal cloud base URL | `config.js` (replace hardcoded `.posnic.io` for Ghazal flavor) |
+| Confirm discovery JSON and pairing | `onboarding.js` |
+| Auth grant compatibility | `access.js`, login |
+| Route parity (same paths, Ghazal server) | All API callers — no client renames in initial release |
+| Pairing / QR format | `onboarding.js` |
+| Currency fields from branch settings | `money.js` remember |
+| Item `translations` for fa | item-localization |
+| Disable Posnic-only flows if unsupported | Feature flags |
+
+**Dependencies:** Ghazal POS server available in staging  
+**Risks:** Silent API mismatch; production outage  
+**Acceptance:** E2E order flow against Ghazal staging  
+**Testing:** `check:device` against Ghazal URL; contract tests
+
+---
+
+## Phase 9: Testing and release preparation
+
+| Tasks | Affected areas |
+|-------|----------------|
+| Update Playwright defaults for Ghazal | `tests/` |
+| `npm run check` green | CI/hooks |
+| Release signing with Ghazal DN | `setup-release-signing.js` |
+| Store metadata Persian | External |
+| CHANGELOG and version scheme | `package.json` policy |
+| AGPL compliance artifact | LICENSE, source offer |
+
+**Dependencies:** All prior phases  
+**Risks:** Hook failures block release  
+**Acceptance:** APK/IPA smoke; documentation updated  
+**Testing:** Full `npm run check`; `build:apk:release`  
+
+---
+
+## Recommended implementation order
+
+```mermaid
+flowchart LR
+  P1[Phase 1 Docs] --> P2[Phase 2 Branding]
+  P2 --> P3[Phase 3 i18n infra]
+  P3 --> P4[Phase 4 Translate]
+  P3 --> P5[Phase 5 RTL]
+  P4 --> P6[Phase 6 Numbers/dates/money]
+  P5 --> P6
+  P6 --> P7[Phase 7 UX polish]
+  P7 --> P8[Phase 8 Ghazal backend]
+  P8 --> P9[Phase 9 Release]
+```
+
+**Parallelism:** Phases 4 and 5 can overlap after Phase 3. Phase 8 should start early with **read-only** API discovery even if UI phases continue on Posnic staging.
+
+## Risk register (summary)
+
+| Risk | Mitigation |
+|------|------------|
+| API contract drift | Phase 8 staging; no invented endpoints |
+| Toman/Rial confusion | Server-led policy; unit tests |
+| RTL layout regressions | Screenshot tests per screen |
+| App ID change | Communicate reinstall; MDM rollout plan |
+| AGPL obligations | Legal review for distribution |
