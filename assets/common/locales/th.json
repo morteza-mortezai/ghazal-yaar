@@ -884,6 +884,7 @@
   "Tables may be out of date. Reconnecting… You can still take a new order.": "ข้อมูลโต๊ะอาจไม่เป็นปัจจุบัน กำลังเชื่อมต่อใหม่… ยังรับออเดอร์ใหม่ได้",
   "Tables unavailable": "ข้อมูลโต๊ะไม่พร้อมใช้งาน",
   "Take Away": "สั่งกลับบ้าน",
+  "Take Away {0}": "สั่งกลับบ้าน {0}",
   "Take a photo of a paper order": "Take a photo of a paper order",
   "Take away": "สั่งกลับบ้าน",
   "Take off": "นำออก",

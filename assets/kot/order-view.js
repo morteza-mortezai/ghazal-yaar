@@ -23,6 +23,9 @@
  function actionSheet(sheet,photos=false){
   const t=value=>root.I18N?.t(value)||value;
   const dialog=document.createElement('dialog');dialog.className='order-action-sheet';
+  const html=root.document?.documentElement;
+  if(html?.dir)dialog.dir=html.dir;
+  if(html?.lang)dialog.lang=html.lang;
   const header=document.createElement('header');const title=document.createElement('h2');
   title.textContent=t(photos?'Order photos':'More options');title.id='order-action-title';dialog.setAttribute('aria-labelledby',title.id);
   const close=document.createElement('button');close.type='button';close.className='order-action-close';close.setAttribute('aria-label',t('Close'));close.textContent='×';header.append(title,close);dialog.append(header);
@@ -46,7 +49,7 @@
     button.onclick=()=>{finish();if(selector==='.order-photos-panel')actionSheet(sheet,true);else source.click();};body.append(button);
    }
   }
-  sheet.append(dialog);dialog.showModal();close.focus();
+  (root.document?.body||sheet).append(dialog);dialog.showModal();close.focus();
  }
  document.addEventListener('click',event=>{
   const more=event.target.closest('[data-order-more]');

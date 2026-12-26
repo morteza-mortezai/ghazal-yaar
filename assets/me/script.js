@@ -14,6 +14,9 @@
 
     const at = (id) => document.getElementById(id);
 
+    const t = (text) => (typeof I18N !== 'undefined' ? I18N.t(text) : text);
+    const fmt = (text, values) => (typeof I18N !== 'undefined' ? I18N.format(text, values) : text);
+
     const money = (amount) =>
         window.CaptainMoney?.display ? window.CaptainMoney.display(amount) : String(Number(amount) || 0);
 
@@ -31,7 +34,7 @@
         }
         for (const target of [line, at('me-home-who')].filter(Boolean)) {
             target.translate = !name;
-            target.textContent = name || 'Signed in on this phone';
+            target.textContent = name || t('Signed in on this phone');
         }
     }
 
@@ -51,9 +54,12 @@
                 branch_id: localStorage.getItem('branch_id') || '',
             });
             const data = (said && said.data) || {};
-            cell.textContent = data.orders
-                ? money(data.total) + ' · ' + data.orders + (data.orders === 1 ? ' order' : ' orders')
-                : 'Nothing yet';
+            const orders = Number(data.orders) || 0;
+            cell.textContent = orders
+                ? money(data.total) +
+                  ' · ' +
+                  fmt(orders === 1 ? '{0} order' : '{0} orders', [orders])
+                : t('Nothing yet');
         } catch (e) {
             cell.textContent = '';
         }
@@ -74,8 +80,8 @@
             on = false;
         }
 
-        state.textContent = on ? 'On' : 'Off';
-        row.querySelector('.me-row-label').textContent = on ? 'Change the PIN' : 'Use a PIN (optional)';
+        state.textContent = on ? t('On') : t('Off');
+        row.querySelector('.me-row-label').textContent = on ? t('Change the PIN') : t('Use a PIN (optional)');
         off.hidden = true;
         row.hidden = !on;
         if (at('me-pin-enabled')) at('me-pin-enabled').checked = on;
@@ -231,6 +237,14 @@
         at('me-sign-out')?.addEventListener('click', () => CaptainAccount.change('staff'));
     }
 
+    function paintDynamicCopy() {
+        paintWho();
+        paintLock();
+        paintPreferences();
+        paintToday();
+        window.CaptainMe?.render();
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
         paintWho();
         paintLock();
@@ -241,4 +255,6 @@
         wireAccount();
         paintToday();
     });
+
+    globalThis.addEventListener('posnic:language-changed', paintDynamicCopy);
 })();

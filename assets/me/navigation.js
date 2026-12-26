@@ -27,6 +27,7 @@
     document.getElementById("me-back").addEventListener("click", back);
     render();
   });
+  globalThis.addEventListener("posnic:language-changed", render);
   window.addEventListener("hashchange", () => {
     window.CaptainProfile?.back();
     if (window.CaptainProfile?.active) {

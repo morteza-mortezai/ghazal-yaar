@@ -7,7 +7,11 @@
     cleaningEnabled = false,
     selected = null,
     busy = false,
-    dirty = false, editingSettings = false, closeReview = false, closeRequest = null;
+    dirty = false,
+    editingSettings = false,
+    closeReview = false,
+    closeRequest = null,
+    statusKey = "";
   const parameters = new URLSearchParams(location.search), fromFloor = parameters.get("source") === "floor";
   let requestedTable = parameters.get("table");
   const at = (id) => document.getElementById(id);
@@ -20,7 +24,12 @@
         held: "Held",
       }[row.status] || "Available",
     );
-  const say = (text) => (at("table-management-message").textContent = t(text));
+  const say = (text) => {
+    statusKey = text || "";
+    const el = at("table-management-message");
+    el.textContent = statusKey;
+    if (statusKey) window.I18N?.apply(el);
+  };
   async function load() {
     if (busy || selected) return false;
     busy = true;
@@ -172,6 +181,9 @@
         .forEach((el) => (el.disabled = false));
     }
   }
+  globalThis.addEventListener("posnic:language-changed", () => {
+    if (statusKey) say(statusKey);
+  });
   document.addEventListener("DOMContentLoaded", () => {
     at("tables-back").onclick = back;
     at("tables-refresh").onclick = async () => {

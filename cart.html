@@ -212,7 +212,7 @@
                     : 'Table ' + table;
             } else if (type === 'Take away' && takeawayNumber) {
                 strong.textContent = window.I18N
-                    ? I18N.t('Take Away') + ' ' + takeawayNumber
+                    ? I18N.format('Take Away {0}', [takeawayNumber])
                     : 'Take Away ' + takeawayNumber;
             } else {
                 strong.textContent = window.I18N && type ? I18N.t(type) : (type || '');

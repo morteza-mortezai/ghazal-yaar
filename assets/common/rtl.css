@@ -129,9 +129,28 @@ html[dir="rtl"] .kot-sliding-panel {
   box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
 }
 
-html[dir="rtl"] .order-workspace .order-action-arrow,
-html[dir="rtl"] .history-view-arrow,
-html[dir="rtl"] .history-action-arrow {
+/* Keep table-detail chrome on the start edge: close, then prev/next, then title. */
+html[dir="rtl"] .kot-sliding-panel .sliding-panel-header {
+  justify-content: flex-start;
+}
+html[dir="rtl"] .kot-sliding-panel .sliding-panel-header .panel-close-btn {
+  order: 0;
+}
+html[dir="rtl"] .kot-sliding-panel .sliding-panel-header .mobile-detail-nav {
+  order: 1;
+  margin-inline-start: 0;
+}
+html[dir="rtl"] .kot-sliding-panel .sliding-panel-header :is(.panel-title, #panel-title) {
+  order: 2;
+}
+
+html[dir="rtl"] .order-action-sheet,
+html[dir="rtl"] .history-action-sheet {
+  direction: rtl;
+  text-align: start;
+}
+
+html[dir="rtl"] :is(.order-action-arrow, .history-view-arrow, .history-action-arrow) {
   transform: scaleX(-1);
 }
 
@@ -148,6 +167,16 @@ html[dir="rtl"] #ask-price-field {
 }
 
 html[dir="rtl"] #ask-price-tax strong {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] #captain-payments header {
+  direction: rtl;
+  text-align: start;
+}
+
+html[dir="rtl"] #captain-payments h2 small {
   direction: ltr;
   unicode-bidi: isolate;
 }

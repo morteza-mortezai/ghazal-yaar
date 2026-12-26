@@ -34,10 +34,14 @@
             header.append(nav);
         }
         const entries = adapter.entries(), index = entries.findIndex(entry => entry.id === adapter.current());
+        const single = entries.length <= 1;
         nav.querySelector('.mobile-detail-position').textContent = index >= 0 ? `${index + 1} / ${entries.length}` : '';
         const busy = navigating || pending || adapter.busy();
-        nav.querySelector('[data-detail-step="-1"]').disabled = !!busy || index <= 0;
-        nav.querySelector('[data-detail-step="1"]').disabled = !!busy || index < 0 || index >= entries.length - 1;
+        for (const selector of ['[data-detail-step="-1"]', '[data-detail-step="1"]', '.mobile-detail-position']) {
+            const node = nav.querySelector(selector);
+            node.hidden = single;
+            if (selector !== '.mobile-detail-position') node.disabled = !!busy || (selector.includes('-1') ? index <= 0 : index < 0 || index >= entries.length - 1);
+        }
         nav.querySelector('[data-mobile-refresh]').disabled = !!busy;
     }
     async function step(amount) {

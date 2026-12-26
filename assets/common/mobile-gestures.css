@@ -23,7 +23,7 @@ html.mobile-refresh-enabled { overscroll-behavior-y: none; }
 .mobile-detail-nav { display:flex; align-items:center; gap:4px; margin-inline-start:auto; }
 .mobile-detail-nav button { min-width:44px; min-height:44px; border:1px solid var(--line,#d6deeb); border-radius:10px; background:var(--surface,#fff); color:var(--ink,#162338); font-size:24px; }
 .mobile-detail-nav button:disabled { opacity:.35; }
-.mobile-detail-position { min-width:40px; text-align:center; font-size:12px; }
+.mobile-detail-position { min-width:40px; text-align:center; font-size:12px; direction:ltr; unicode-bidi:isolate; }
 .sliding-panel-header, #orderDetailsModal .modal-header { flex-wrap:wrap; gap:8px; }
 [dir="rtl"] .mobile-detail-nav [data-detail-step] { transform:scaleX(-1); }
 #mobile-refresh-status { z-index:1100; }

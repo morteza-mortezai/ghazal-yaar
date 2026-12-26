@@ -884,6 +884,7 @@
   "Tables may be out of date. Reconnecting… You can still take a new order.": "テーブル情報が古い可能性があります。再接続中… 新しい注文は引き続き受けられます。",
   "Tables unavailable": "テーブル情報を取得できません",
   "Take Away": "お持ち帰り",
+  "Take Away {0}": "お持ち帰り {0}",
   "Take a photo of a paper order": "Take a photo of a paper order",
   "Take away": "お持ち帰り",
   "Take off": "外す",
