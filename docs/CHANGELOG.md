@@ -4,6 +4,13 @@ All notable changes to the **ghazal yaar project documentation** are recorded he
 
 ## [Unreleased]
 
+### Changed — 2026-12-26 (Phase 4: Persian translation pass)
+
+- Polished `fa.json`: glossary sweep (`npm run fa:sweep`), professional overrides in `scripts/fa-overrides.json`, partial-English leak repair (~340 keys).
+- Strengthened validation: `check:fa` English-leak detection; `fa:gaps` allowlist for brands/tech tokens.
+- Dynamic UI copy: `I18N.t` / `I18N.format` in KOT, products, cart, connect, paper-order for strings that do not auto-translate.
+- Tooling: `scripts/fa-sweep-glossary.js`, `scripts/fa-word-map.json`, `scripts/fa-refresh-leaks.js` (MyMemory refresh when rate limits allow).
+
 ### Added — 2026-12-26 (Phase 3: Persian localization infrastructure)
 
 - Persian locale `fa` (RTL) in `manifest.json`; full catalog `assets/common/locales/fa.json` (1311 keys).

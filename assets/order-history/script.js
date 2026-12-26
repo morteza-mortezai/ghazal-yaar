@@ -675,7 +675,7 @@ function generateTableFilterButtons() {
         const btn = document.createElement('button');
         btn.className = 'table-filter-btn';
         btn.setAttribute('data-table', tableNum);
-        btn.textContent = 'Table ' + tableNum;
+        btn.textContent = I18N.format('Table {0}', [tableNum]);
         btn.onclick = () => filterByTable(tableNum);
         container.appendChild(btn);
     });

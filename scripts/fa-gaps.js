@@ -16,7 +16,10 @@ const weakFa = [...fromMarkup().keys()].filter(key => {
   const value = fa[key];
   if (!value || value === key) return true;
   return /[a-zA-Z]{5,}/.test(
-    value.replace(/ghazal|KOT|Wi-Fi|PIN|POS|Community|http/gi, ''),
+    value.replace(
+      /ghazal yaar|ghazal|Ghazal Cloud|Ghazal POS|POSNIC|KOT|Wi-Fi|WiFi|PIN|POS\b|Community|http|Cloud|azure|system tray/gi,
+      '',
+    ),
   );
 });
 

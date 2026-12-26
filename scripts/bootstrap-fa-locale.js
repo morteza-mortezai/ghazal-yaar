@@ -13,7 +13,7 @@ const ar = fs.existsSync(path.join(dir, 'ar.json'))
   ? require(path.join(dir, 'ar.json'))
   : null;
 const terminology = require(path.join(__dirname, 'fa-terminology.json'));
-const overridesPath = path.join(dir, 'fa-overrides.json');
+const overridesPath = path.join(__dirname, 'fa-overrides.json');
 const outPath = path.join(dir, 'fa.json');
 
 const PROTECTED = [
@@ -151,4 +151,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { applyGlossary, shield, unshield };
+module.exports = { applyGlossary, shield, unshield, translate };

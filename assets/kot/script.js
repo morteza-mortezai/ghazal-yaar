@@ -86,12 +86,12 @@ function changeServer() {
         }
         if (name) {
             const label = document.createElement('span');
-            label.textContent = 'Signed in as ';
+            label.textContent = I18N.t('Signed in as') + ' ';
             const person = document.createElement('bdi');
             person.setAttribute('translate', 'no');
             person.textContent = name;
             who.replaceChildren(label, person);
-        } else who.textContent = 'Signed in on this phone';
+        } else who.textContent = I18N.t('Signed in on this phone');
     }
 
     /* Which build this phone is on, said plainly enough to read down a
@@ -389,7 +389,7 @@ document.addEventListener('click', async function (event) {
 
     button.disabled = true;
     const said = button.textContent;
-    button.textContent = 'Asking...';
+    button.textContent = I18N.t('Asking...');
     try {
         const branchId = localStorage.getItem('branch_id') || null;
         const who = (() => {
@@ -944,7 +944,7 @@ document.addEventListener('DOMContentLoaded', function() {
                  */
                 confirmBtn.disabled = true;
                 confirmBtn.dataset.said = confirmBtn.textContent;
-                confirmBtn.textContent = 'Cancelling...';
+                confirmBtn.textContent = I18N.t('Cancelling...');
                 showSectionLoader('sliding-panel-content');
                 
                 // Find the order from stored currentKotOrders

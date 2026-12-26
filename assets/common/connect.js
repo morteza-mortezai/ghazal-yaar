@@ -136,7 +136,7 @@
     if (!sheet || !video) return;
 
     sheet.hidden = false;
-    note.textContent = 'Point at the code by the till.';
+    note.textContent = I18N.t('Point at the code by the till.');
 
     try {
       /* The back camera, where a phone has one. `exact` would refuse outright
@@ -199,7 +199,7 @@
           }
           /* A code that is not ours. Keep looking rather than closing the
              camera: the till's code is probably next to whatever this was. */
-          note.textContent = 'That code is not a Ghazal POS shop. Keep looking.';
+          note.textContent = I18N.t('That code is not a Ghazal POS shop. Keep looking.');
         }
       }
       setTimeout(tick, SCAN_INTERVAL_MS);

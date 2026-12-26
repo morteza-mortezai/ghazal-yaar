@@ -149,7 +149,7 @@
       const matches=menu.filter(p=>words.every(word=>(p.name+' '+(p.code||'')).toLocaleLowerCase().includes(word))).slice(0,80);
       const results=picker.querySelector('[data-results]');results.replaceChildren();
       for(const product of matches){const button=document.createElement('button');button.type='button';button.textContent=product.name;button.onclick=()=>choose(product);results.append(button);}
-      if(!matches.length){const empty=document.createElement('p');empty.textContent='Nothing matched yet.';results.append(empty);}
+      if(!matches.length){const empty=document.createElement('p');empty.textContent=I18N.t('Nothing matched yet.');results.append(empty);}
     };
     picker.querySelector('[data-back]').onclick=()=>{picker.close();picker.remove();};
     picker.querySelector('[data-quick]').onclick=async()=>{
@@ -218,7 +218,7 @@
       draft.uploadId=id;await storage(draft);render();message('Photo uploaded');
     }catch(e){
       status.textContent=e.message||'Could not save. Please try again.';
-      const retry=document.createElement('button');retry.type='button';retry.textContent='Retry';retry.onclick=uploadPhoto;status.append(retry);
+      const retry=document.createElement('button');retry.type='button';retry.textContent=I18N.t('Retry');retry.onclick=uploadPhoto;status.append(retry);
     }finally{busy=false;dialog.querySelector('[data-content]').inert=false;dialog.querySelector('.paper-actions').inert=false;}
   }
   async function process() {

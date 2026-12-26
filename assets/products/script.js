@@ -347,11 +347,11 @@ async function syncFrequentQtyFromMain(id) {
         const initial = parseInt(initialRaw, 10);
 
         if (initial === -1) {
-            stockBadge.textContent = 'Stock: ∞';
+            stockBadge.textContent = I18N.t('Stock: ∞');
         } else {
             let remaining = initial - q;
             if (remaining < 0) remaining = 0;
-            stockBadge.textContent = 'Stock: ' + remaining;
+            stockBadge.textContent = I18N.format('Stock: {0}', [remaining]);
         }
     }
 
@@ -1235,14 +1235,14 @@ async function renderCartSummaryIntoSheet(snapshot) {
     if (!bodyEl || !subtitleEl) return;
     let cart;
     try { cart = snapshot || await getCartData(); }
-    catch { if (ticket === cartSummaryGeneration) subtitleEl.textContent = 'Could not load the bill.'; return; }
+    catch { if (ticket === cartSummaryGeneration) subtitleEl.textContent = I18N.t('Could not load the bill.'); return; }
     if (ticket !== cartSummaryGeneration) return;
     const lines = Array.isArray(cart) ? cart.filter(item => Number(item.quantity) > 0) : [];
     const quantity = lines.reduce((sum,item) => sum + Number(item.quantity),0);
     subtitleEl.textContent = quantity === 1 ? '1 item' : `${quantity} items`;
     bodyEl.replaceChildren();
     if (!lines.length) {
-        const empty = document.createElement('p'); empty.textContent = 'No items in cart.'; bodyEl.append(empty); return;
+        const empty = document.createElement('p'); empty.textContent = I18N.t('No items in cart.'); bodyEl.append(empty); return;
     }
     const list = document.createElement('ul'); list.className = 'menu-basket-lines';
     for (const item of lines) {
@@ -1257,7 +1257,7 @@ async function renderCartSummaryIntoSheet(snapshot) {
         row.append(details,amount); list.append(row);
     }
     const total = document.createElement('div'); total.className = 'menu-basket-total';
-    const label = document.createElement('strong'); label.textContent = 'Total';
+    const label = document.createElement('strong'); label.textContent = I18N.t('Total');
     const amount = document.createElement('strong'); amount.translate = false;
     amount.textContent = CaptainMoney.display(lines.reduce((sum,item)=>sum+Number(item.quantity)*unitPrice(item),0));
     total.append(label,amount); bodyEl.append(list,total);

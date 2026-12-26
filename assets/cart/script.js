@@ -50,7 +50,7 @@ async function renderCartSummaryIntoSheet() {
     }
 
     if (!Array.isArray(cart) || cart.length === 0) {
-        subtitleEl.textContent = 'Cart is empty';
+        subtitleEl.textContent = I18N.t('Cart is empty');
         bodyEl.innerHTML = '<p style="font-size:13px;color:#777;">No items in cart.</p>';
         return;
     }

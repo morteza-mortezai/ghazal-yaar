@@ -36,6 +36,21 @@ function fields(s) {
   return (String(s).match(/\{\d+\}/g) || []).sort().join(',');
 }
 
+const ALLOW_LATIN =
+  /ghazal yaar|ghazal|Ghazal Cloud|Ghazal POS|POSNIC|KOT|Wi-Fi|WiFi|PIN|POS\b|Community|http|UPI|INR|QR|API|Cloud|azure|system tray|markup/gi;
+const ignoreKeys = new Set(require('./translation-source-exclusions.json'));
+let englishLeaks = 0;
+for (const key of Object.keys(en)) {
+  if (ignoreKeys.has(key)) continue;
+  const value = fa[key];
+  if (!value || value === key) continue;
+  if (/[a-zA-Z]{5,}/.test(String(value).replace(ALLOW_LATIN, ''))) {
+    englishLeaks++;
+    if (englishLeaks <= 8) errors.push(`fa: probable English leak in ${key.slice(0, 70)}`);
+  }
+}
+if (englishLeaks > 8) errors.push(`fa: … and ${englishLeaks - 8} more probable English leaks`);
+
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exitCode = 1;

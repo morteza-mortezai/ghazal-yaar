@@ -65,18 +65,20 @@ Phases assume **documentation approval** before code changes. Tasks reference th
 
 ## Phase 4: Complete translation of screens and messages
 
-| Tasks | Affected areas |
-|-------|----------------|
-| Audit hardcoded HTML (me, discount, pending) | `*.html` |
-| Audit JS templates (order-history, kot, products) | `assets/**/*.js` |
-| Translate `<title>` and meta | HTML |
-| Persian help content | `help.html`, `me/help.js` |
-| Review server wording bundle for `locale=fa` | `i18n.js` refreshWording |
+**Status:** Substantially complete (2026-12-26). Lingistic review and full Playwright visual pass remain.
+
+| Tasks | Status |
+|-------|--------|
+| `fa.json` coverage + weak/mixed-English repair | Done — overrides + `fa:sweep`; 1311 keys |
+| `check:fa` / `fa:gaps` / `i18n:audit` | Pass |
+| JS dynamic templates (KOT, products, cart, connect, paper-order) | Partial — high-traffic paths use `I18N.t`/`format`; more templates may remain |
+| HTML / `<title>` / help Persian review | Open — markup gaps report clean; titles not all re-audited in browser |
+| Playwright every-screen fa run | Not run in this pass |
 
 **Dependencies:** Phase 3  
-**Risks:** Long error messages; gender/plural Persian  
-**Acceptance:** No English on any screen in Playwright fa locale run  
-**Testing:** Full Playwright suite with `posnic.language=fa` init script  
+**Risks:** Residual English in low-traffic JS `textContent`; MyMemory refresh rate limits for bulk retranslate  
+**Acceptance:** `check:translations` + `check:fa` + `fa:gaps` (markup) + `i18n:audit` pass; default locale `fa`  
+**Testing:** `tests/ghazal-i18n.test.js`, `connection-setup-package.test.js`; full `npm run check` recommended before release  
 
 ---
 

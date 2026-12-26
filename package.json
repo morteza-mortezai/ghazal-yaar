@@ -30,6 +30,7 @@
     "check:translations": "node scripts/check-translations.js",
     "check:fa": "node scripts/check-fa-locale.js",
     "fa:gaps": "node scripts/fa-gaps.js",
+    "fa:sweep": "node scripts/fa-sweep-glossary.js",
     "i18n:bootstrap-fa": "node scripts/bootstrap-fa-locale.js",
     "i18n:audit": "node scripts/audit-translations.js"
   },

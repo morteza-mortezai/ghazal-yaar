@@ -368,7 +368,7 @@
         media.appendChild(mark);
       }
       if (mark) {
-        if (left) mark.textContent = 'Stock: ' + left;
+        if (left) mark.textContent = I18N.format('Stock: {0}', [left]);
         else mark.remove();
       }
     }

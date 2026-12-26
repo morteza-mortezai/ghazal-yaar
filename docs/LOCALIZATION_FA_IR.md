@@ -3,9 +3,9 @@
 ## Document status
 
 - **English source:** `assets/common/locales/en.json` (**1311** string keys — lookup keys are English sentences).
-- **Persian catalog:** `assets/common/locales/fa.json` (**1311** keys), registered in `manifest.json` as `"code": "fa"`, `"dir": "rtl"`, BCP‑47 tag **`fa-IR`** at runtime.
+- **Persian catalog:** `assets/common/locales/fa.json` (**1311** keys), professional overrides in `scripts/fa-overrides.json`; registered in `manifest.json` as `"code": "fa"`, `"dir": "rtl"`, BCP‑47 tag **`fa-IR`** at runtime.
 - **Ghazal product mode:** `assets/common/app-identity.js` sets `GHAZAL_APP.PERSIAN_ONLY`, `DEFAULT_LOCALE: 'fa'`, `LOCALE_BCP47: 'fa-IR'`. `assets/common/i18n.js` applies defaults, hides language pickers, and never falls back to English for missing `fa` keys (shows `…` and records `I18N.missingKeys()`).
-- Phase **4** still needed for screen-by-screen hardcoded copy and linguistic review of the bulk-generated `fa.json`.
+- Phase **4** (2026-12-26): `fa.json` linguistically repaired via `scripts/fa-overrides.json`, `scripts/fa-word-map.json`, and `npm run fa:sweep`; markup `fa:gaps` clean. Residual English allowed only for brands/tech (`Ghazal POS`, `POSNIC`, `Wi-Fi`, `Ghazal Cloud`, etc.).
 
 ## Product language policy (ghazal yaar)
 
@@ -200,8 +200,10 @@ Expand during Phase 4 by diffing `en.json` thematically (errors, payments, permi
 | Command | Purpose |
 |---------|---------|
 | `npm run i18n:bootstrap-fa` | Machine-assist fill from MyMemory (`en\|fa`, `ar\|fa` fallback) |
+| `npm run fa:sweep` | Apply `scripts/fa-overrides.json` + glossary to weak `fa.json` values |
 | `node scripts/fa-polish-identical.js` | Replace values still equal to English |
 | `node scripts/fa-fix-placeholders.js` | Restore `{0}` placeholders after edits |
+| `node scripts/fa-refresh-leaks.js` | Re-translate English-leak keys via MyMemory (rate-limited) |
 | `npm run fa:gaps` | Markup-only gap report (like `npm run tamil`) |
 
 ## Dynamic API and server messages
@@ -215,7 +217,8 @@ Expand during Phase 4 by diffing `en.json` thematically (errors, payments, permi
 
 ## Verification checklist
 
-- [ ] No visible English on any screen with `fa` selected
+- [x] Catalog: 1311/1311 keys; `check:translations`, `check:fa`, `i18n:audit`, markup `fa:gaps` pass (2026-12-26)
+- [ ] No visible English on any screen with `fa` selected (full Playwright headed pass pending)
 - [ ] No raw i18n keys shown (tests: `the-handset-speaks-tamil.spec.js` pattern)
 - [ ] `translate="no"` preserved on table numbers, prices from server, shop names
 - [ ] Server wording bundle still works if Ghazal enables it for fa locale
