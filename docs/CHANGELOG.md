@@ -4,6 +4,13 @@ All notable changes to the **ghazal yaar project documentation** are recorded he
 
 ## [Unreleased]
 
+### Added — 2026-12-26 (Phase 5: RTL implementation)
+
+- `assets/common/rtl.css` linked from all 17 application HTML entry points; document defaults `lang="fa-IR" dir="rtl"`.
+- `GHAZAL_APP.bootstrapDocumentLocale()` for early RTL before `I18N` paints.
+- Logical layout fixes: KOT sliding panel, floor new-order FAB, requests dock, order-history actions, setup/connection flows, thank-you receipt facts.
+- Tests: `tests/ghazal-rtl.test.js`.
+
 ### Changed — 2026-12-26 (Phase 4: Persian translation pass)
 
 - Polished `fa.json`: glossary sweep (`npm run fa:sweep`), professional overrides in `scripts/fa-overrides.json`, partial-English leak repair (~340 keys).

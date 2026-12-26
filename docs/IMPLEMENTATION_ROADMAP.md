@@ -84,18 +84,20 @@ Phases assume **documentation approval** before code changes. Tasks reference th
 
 ## Phase 5: RTL implementation
 
-| Tasks | Affected areas |
-|-------|----------------|
-| Screen-by-screen CSS audit | See `RTL_DESIGN_GUIDELINES.md` |
-| Fix absolute left/right in kot, cart, order-history | CSS/JS |
-| Navigation and bottom sheet | `app-design.css`, kot |
-| Bootstrap utility audit | Optional RTL CSS |
-| Gesture direction review | `mobile-gestures.js` |
+**Status:** Complete (application code, 2026-12-26). Residual legacy CSS audit optional.
+
+| Tasks | Status |
+|-------|--------|
+| `rtl.css` + `bootstrapDocumentLocale()`; all Vite HTML `fa-IR` / `rtl` | Done |
+| KOT sliding panel, floor FAB, requests dock, setup/shop-connections | Done (logical CSS) |
+| Shared mixed LTR rules (money, server fields, receipts) | Done in `rtl.css` |
+| products/cart/order-history deep physical-property sweep | Partial |
+| Playwright RTL snapshots for `fa` | Not run in this pass |
 
 **Dependencies:** Phase 3 (`dir=rtl` on html)  
 **Risks:** Regressions on LTR dev builds if dual-mode kept  
-**Acceptance:** Visual baselines; `html[dir=rtl]` on all screens  
-**Testing:** RTL screenshot tests; device manual pass  
+**Acceptance:** `html[dir=rtl]` on all screens; `tests/ghazal-rtl.test.js` pass  
+**Testing:** `npm run build`; manual sign-in / account / floor; full Playwright RTL pass open  
 
 ---
 

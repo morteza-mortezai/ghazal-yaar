@@ -1,0 +1,109 @@
+/* Ghazal Serve — RTL layout layer (fa-IR). Loads after i18n.css; requires html[dir="rtl"]. */
+
+html[dir="rtl"] body {
+  text-align: start;
+}
+
+/* Bootstrap 5 physical utilities → logical behavior in RTL */
+html[dir="rtl"] .text-start { text-align: start !important; }
+html[dir="rtl"] .text-end { text-align: end !important; }
+html[dir="rtl"] .ms-auto { margin-inline-start: auto !important; margin-inline-end: 0 !important; }
+html[dir="rtl"] .me-auto { margin-inline-end: auto !important; margin-inline-start: 0 !important; }
+html[dir="rtl"] .ms-1, html[dir="rtl"] .ms-2, html[dir="rtl"] .ms-3 {
+  margin-inline-start: var(--bs-spacer, 1rem) !important;
+  margin-left: 0 !important;
+}
+html[dir="rtl"] .me-1, html[dir="rtl"] .me-2, html[dir="rtl"] .me-3 {
+  margin-inline-end: var(--bs-spacer, 1rem) !important;
+  margin-right: 0 !important;
+}
+html[dir="rtl"] .float-start { float: inline-start !important; }
+html[dir="rtl"] .float-end { float: inline-end !important; }
+
+/* Technical / Latin content — keep readable digit and URL order */
+html[dir="rtl"] input[type="url"],
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] input[type="number"],
+html[dir="rtl"] input[inputmode="numeric"],
+html[dir="rtl"] input[inputmode="decimal"],
+html[dir="rtl"] #captain-server,
+html[dir="rtl"] #captain-code,
+html[dir="rtl"] .captain-ltr,
+html[dir="rtl"] [data-direction="ltr"],
+html[dir="rtl"] .me-row-value,
+html[dir="rtl"] .sales-total-value,
+html[dir="rtl"] .menu-basket-lines li > span,
+html[dir="rtl"] .menu-basket-total > span:last-child {
+  direction: ltr;
+  text-align: end;
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .ui-choice,
+html[dir="rtl"] .setup-link,
+html[dir="rtl"] .setup-results button,
+html[dir="rtl"] #shop-connections,
+html[dir="rtl"] .paper-item-choice,
+html[dir="rtl"] .paper-menu-picker [data-results] button {
+  text-align: start;
+}
+
+html[dir="rtl"] .setup-settings {
+  margin-inline-start: auto;
+  margin-left: 0;
+}
+
+html[dir="rtl"] #captain-code-options input[type="checkbox"] {
+  margin-inline-end: 6px;
+  margin-right: 0;
+}
+
+/* Directional icons */
+html[dir="rtl"] .me-chevron,
+html[dir="rtl"] .fa-chevron-right,
+html[dir="rtl"] .fa-chevron-left,
+html[dir="rtl"] .fa-arrow-left,
+html[dir="rtl"] .fa-arrow-right,
+html[dir="rtl"] .fa-long-arrow-alt-left,
+html[dir="rtl"] .fa-long-arrow-alt-right {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] #popup {
+  right: auto;
+  inset-inline-end: 16px;
+}
+@media (max-width: 480px) {
+  html[dir="rtl"] #popup {
+    inset-inline-end: 12px;
+  }
+}
+html[dir="rtl"] #popup button {
+  float: inline-end;
+  margin-inline-start: 12px;
+  margin-left: 0;
+}
+
+html[dir="rtl"] table td.right,
+html[dir="rtl"] table th.right {
+  text-align: end;
+  direction: ltr;
+}
+
+html[dir="rtl"] .kot-right {
+  margin-left: 0;
+  margin-inline-start: 36px;
+}
+
+html[dir="rtl"] #editOrderModal.inline-order-editor .editor-footer {
+  left: auto;
+  right: auto;
+  inset-inline-start: var(--order-footer-left, 0px);
+  inset-inline-end: auto;
+}
+
+html[dir="rtl"] .dish-serving {
+  margin: 0 0 8px 8px;
+  margin-inline: 0 8px;
+}

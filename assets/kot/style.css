@@ -307,24 +307,25 @@ body {
     color: #10b981;
 }
 
-/* Sliding Panel - Right to Left */
+/* Sliding panel — inset from inline-end (right in LTR, left in RTL) */
 .kot-sliding-panel {
     position: fixed;
     top: 0;
-    right: -100%;
+    inset-inline-end: -100%;
+    inset-inline-start: auto;
     width: 100%;
     max-width: 100%;
     height: 100vh;
     background: var(--card-bg);
     box-shadow: -4px 0 20px rgba(0, 0, 0, 0.3);
     z-index: 1000;
-    transition: right 0.4s ease-in-out;
+    transition: inset-inline-end 0.4s ease-in-out;
     display: flex;
     flex-direction: column;
 }
 
 .kot-sliding-panel.open {
-    right: 0;
+    inset-inline-end: 0;
 }
 
 .sliding-panel-header {

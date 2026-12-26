@@ -87,7 +87,7 @@
 
 /* Distinguish the current unsent batch from earlier kitchen instructions. */
 #current-order-items .editor-items-heading { margin: 16px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-secondary, #64748b); }
-#current-order-items .order-item-card[data-draft-line="true"] { border-left: 3px solid #2457e6; padding-left: 12px; }
+#current-order-items .order-item-card[data-draft-line="true"] { border-inline-start: 3px solid #2457e6; padding-inline-start: 12px; }
 #current-order-items .qty-btn[aria-label="Add again"] { width: auto; padding-inline: 10px; gap: 4px; }
 @media(max-width: 380px) { #current-order-items .editor-repeat-label { display: none; } }
 

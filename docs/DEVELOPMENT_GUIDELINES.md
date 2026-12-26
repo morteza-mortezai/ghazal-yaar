@@ -39,11 +39,12 @@
 
 ## RTL requirements
 
-1. Register Persian with `"dir": "rtl"` in `manifest.json`.
-2. After layout CSS changes, test with `document.documentElement.dir = 'rtl'`.
-3. Use logical CSS for new rules (`margin-inline-start`).
-4. Keep URLs, emails, passwords LTR (`i18n.css` pattern).
-5. Do not mirror checkmarks, close buttons, or QR codes without UX review.
+1. Persian is registered with `"dir": "rtl"` in `manifest.json`; static HTML uses `lang="fa-IR" dir="rtl"`.
+2. Add screen-wide RTL rules to `assets/common/rtl.css` (after `i18n.css`); prefer logical properties in page CSS (`inset-inline-end`, `text-align: start`, `border-inline-start`).
+3. After layout CSS changes, run `node --test tests/ghazal-rtl.test.js` and spot-check in the browser with `html[dir=rtl]`.
+4. Keep URLs, emails, passwords, and money amounts LTR (`i18n.css` + `rtl.css` — `.captain-ltr`, `.me-row-value`).
+5. Do not mirror checkmarks, close buttons, QR codes, or logos without UX review.
+6. Load order: `app-identity.js` before `i18n.js` so `bootstrapDocumentLocale()` runs early.
 
 ## API integration
 

@@ -1,5 +1,23 @@
 # RTL design guidelines — ghazal yaar
 
+## Ghazal Serve RTL architecture (implemented 2026-12-26)
+
+| Layer | Role |
+|-------|------|
+| **Document** | All app `*.html` entry points declare `lang="fa-IR"` and `dir="rtl"`. `GHAZAL_APP.bootstrapDocumentLocale()` in `assets/common/app-identity.js` sets the same attributes as soon as `app-identity.js` loads (before paint). |
+| **Runtime** | `I18N.use('fa')` sets `document.documentElement.lang` to `fa-IR` and `dir` from `manifest.json` (`assets/common/i18n.js`). |
+| **Global CSS** | `assets/common/i18n.css` — base RTL body alignment, Bootstrap text utility flip, technical inputs LTR. |
+| **Layout CSS** | `assets/common/rtl.css` — shared overrides loaded on every screen after `i18n.css`: mixed LTR fields, toast `#popup`, receipt numeric columns, Bootstrap margins, directional FA icons. |
+| **Component CSS** | Existing `[dir=rtl]` rules in `app-design.css`, `connection-page.css`, `me/style.css`, `editor.css`, `mobile-gestures.css`; plus logical-property fixes in page CSS (`kot/style.css` sliding panel, `floor.css` FAB, `requests-ui.css` dock, `order-history`, setup, thankyou, shop-connections). |
+
+**Mixed RTL/LTR:** Use `translate="no"` for shop content; `direction: ltr` + `unicode-bidi: isolate` for money columns, `.me-row-value`, server fields (see `rtl.css`). Optional hook: `class="captain-ltr"` or `data-direction="ltr"` on generated nodes.
+
+**Testing:** `tests/ghazal-rtl.test.js` (HTML + bootstrap + `I18N.use`); manual/visual pass on sign-in (`index.html`), account (`me.html`), floor (`kot-management.html`); run `npm run build` after CSS changes.
+
+**Known follow-ups:** Residual physical `left`/`right` in legacy page CSS (`products/style.css`, `cart/style.css`, parts of `order-history/style.css`); full Playwright RTL snapshots for `fa`; slight horizontal overflow on some account rows until remaining margins are converted to logical properties.
+
+---
+
 ## Current RTL support in Captain
 
 Captain supports RTL **only for languages marked in** `assets/common/locales/manifest.json` with `"dir": "rtl"` — today **Arabic (`ar`)** and **Urdu (`ur`)**.
@@ -8,7 +26,7 @@ Mechanism:
 
 1. `I18N.use(code)` sets `document.documentElement.dir` from manifest (`assets/common/i18n.js`).
 2. Global rules in `assets/common/i18n.css`:
-   - `html[dir="rtl"] body { text-align: right; }`
+   - `html[dir="rtl"] body { text-align: start; }` (+ `assets/common/rtl.css` for screen overrides)
    - Bootstrap logical overrides: `.text-start` / `.text-end`, `.ms-auto`
    - LTR inputs: URLs, email, password, `#captain-server`, `#captain-code`
    - Mirror chevrons: `.me-chevron`, `.fa-chevron-right`, `.fa-arrow-left`
@@ -20,7 +38,7 @@ Mechanism:
    - `assets/common/mobile-gestures.css` — detail step buttons
 4. Tests: `tests/all-languages.spec.js`, `table-capacity.spec.js`, `order-editor-flow.spec.js` (RTL screenshots).
 
-**Gap for Ghazal:** Persian (`fa`) is not in manifest; **no RTL is applied for a Persian build until** manifest + default language are set.
+**Ghazal:** Persian (`fa`) is in `manifest.json` with `"dir": "rtl"`; production builds default to `fa` / `fa-IR`.
 
 ## ghazal yaar RTL principles
 

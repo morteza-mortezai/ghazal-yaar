@@ -16,6 +16,13 @@
   const DEFAULT_LOCALE = 'fa';
   const LOCALE_BCP47 = 'fa-IR';
 
+  function bootstrapDocumentLocale() {
+    if (!PERSIAN_ONLY || typeof document === 'undefined' || !document.documentElement) return;
+    document.documentElement.lang = LOCALE_BCP47;
+    document.documentElement.dir = 'rtl';
+    document.documentElement.dataset.ghazalPersianOnly = 'true';
+  }
+
   root.GHAZAL_APP = {
     NAME,
     BRAND,
@@ -25,5 +32,8 @@
     DEFAULT_LOCALE,
     LOCALE_BCP47,
     versionLine,
+    bootstrapDocumentLocale,
   };
+
+  bootstrapDocumentLocale();
 })(window);

@@ -5,7 +5,7 @@ body { background:#f5f7fa; color:#17233b; padding:0; }
 .brand-circle { width:40px; height:40px; border-radius:12px; background:#2457e7 !important; }
 .brand-title { display:block !important; color:#17233b !important; font-size:21px; font-weight:700; letter-spacing:-.5px; }
 .brand-subtitle { color:#69758a; font-size:12px; margin-top:2px; }
-.setup-settings { margin-left:auto; width:44px; height:44px; border:1px solid #dfe5ef; background:white; color:#52617a; }
+.setup-settings { margin-inline-start:auto; width:44px; height:44px; border:1px solid #dfe5ef; background:white; color:#52617a; }
 .setup-settings svg { width:22px; height:22px; }
 .auth-card { padding:28px 24px; border:1px solid #e3e8f0 !important; border-radius:20px; margin:0; background:#fff !important; }
 #captain-onboarding { display:block; margin:0; }
@@ -27,14 +27,14 @@ body { background:#f5f7fa; color:#17233b; padding:0; }
 .setup-primary, #login-btn { display:block; width:100%; min-height:50px; border:0; border-radius:12px !important; background:#2457e7; color:white; padding:14px 16px; font-size:15px; font-weight:600 !important; box-shadow:none; }
 .setup-primary:hover, #login-btn:hover { background:#1d49c7; color:#fff; }
 .setup-primary:disabled { opacity:.55; }
-.setup-link { background:none; border:0; color:#2457e7; font-size:13px; padding:12px 0; min-height:44px; font-weight:600 !important; text-align:left; }
+.setup-link { background:none; border:0; color:#2457e7; font-size:13px; padding:12px 0; min-height:44px; font-weight:600 !important; text-align:start; }
 .setup-cloud { margin-top:28px; border-top:1px solid #e8edf4; padding-top:20px; }
 .setup-cloud > span { display:block; color:#79849a; font-size:12px; }
 .setup-cloud .setup-link { padding-bottom:0; }
 #captain-note:not(:empty) { margin:16px 0 0; padding:12px; border-radius:10px; color:#40516d; background:#f1f5fb; font-size:13px; }
 .setup-results { display:grid; gap:8px; margin-bottom:12px; }
 .setup-results:empty { display:none; }
-.setup-results button { text-align:left; overflow-wrap:anywhere; }
+.setup-results button { text-align:start; overflow-wrap:anywhere; }
 #captain-code-options { margin-top:18px; }
 #captain-code-options > summary, #captain-legacy > summary { display:none; }
 #captain-code-options .setup-confirm { display:flex; align-items:flex-start; gap:8px; margin:16px 0; font-size:12px; line-height:1.5; }
