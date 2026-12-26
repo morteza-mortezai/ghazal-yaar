@@ -35,8 +35,9 @@ const { spawnSync } = require('node:child_process');
 const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
+const { mainActivityComponent } = require('./capacitor-app');
 const APK = path.join(ROOT, 'android', 'app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk');
-const APP = 'com.posnic.captain/.MainActivity';
+const APP = mainActivityComponent();
 const MARKER = 'POSNIC_SELFTEST';
 
 const target = process.argv[2] || 'https://develop.posnic.io/api';

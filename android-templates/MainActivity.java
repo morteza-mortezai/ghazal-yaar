@@ -1,4 +1,4 @@
-package com.posnic.captain;
+package ir.ghazal.serve;
 
 import android.os.Bundle;
 import android.content.Intent;
@@ -94,7 +94,7 @@ public class MainActivity extends BridgeActivity {
      *
      * So an emulator in CI can now ask the app directly:
      *
-     *     adb shell am start -n com.posnic.captain/.MainActivity \
+     *     adb shell am start -n ir.ghazal.serve/.MainActivity \
      *       -e selftest https://develop.posnic.io/api
      *
      * and read the one line the app prints. See assets/common/self-test.js and

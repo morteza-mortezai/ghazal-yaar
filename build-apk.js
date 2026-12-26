@@ -5,6 +5,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const stamp = require('./scripts/build-version');
+const { appId, appName, javaSourceDir } = require('./scripts/capacitor-app');
 
 function readDirectories(dir) {
   try {
@@ -141,7 +142,7 @@ const apkRelativePath = isRelease
   ? path.join('app', 'build', 'outputs', 'apk', 'release', 'app-release.apk')
   : path.join('app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk');
 
-console.log(`\nBuilding Captain ${isRelease ? 'release' : 'debug'} APK...`);
+console.log(`\nBuilding ${appName} ${isRelease ? 'release' : 'debug'} APK (${appId})...`);
 run(`${npm} run build`);
 
 /*
@@ -167,14 +168,20 @@ run('node scripts/install-native-branding.js android');
 /* After sync, because `cap add` writes the gradle file this edits. */
 stamp.stampGradle(path.join(androidDir, 'app', 'build.gradle'), version);
 
-const javaSourceDir = path.join(androidDir, 'app', 'src', 'main', 'java', 'com', 'posnic', 'captain');
+const javaDir = javaSourceDir(androidDir);
 const javaTemplateDir = path.join(__dirname, 'android-templates');
-fs.mkdirSync(javaSourceDir, { recursive: true });
+fs.mkdirSync(javaDir, { recursive: true });
 for (const fileName of ['MainActivity.java', 'LocalNetworkPlugin.java', 'SecureSessionPlugin.java']) {
   fs.copyFileSync(
     path.join(javaTemplateDir, fileName),
-    path.join(javaSourceDir, fileName)
+    path.join(javaDir, fileName)
   );
+}
+
+/* A prior Captain build may have left com/posnic/captain beside the new package. */
+const legacyCaptainJava = path.join(androidDir, 'app', 'src', 'main', 'java', 'com', 'posnic');
+if (fs.existsSync(legacyCaptainJava)) {
+  fs.rmSync(path.join(androidDir, 'app', 'src', 'main', 'java', 'com'), { recursive: true, force: true });
 }
 
 const appGradlePath = path.join(androidDir, 'app', 'build.gradle');
@@ -291,12 +298,13 @@ if (fs.existsSync(manifestPath)) {
         '\n            android:windowSoftInputMode=\"adjustResize\"'
     );
   }
-  if (!manifest.includes('android:scheme="com.posnic.captain"')) {
+  const deepLinkScheme = `android:scheme="${appId}"`;
+  if (!manifest.includes(deepLinkScheme)) {
     manifest = manifest.replace('</activity>', `<intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="com.posnic.captain" android:host="authorized" />
+                <data android:scheme="${appId}" android:host="authorized" />
             </intent-filter>\n        </activity>`);
   }
   manifest = manifest.replace(/android:allowBackup="true"/g, 'android:allowBackup="false"');

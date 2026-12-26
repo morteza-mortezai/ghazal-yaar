@@ -10,8 +10,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const line = document.getElementById("appVersionLine");
   if (line)
     line.textContent = window.GHAZAL_APP?.versionLine(build) || (build?.version
-      ? "ghazal yaar " + build.version
-      : "ghazal yaar dev build");
+      ? "Ghazal " + build.version
+      : "Ghazal dev build");
   if (window.SelfTest) SelfTest.fromLocation();
   if (sessionStorage.getItem('captain.link-cloud') === '1') return;
   if (

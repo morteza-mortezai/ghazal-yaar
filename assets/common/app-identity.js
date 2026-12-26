@@ -1,6 +1,6 @@
 (function (root) {
   'use strict';
-  const NAME = 'ghazal yaar';
+  const NAME = 'Ghazal';
   const BRAND = 'Ghazal';
   const SUBTITLE = 'Ghazal POS';
   const DEV_LABEL = NAME + ' dev build';

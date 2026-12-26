@@ -186,7 +186,7 @@
         const failure = POSNIC.discovery.probe.lastFailure;
         throw new Error(
           failure?.reason === "REFUSED"
-            ? "The till refused this connection. Ask your manager to check ghazal yaar access."
+            ? "The till refused this connection. Ask your manager to check Ghazal access."
             : failure?.reason === "NOT_POSNIC"
               ? "This address is not a Ghazal POS till. Check the address with your manager."
               : "The till is not answering. Check the shop Wi-Fi and address, then retry or scan its QR.",
@@ -194,7 +194,7 @@
       }
       if (!hit?.info?.features?.captainAccessV1)
         throw new Error(
-          "Update Ghazal POS on this till to approve ghazal yaar phones. Address sign-in remains available.",
+          "Update Ghazal POS on this till to approve Ghazal phones. Address sign-in remains available.",
         );
       if (!$("captain-confirm").checked)
         throw new Error(
@@ -404,7 +404,7 @@
         count
           ? ""
           : seen.length
-            ? "An address answered but refused access. Ask your manager to check the till address and ghazal yaar access."
+            ? "An address answered but refused access. Ask your manager to check the till address and Ghazal access."
             : "No compatible till found. Check that the till is open and both devices use the shop Wi-Fi, not guest Wi-Fi. Retry or scan its QR.",
       );
   }
@@ -490,7 +490,7 @@
     note("Connecting to your shop…");
     const capabilities = await accountRequest("GET", "/api/mobile/capabilities", null, signal);
     if (!capabilities.applications?.includes("captain"))
-      throw new Error("ghazal yaar cloud approval is not available on this account server yet. Use the till’s QR or local address.");
+      throw new Error("Ghazal cloud approval is not available on this account server yet. Use the till’s QR or local address.");
     const verifier = CaptainAccess.random();
     const challenge = btoa(
       String.fromCharCode(...new Uint8Array(await sha(verifier))),
@@ -505,7 +505,7 @@
         application: "captain",
         codeChallenge: challenge,
         deviceId: POSNIC.thisDevice.deviceId(),
-        deviceName: "ghazal yaar",
+        deviceName: "Ghazal",
         intent,
       },
       signal,
@@ -514,7 +514,7 @@
     if (url.origin !== origin || url.pathname !== "/api/mobile/authorize")
       throw new Error("Invalid account approval address.");
     note(
-      "Approve ghazal yaar in your browser. Matching code: " +
+      "Approve Ghazal in your browser. Matching code: " +
         pending.request.slice(-6).toUpperCase() +
         ". Then return here.",
     );

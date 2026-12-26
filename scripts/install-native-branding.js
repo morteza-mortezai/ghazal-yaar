@@ -50,6 +50,6 @@ async function install(platform) {
       if (file.endsWith('.png')) await splash(path.join(splashDir,file));
     }
   } else throw new Error('Choose android or ios');
-  console.log(`ghazal yaar branding installed for ${platform}`);
+  console.log(`Ghazal branding installed for ${platform}`);
 }
 install(process.argv[2]).catch(error => {console.error(error);process.exitCode=1;});

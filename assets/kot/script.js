@@ -101,8 +101,8 @@ function changeServer() {
     if (version) {
         const build = window.POSNIC_BUILD;
         version.textContent = build && build.version
-            ? (window.GHAZAL_APP?.versionLine(build) || ('ghazal yaar ' + build.version + (build.commit ? ' (' + build.commit + ')' : '')))
-            : (window.GHAZAL_APP?.DEV_LABEL || 'ghazal yaar dev build');
+            ? (window.GHAZAL_APP?.versionLine(build) || ('Ghazal ' + build.version + (build.commit ? ' (' + build.commit + ')' : '')))
+            : (window.GHAZAL_APP?.DEV_LABEL || 'Ghazal dev build');
     }
 
     paintLock();

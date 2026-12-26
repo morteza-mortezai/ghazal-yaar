@@ -1,4 +1,4 @@
-package com.posnic.captain;
+package ir.ghazal.serve;
 
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;

@@ -25,7 +25,7 @@ public final class CaptainSecureSessionPlugin: CAPPlugin, CAPBridgedPlugin {
     public let pluginMethods: [CAPPluginMethod] = [
         "status", "save", "setPin", "unlock", "removePin", "lock", "clear", "openBrowser"
     ].map { CAPPluginMethod(name: $0, returnType: CAPPluginReturnPromise) }
-    private let queue = DispatchQueue(label: "com.posnic.captain.secure-session")
+    private let queue = DispatchQueue(label: "ir.ghazal.serve.secure-session")
     private var unlocked = false
     private var inactiveObserver: NSObjectProtocol?
     private var account = ""
@@ -47,7 +47,7 @@ public final class CaptainSecureSessionPlugin: CAPPlugin, CAPBridgedPlugin {
     }
     private var query: [String: Any] {
         [kSecClass as String: kSecClassGenericPassword,
-         kSecAttrService as String: "com.posnic.captain.session.v1",
+         kSecAttrService as String: "ir.ghazal.serve.session.v1",
          kSecAttrAccount as String: account,
          kSecAttrSynchronizable as String: false]
     }

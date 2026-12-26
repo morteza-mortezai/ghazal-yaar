@@ -169,8 +169,8 @@
         if (version) {
             const build = window.POSNIC_BUILD;
             version.textContent = window.GHAZAL_APP?.versionLine(build) || (build && build.version
-                ? 'ghazal yaar ' + build.version + (build.commit ? ' (' + build.commit + ')' : '')
-                : 'ghazal yaar dev build');
+                ? 'Ghazal ' + build.version + (build.commit ? ' (' + build.commit + ')' : '')
+                : 'Ghazal dev build');
         }
     }
 

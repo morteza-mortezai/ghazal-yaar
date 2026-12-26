@@ -211,8 +211,8 @@
     status.innerHTML='<progress aria-label="Uploading photo…"></progress><span>Uploading photo…</span>';
     try{
       const options=await POSNIC.api.get('/captain/v1/paper-orders/options');
-      if(!options.enabled||!options.configured)throw new Error('Paper scanning needs server setup. Ask your manager to configure private photo storage and handwriting recognition in ghazal yaar settings.');
-      if(!options.stagedPhotoUpload)throw new Error('Paper scanning needs server setup. Ask your manager to configure private photo storage and handwriting recognition in ghazal yaar settings.');
+      if(!options.enabled||!options.configured)throw new Error('Paper scanning needs server setup. Ask your manager to configure private photo storage and handwriting recognition in Ghazal settings.');
+      if(!options.stagedPhotoUpload)throw new Error('Paper scanning needs server setup. Ask your manager to configure private photo storage and handwriting recognition in Ghazal settings.');
       const id=draft.uploadRequestId||crypto.randomUUID();draft.uploadRequestId=id;await storage(draft);
       await POSNIC.api.post('/captain/v1/paper-orders/upload',{id,original:draft.original},{timeout:90000});
       draft.uploadId=id;await storage(draft);render();message('Photo uploaded');
@@ -229,7 +229,7 @@
       let options;
       try{options=await POSNIC.api.get('/captain/v1/paper-orders/options');}
       catch{throw new Error('Could not check paper scanning. Reconnect and try again. Your saved paper draft is kept.');}
-      if(!options.enabled || !options.configured)throw new Error('Paper scanning needs server setup. Ask your manager to configure private photo storage and handwriting recognition in ghazal yaar settings.');
+      if(!options.enabled || !options.configured)throw new Error('Paper scanning needs server setup. Ask your manager to configure private photo storage and handwriting recognition in Ghazal settings.');
       tables=CaptainTables.liveRows(await POSNIC.api.get('/captain/v1/tables'));
       let crop=cropCleared?undefined:(draft.crop||undefined);
       if(cropStart&&cropEnd){const width=Math.abs(cropEnd.x-cropStart.x),height=Math.abs(cropEnd.y-cropStart.y);

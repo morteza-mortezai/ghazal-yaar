@@ -39,7 +39,7 @@
     at('help-server').onclick=()=>{sessionStorage.setItem('posnic_change_server','1');sessionStorage.setItem('posnic_connection_view','settings');location.href='index.html';};
     at('help-pending').onclick=()=>sessionStorage.setItem('captain_pending_return','help.html');
     const build=window.POSNIC_BUILD;
-    at('help-version').textContent=window.GHAZAL_APP?.versionLine(build)||(build?.version?'ghazal yaar '+build.version+(build.commit?' ('+build.commit+')':''):'ghazal yaar dev build');
+    at('help-version').textContent=window.GHAZAL_APP?.versionLine(build)||(build?.version?'Ghazal '+build.version+(build.commit?' ('+build.commit+')':''):'Ghazal dev build');
     MobileGestures.setRefresh(retry);
     void retry();
     window.addEventListener('posnic:offline',paint);window.addEventListener('posnic:online',()=>{confirmed=true;paint();});window.addEventListener('posnic:server-changed',()=>{routeRevision++;confirmed=false;flight=null;at('help-retry').disabled=false;paint();});

@@ -34,6 +34,7 @@ const path = require('node:path');
 const fs = require('node:fs');
 
 const ROOT = path.join(__dirname, '..');
+const { appId, javaSourceDir } = require('./capacitor-app');
 const ANDROID = path.join(ROOT, 'android');
 const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx';
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
@@ -139,7 +140,7 @@ say('Checking the patches still find what they patch.');
 const MUST_EXIST = [
   ['app/build.gradle', 'the gradle file the version stamp edits'],
   ['app/src/main/AndroidManifest.xml', 'the manifest the permissions are added to'],
-  ['app/src/main/java/com/posnic/captain/MainActivity.java', 'the activity that is replaced'],
+  [path.relative(ANDROID, path.join(javaSourceDir(ANDROID), 'MainActivity.java')).replace(/\\/g, '/'), 'the activity that is replaced'],
 ];
 
 for (const [relative, what] of MUST_EXIST) {

@@ -52,7 +52,7 @@
     "sharp": "^0.35.4",
     "vite": "^8.3.0"
   },
-  "description": "ghazal yaar — order-taking app for restaurant floor staff (Ghazal POS fork of Captain).",
+  "description": "Ghazal — order-taking app for restaurant floor staff (Ghazal POS fork of Captain).",
   "repository": {
     "type": "git",
     "url": "https://github.com/Posnic/captain.git"

@@ -1,4 +1,4 @@
-package com.posnic.captain;
+package ir.ghazal.serve;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -20,7 +20,7 @@ import org.json.JSONObject;
 @CapacitorPlugin(name = "SecureSession")
 public class SecureSessionPlugin extends Plugin {
     private boolean unlocked = false;
-    private static final String ALIAS = "posnic.captain.session.v1";
+    private static final String ALIAS = "ir.ghazal.serve.session.v1";
     private SharedPreferences prefs() { return getContext().getSharedPreferences("captain-secure-session", Context.MODE_PRIVATE); }
     private javax.crypto.SecretKey key() throws Exception {
         KeyStore ks = KeyStore.getInstance("AndroidKeyStore"); ks.load(null);

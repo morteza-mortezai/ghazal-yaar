@@ -119,7 +119,7 @@
       node.replaceChildren();
       const close=()=>{localStorage.setItem('posnic.setup-intro-seen','1');node.close();node.remove();};
       PosnicConnectionSetupUI.renderWelcome(node,{
-        name:'ghazal yaar',logo:'assets/common/ghazal-mark.svg',translate:text,
+        name:'Ghazal',logo:'assets/common/ghazal-mark.svg',translate:text,
         steps:['Find your shop','Sign in once','Start taking orders'],onContinue:close
       });
       node.addEventListener('cancel',e=>{e.preventDefault();close();});node.showModal();

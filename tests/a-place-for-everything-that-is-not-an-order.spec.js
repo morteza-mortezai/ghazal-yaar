@@ -92,7 +92,7 @@ test('and the build is readable without signing out', async ({ page }) => {
   await onTheFloor(page);
   await page.goto('/me.html');
 
-  await expect(page.locator('#me-version')).toContainText(/ghazal yaar/i);
+  await expect(page.locator('#me-version')).toContainText(/Ghazal/i);
 });
 
 test('SIGNING OUT ENDS THE SESSION, not just the menu', async ({ page }) => {
