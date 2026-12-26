@@ -1239,7 +1239,8 @@ async function renderCartSummaryIntoSheet(snapshot) {
     if (ticket !== cartSummaryGeneration) return;
     const lines = Array.isArray(cart) ? cart.filter(item => Number(item.quantity) > 0) : [];
     const quantity = lines.reduce((sum,item) => sum + Number(item.quantity),0);
-    subtitleEl.textContent = quantity === 1 ? '1 item' : `${quantity} items`;
+    subtitleEl.textContent =
+        quantity === 1 ? I18N.t('1 item') : I18N.format('{0} items', [quantity]);
     bodyEl.replaceChildren();
     if (!lines.length) {
         const empty = document.createElement('p'); empty.textContent = I18N.t('No items in cart.'); bodyEl.append(empty); return;

@@ -149,8 +149,7 @@ body.bill-screen {
   content: '';
   position: absolute;
   top: 0;
-  left: var(--s4);
-  right: var(--s4);
+  inset-inline: var(--s4);
   border-top: 1px solid var(--line);
 }
 
@@ -243,7 +242,7 @@ body.bill-screen {
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: end;
   gap: var(--s2);
 }
 

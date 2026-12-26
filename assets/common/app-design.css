@@ -154,6 +154,12 @@ button:focus-visible,a:focus-visible {outline:2px solid var(--accent);outline-of
   body:has(#cart-summary-sheet) .bill-bar { inset-inline-start: auto; width: 340px; box-sizing: border-box; }
   body:has(#cart-summary-sheet) .menu-index-btn { inset-inline-end: 360px; bottom: 24px; }
   [dir="rtl"] #cart-summary-sheet { inset: 0 auto 0 0; }
+  body.bill-screen:has(#cart-summary-sheet) .container {
+    margin-inline-end: 340px;
+    margin-inline-start: auto;
+    width: min(600px, calc(100% - 340px));
+    box-sizing: border-box;
+  }
 }
 
 button.bill-what { background: transparent; color: var(--ink); border: 0; padding: 0; text-align: start; min-height: 44px; }

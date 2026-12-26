@@ -24,6 +24,14 @@
   /* globalThis inside here, never `root` - see assets/common/self-test.js for
      the emulator round that rule cost. */
 
+  const SYSTEM_CATEGORY = new Set(['Uncategorised', 'Custom items', 'Menu']);
+  function categoryLabel(name) {
+    const raw = String(name == null ? '' : name);
+    if (!SYSTEM_CATEGORY.has(raw)) return raw;
+    const translated = globalThis.I18N?.t(raw);
+    return translated && translated !== '…' ? translated : raw;
+  }
+
   const escape = (value) =>
     String(value == null ? '' : value)
       .replace(/&/g, '&amp;')
@@ -391,7 +399,11 @@
       if (!items.length) continue;
       out.push({
         key,
-        name: /^quick sale$/i.test(items[0].category_name || '') ? 'Custom items' : (items[0].category_name || key.replace(/_/g, ' ')),
+        name: categoryLabel(
+          /^quick sale$/i.test(items[0].category_name || '')
+            ? 'Custom items'
+            : items[0].category_name || key.replace(/_/g, ' ')
+        ),
         /* Where the shop put this category on its card. Number.MAX_VALUE for
            an item stored before this was recorded, so an old cache sinks to
            the bottom rather than jumping to the front. */
@@ -450,7 +462,7 @@
         '">' +
         '<div class="menu-section-head">' +
         '<span class="menu-section-name" translate="no">' +
-        escape(section.name) +
+        escape(categoryLabel(section.name)) +
         '</span>' +
         '<span class="menu-section-count">' +
         section.items.length +
@@ -526,7 +538,7 @@
         '" data-category="' +
         escape(list[i].key) +
         '">' +
-        escape(list[i].name) +
+        escape(categoryLabel(list[i].name)) +
         '</button>';
     }
     return html;

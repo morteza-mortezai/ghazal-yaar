@@ -51,7 +51,11 @@ async function renderCartSummaryIntoSheet() {
 
     if (!Array.isArray(cart) || cart.length === 0) {
         subtitleEl.textContent = I18N.t('Cart is empty');
-        bodyEl.innerHTML = '<p style="font-size:13px;color:#777;">No items in cart.</p>';
+        bodyEl.replaceChildren();
+        const empty = document.createElement('p');
+        empty.style.cssText = 'font-size:13px;color:#777;';
+        empty.textContent = I18N.t('No items in cart.');
+        bodyEl.append(empty);
         return;
     }
 
@@ -88,7 +92,10 @@ async function renderCartSummaryIntoSheet() {
         }
     }
 
-    subtitleEl.textContent = `${itemCount} item${itemCount !== 1 ? 's' : ''} · ${totalQty} qty`;
+    subtitleEl.textContent =
+        itemCount === 1
+            ? I18N.format('{0} item · {1} qty', [itemCount, totalQty])
+            : I18N.format('{0} items · {1} qty', [itemCount, totalQty]);
 
     bodyEl.innerHTML = `
         <div class="cart-summary-row">

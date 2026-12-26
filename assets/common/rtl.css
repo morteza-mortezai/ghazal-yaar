@@ -60,9 +60,15 @@ html[dir="rtl"] .auth-header .setup-settings {
 }
 
 html[dir="rtl"] .connection-navigation .setup-back > span[aria-hidden="true"],
-html[dir="rtl"] #connection-orders > span[aria-hidden="true"] {
+html[dir="rtl"] #connection-orders > span[aria-hidden="true"],
+html[dir="rtl"] .bill-head .back-link {
   display: inline-block;
   transform: scaleX(-1);
+}
+
+html[dir="rtl"] :is(.bill-amount, .bill-each, .bill-send-amount, .bill-qty, .bill-row span:last-child) {
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 html[dir="rtl"] #captain-code-options input[type="checkbox"] {

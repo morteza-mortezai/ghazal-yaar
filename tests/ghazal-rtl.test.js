@@ -37,6 +37,17 @@ test('application HTML declares fa-IR RTL and loads rtl.css', () => {
   }
 });
 
+test('application HTML loads app-identity before i18n', () => {
+  for (const page of appPages) {
+    const html = fs.readFileSync(path.join(root, page), 'utf8');
+    if (!html.includes('assets/common/i18n.js')) continue;
+    const identityAt = html.indexOf('assets/common/app-identity.js');
+    const i18nAt = html.indexOf('assets/common/i18n.js');
+    assert.notEqual(identityAt, -1, `${page}: missing app-identity.js`);
+    assert.ok(identityAt < i18nAt, `${page}: app-identity must load before i18n.js`);
+  }
+});
+
 test('GHAZAL_APP bootstraps document dir before I18N.start', () => {
   const context = vm.createContext({});
   context.window = context;

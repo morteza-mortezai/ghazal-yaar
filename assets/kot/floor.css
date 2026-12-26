@@ -147,7 +147,7 @@ body.floor-screen {
 .floor-card::before {
   content: '';
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0;
   bottom: 0;
   width: 4px;
@@ -600,7 +600,16 @@ body {
   border-color:var(--line);
   transition:border-color .15s,background .15s;
 }
-#tables-list .floor-card::before { width:3px; top:16px; bottom:16px; border-radius:0 3px 3px 0; opacity:.65; }
+#tables-list .floor-card::before {
+  width:3px;
+  top:16px;
+  bottom:16px;
+  border-start-start-radius:0;
+  border-end-start-radius:0;
+  border-start-end-radius:3px;
+  border-end-end-radius:3px;
+  opacity:.65;
+}
 #tables-list .floor-card:hover { border-color:var(--line-strong); background:var(--surface-sunk); }
 #tables-list .floor-card:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 #tables-list .floor-card .floor-name { color:var(--ink-soft); letter-spacing:0; }

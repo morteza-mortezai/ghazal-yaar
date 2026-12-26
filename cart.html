@@ -7,6 +7,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Cart Summary</title>
+    <script src="assets/common/app-identity.js"></script>
     <script src="assets/common/i18n.js"></script>
     <script src="assets/common/languages.js"></script>
     <script src="assets/jquery-3.6.0.min.js"></script>
@@ -167,8 +168,7 @@
             <div class="notes-body">
                 <div id="cart-notes-chips" class="notes-chips"></div>
                 <label for="cart-notes-text" class="notes-label">Notes</label>
-                <textarea id="cart-notes-text" rows="3" class="notes-textarea"
-                    placeholder="Eg: Non sugar, half milk, extra hot..."></textarea>
+                <textarea id="cart-notes-text" rows="3" class="notes-textarea"></textarea>
             </div>
 
             <div class="notes-footer">
@@ -200,14 +200,23 @@
             if (!table && !type) return;
 
             where.hidden = false;
-            where.innerHTML = table
-                ? 'For <strong></strong>'
-                : '<strong></strong>';
-            const strong = where.querySelector('strong');
+            where.replaceChildren();
+            const strong = document.createElement('strong');
+            where.append(strong);
             /* textContent, not a template: a table number is typed by hand. */
             let takeawayNumber = '';
             try { takeawayNumber = JSON.parse(localStorage.getItem('kiosk_takeaway_reservation'))?.number || ''; } catch (_) {}
-            strong.textContent = table ? 'Table ' + table : type === 'Take away' && takeawayNumber ? 'Take Away ' + takeawayNumber : type;
+            if (table) {
+                strong.textContent = window.I18N
+                    ? I18N.format('Table {0}', [table])
+                    : 'Table ' + table;
+            } else if (type === 'Take away' && takeawayNumber) {
+                strong.textContent = window.I18N
+                    ? I18N.t('Take Away') + ' ' + takeawayNumber
+                    : 'Take Away ' + takeawayNumber;
+            } else {
+                strong.textContent = window.I18N && type ? I18N.t(type) : (type || '');
+            }
         })();
     </script>
 

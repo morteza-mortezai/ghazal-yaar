@@ -919,9 +919,9 @@ async function renderCart(cartData = null, skipRedirect = false) {
                 host.innerHTML =
                     '<div class="bill-empty">' +
                     '<div class="bill-empty-face">\u{1f9fe}</div>' +
-                    '<div class="bill-empty-said">Nothing on this bill yet</div>' +
-                    '<div class="bill-empty-why">Add something from the menu and it will show up here.</div>' +
-                    '<a href="products.html">Back to the menu</a>' +
+                    '<div class="bill-empty-said">' + billText(I18N.t('Nothing on this bill yet')) + '</div>' +
+                    '<div class="bill-empty-why">' + billText(I18N.t('Add something from the menu and it will show up here.')) + '</div>' +
+                    '<a href="products.html">' + billText(I18N.t('Back to the menu')) + '</a>' +
                     '</div>';
             }
 
@@ -938,6 +938,10 @@ async function renderCart(cartData = null, skipRedirect = false) {
              * skipRedirect stays in the signature because callers still pass
              * it, and one of them is a queue flush that must not navigate.
              */
+            if (typeof renderCartSummaryIntoSheet === 'function') {
+                void renderCartSummaryIntoSheet([]);
+            }
+
             if (loader) loader.style.display = 'none';
             return;
         }
@@ -1004,9 +1008,9 @@ async function renderCart(cartData = null, skipRedirect = false) {
                     : '') +
                 (item.notes ? '<div class="bill-note" translate="no">' + billText(item.notes) + '</div>' : '') +
                 ServiceDetails.summary(item) +
-                '<div class="bill-item-actions" role="group" aria-label="Item options">' +
-                '<button type="button" class="bill-note-action"><i class="fas fa-pen" aria-hidden="true"></i><span>Note</span></button>' +
-                (ServiceDetails.supported() ? '<button type="button" class="preparation-link bill-preparation-action" data-preparation-cart="' + id + '" aria-label="Preparation" title="Preparation"><i class="fas fa-sliders-h" aria-hidden="true"></i></button>' : '') +
+                '<div class="bill-item-actions" role="group" aria-label="' + billText(I18N.t('Item options')) + '">' +
+                '<button type="button" class="bill-note-action"><i class="fas fa-pen" aria-hidden="true"></i><span>' + billText(I18N.t('Note')) + '</span></button>' +
+                (ServiceDetails.supported() ? '<button type="button" class="preparation-link bill-preparation-action" data-preparation-cart="' + id + '" aria-label="' + billText(I18N.t('Preparation')) + '" title="' + billText(I18N.t('Preparation')) + '"><i class="fas fa-sliders-h" aria-hidden="true"></i></button>' : '') +
                 '</div>' +
                 /*
                  * TODAY'S PRICE CAN BE CORRECTED HERE.
@@ -1023,16 +1027,16 @@ async function renderCart(cartData = null, skipRedirect = false) {
                  */
                 (askedOn(item)
                     ? '<button type="button" class="bill-each is-askable" data-bill="price" data-id="' +
-                      id + '" aria-label="Change today&#39;s price">' +
+                      id + '" aria-label="' + billText(I18N.t("Change today's price")) + '">' +
                       billText(I18N.t('{0} each').replace('{0}', CaptainMoney.display(finalUnit))) + '</button>'
                     : '<div class="bill-each">' + billText(I18N.t('{0} each').replace('{0}', CaptainMoney.display(finalUnit))) + '</div>') +
                 '</div>' +
                 '<div class="bill-right">' +
                 '<span class="bill-amount">' + CaptainMoney.html(lineFinal) + '</span>' +
                 '<div class="bill-step">' +
-                '<button type="button" data-bill="less" data-id="' + id + '" aria-label="One fewer">&minus;</button>' +
+                '<button type="button" data-bill="less" data-id="' + id + '" aria-label="' + billText(I18N.t('One fewer')) + '">&minus;</button>' +
                 '<span class="bill-qty" id="qty-' + id + '">' + qty + '</span>' +
-                '<button type="button" data-bill="more" data-id="' + id + '" aria-label="One more">+</button>' +
+                '<button type="button" data-bill="more" data-id="' + id + '" aria-label="' + billText(I18N.t('One more')) + '">+</button>' +
                 '</div>' +
                 '</div>' +
                 '</div>';
@@ -1052,6 +1056,10 @@ async function renderCart(cartData = null, skipRedirect = false) {
         $('#cart-qty,#mobile-cart-count').text(totalQty);
         $("#cart-total").text(CaptainMoney.display(totalPrice));
         $("#next-btn").prop("disabled", totalQty === 0);
+
+        if (typeof renderCartSummaryIntoSheet === 'function') {
+            void renderCartSummaryIntoSheet(cartData);
+        }
 
         if (loader) loader.style.display = 'none';
     } catch (error) {
@@ -1142,13 +1150,13 @@ function setBillTotals(totals) {
     /* Subtotal is only worth a line when something happens BELOW it. With no
        discount and no tax it is the total, said twice. */
     if (totals.discount > 0 || totals.tax > 0) {
-        rows += '<div class="bill-row"><span>Subtotal</span><span>' + money(totals.subtotal) + '</span></div>';
+        rows += '<div class="bill-row"><span>' + billText(I18N.t('Subtotal')) + '</span><span>' + money(totals.subtotal) + '</span></div>';
     }
     if (totals.discount > 0) {
-        rows += '<div class="bill-row is-off"><span>Discount</span><span>-' + money(totals.discount) + '</span></div>';
+        rows += '<div class="bill-row is-off"><span>' + billText(I18N.t('Discount')) + '</span><span>-' + money(totals.discount) + '</span></div>';
     }
     if (totals.tax > 0) {
-        rows += '<div class="bill-row"><span>Tax</span><span>' + money(totals.tax) + '</span></div>';
+        rows += '<div class="bill-row"><span>' + billText(I18N.t('Tax')) + '</span><span>' + money(totals.tax) + '</span></div>';
     }
     if (localStorage.getItem('orderType') === 'Room') {
         let room;
@@ -1159,11 +1167,11 @@ function setBillTotals(totals) {
             const charge = round(Math.max(0, totals.total - totals.tax) * Number(room.charge.percent) / 100);
             const chargeTax = room.charge.taxed ? round(charge * Number(room.charge.tax_rate || 0) / 100) : 0;
             rows += '<div class="bill-row"><span>' + billText(room.charge.name) + ' (' + Number(room.charge.percent) + '%)</span><span>' + money(charge) + '</span></div>';
-            if (chargeTax) rows += '<div class="bill-row"><span>Tax</span><span>' + money(chargeTax) + '</span></div>';
+            if (chargeTax) rows += '<div class="bill-row"><span>' + billText(I18N.t('Tax')) + '</span><span>' + money(chargeTax) + '</span></div>';
             totals = {...totals, total: totals.total + charge + chargeTax};
         }
     }
-    rows += '<div class="bill-row is-total"><span>Total</span><span>' + money(totals.total) + '</span></div>';
+    rows += '<div class="bill-row is-total"><span>' + billText(I18N.t('Total')) + '</span><span>' + money(totals.total) + '</span></div>';
 
     host.innerHTML = rows;
 

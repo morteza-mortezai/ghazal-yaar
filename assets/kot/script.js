@@ -466,14 +466,14 @@ document.addEventListener('click', function (event) {
 
 let tablesLoading = false;
 let tablesRequest = null;
-function floorCardHeading(name, takeaway = false, detail = {}) {
+function floorCardHeading(name, takeaway = false, detail = {}, unassigned = false) {
     if (detail.dine_type === 'Room') {
         return '<div class="floor-name room-heading"><span class="room-type-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 20V10h18v10M3 17h18M5 10V5h14v5M12 5v5"/></svg></span><span class="floor-card-label">' + escapeFloor(window.I18N?.t('Room') || 'Room') + ' ' + escapeFloor(detail.room_number || name) + (detail.venue_name ? '<small translate="no">' + escapeFloor(detail.venue_name) + '</small>' : '') + '</span></div>';
     }
     const shape = takeaway
         ? '<path d="M5 7h14l1 13H4L5 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M9 12a3 3 0 0 0 6 0"/>'
         : '<rect x="3" y="7" width="18" height="8" rx="2"/><path d="M6 15v5m12-5v5M7 3h10"/>';
-    return '<div class="floor-name"><span class="' + (takeaway ? 'takeaway' : 'table') + '-type-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + shape + '</svg></span><span class="floor-card-label">' + escapeFloor((takeaway ? '' : 'Table ') + name) + '</span></div>';
+    return '<div class="floor-name"><span class="' + (takeaway ? 'takeaway' : 'table') + '-type-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + shape + '</svg></span><span class="floor-card-label">' + escapeFloor((takeaway || unassigned ? '' : 'Table ') + name) + '</span></div>';
 }
 
 function loadTables() {
@@ -605,7 +605,7 @@ async function loadTablesNow() {
                 (extraClass === 'is-takeaway' ? ' data-takeaway="true"' : '') +
                 (detail?.sale_id ? ' data-sale-id="' + escapeFloor(detail.sale_id) + '"' : '') +
                 ' data-table-number="' + safe + '">' +
-                floorCardHeading(name, extraClass === 'is-takeaway', detail) +
+                floorCardHeading(name, extraClass === 'is-takeaway', detail, extraClass === 'is-unassigned') +
                 (extraClass === 'is-takeaway' && detail?.payment_status ? '<div class="takeaway-payment-badge ' + (detail.payment_status === 'Paid' ? 'is-paid' : '') + '">' + escapeFloor(window.I18N?.t(detail.payment_status) || detail.payment_status) + '</div>' : '') +
                 (awaitingClose ? '<div class="floor-meta">' + escapeFloor(window.I18N?.t('Paid') || 'Paid') + ' · ' + escapeFloor(window.I18N?.t('Close order') || 'Close order') + '</div>' : '') +
                 (said ? '<div class="floor-since">' + escapeFloor(said) + '</div>' : '') +
@@ -621,14 +621,14 @@ async function loadTablesNow() {
         }
         container.innerHTML = detailed.map(detail => card(detail.table_number, detail)).join('') +
             takeawayDetails.map(detail => card('Take Away ' + detail.number, {...detail, minutes: FloorView.minutesSince(detail.since)}, 'is-takeaway')).join('') +
-            unassigned.map(detail => card((window.I18N?.t('No table') || 'No table') + ' · ' + detail.number, {...detail, minutes: FloorView.minutesSince(detail.since)})).join('');
+            unassigned.map(detail => card((window.I18N?.t('No table') || 'No table') + ' · ' + detail.number, {...detail, minutes: FloorView.minutesSince(detail.since)}, 'is-unassigned')).join('');
         hideSectionLoader('tables-list');
         const initialCount = document.getElementById('floor-count');
         if (initialCount) initialCount.textContent = (detailed.length + takeawayDetails.length + unassigned.length) + ' open';
         await Promise.all([...detailed, ...takeawayDetails, ...unassigned].flatMap(detail => [countItems(detail), loadPayable(detail)]));
         if (branchId !== (localStorage.getItem('branch_id') || null) || countOwner !== POSNIC.session.shopKey || countUser !== POSNIC.session.user?.id || !POSNIC.session.active || window.CaptainAccess?.locked) return;
 
-        let html = unassigned.map(detail => card((window.I18N?.t('No table') || 'No table') + ' · ' + detail.number, {...detail, minutes: FloorView.minutesSince(detail.since)})).join('');
+        let html = unassigned.map(detail => card((window.I18N?.t('No table') || 'No table') + ' · ' + detail.number, {...detail, minutes: FloorView.minutesSince(detail.since)}, 'is-unassigned')).join('');
         detailed.forEach((detail) => {
             html += card(detail.table_number, detail);
         });
