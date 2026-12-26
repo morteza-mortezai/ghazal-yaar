@@ -276,12 +276,23 @@ body.floor-screen {
   background: var(--surface);
   color: var(--ink);
   border-bottom: 1px solid var(--line);
+  gap: 8px;
 }
 .sliding-panel-header h3,
 .sliding-panel-header .panel-title,
 .sliding-panel-header #panel-title {
   color: var(--ink);
   font-weight: 700;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: start;
+}
+.sliding-panel-header .panel-close-btn,
+.sliding-panel-header .mobile-detail-nav {
+  flex-shrink: 0;
 }
 /* The close control was white-on-gradient and is now ink on paper. */
 .sliding-panel-header button,

@@ -28,8 +28,9 @@
         if (!header) return;
         let nav = header.querySelector('.mobile-detail-nav');
         if (!nav) {
+            const label = key => window.I18N?.t(key) || key;
             nav = document.createElement('nav'); nav.className = 'mobile-detail-nav';
-            nav.innerHTML = '<button type="button" data-detail-step="-1" aria-label="Previous">‹</button><span class="mobile-detail-position" aria-live="polite" translate="no"></span><button type="button" data-detail-step="1" aria-label="Next">›</button><button type="button" data-mobile-refresh aria-label="Refresh">↻</button>';
+            nav.innerHTML = '<button type="button" data-detail-step="-1" aria-label="' + label('Previous') + '">‹</button><span class="mobile-detail-position" aria-live="polite" translate="no"></span><button type="button" data-detail-step="1" aria-label="' + label('Next') + '">›</button><button type="button" data-mobile-refresh aria-label="' + label('Refresh') + '">↻</button>';
             header.append(nav);
         }
         const entries = adapter.entries(), index = entries.findIndex(entry => entry.id === adapter.current());

@@ -124,3 +124,11 @@ html[dir="rtl"] .dish-serving {
   margin: 0 0 8px 8px;
   margin-inline: 0 8px;
 }
+
+html[dir="rtl"] .kot-sliding-panel {
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+}
+
+html[dir="rtl"] .order-workspace .order-action-arrow {
+  transform: scaleX(-1);
+}

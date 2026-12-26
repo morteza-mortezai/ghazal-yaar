@@ -46,8 +46,16 @@
     } catch {
       jalaali = require('jalaali-js');
     }
-  } else {
-    jalaali = host.jalaali;
+  }
+
+  function resolveJalaali() {
+    if (jalaali && typeof jalaali.toJalaali === 'function') return jalaali;
+    const live = host && host.jalaali;
+    if (live && typeof live.toJalaali === 'function') {
+      jalaali = live;
+      return jalaali;
+    }
+    return null;
   }
 
   function persianUi() {
@@ -139,13 +147,23 @@
   }
 
   function jParts(date) {
-    return jalaali.toJalaali(date.getFullYear(), date.getMonth() + 1, date.getDate());
+    const lib = resolveJalaali();
+    if (!lib) return null;
+    return lib.toJalaali(date.getFullYear(), date.getMonth() + 1, date.getDate());
   }
 
   function formatJalaliDate(date, style = 'short') {
     const d = parseApiDate(date) || (date instanceof Date ? date : new Date(date));
     if (!d || !Number.isFinite(d.getTime())) return '—';
-    const { jy, jm, jd } = jParts(d);
+    const parts = jParts(d);
+    if (!parts) {
+      try {
+        return d.toLocaleDateString(persianUi() ? 'fa-IR' : undefined);
+      } catch {
+        return gregorianDayKey(d);
+      }
+    }
+    const { jy, jm, jd } = parts;
     if (style === 'long') {
       return (
         PERSIAN_MONTHS[jm - 1] +
@@ -196,8 +214,9 @@
 
   /** Jalali y/m/d → Gregorian Date at local midnight. */
   function jalaliToDate(jy, jm, jd) {
-    if (!jalaali.isValidJalaaliDate(jy, jm, jd)) return null;
-    const g = jalaali.toGregorian(jy, jm, jd);
+    const lib = resolveJalaali();
+    if (!lib || !lib.isValidJalaaliDate(jy, jm, jd)) return null;
+    const g = lib.toGregorian(jy, jm, jd);
     return new Date(g.gy, g.gm - 1, g.gd);
   }
 

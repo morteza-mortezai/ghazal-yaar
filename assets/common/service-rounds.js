@@ -2,38 +2,48 @@
 (function (root) {
   'use strict';
   const escape = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const t = value => root.I18N?.t(value) || value;
   const serveIcon = `<svg class="serve-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16h18M5 13a7 7 0 0 1 10-6M3 19h18M11 4h2M16 9l2 2 4-5"/></svg>`;
   function time(value) {
     if (!value) return '';
-    if (root.GhazalDate?.formatDateTime) return root.GhazalDate.formatDateTime(value);
-    const date = new Date(value);
-    return Number.isFinite(date.getTime()) ? date.toLocaleString(undefined, {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) : '';
+    if (root.GhazalDate?.formatDateTime) {
+      try {
+        return root.GhazalDate.formatDateTime(value);
+      } catch {
+        /* A missing Jalali library must not block the floor detail panel. */
+      }
+    }
+    const date = new Date(value?.$date ?? value);
+    if (!Number.isFinite(date.getTime())) return '';
+    const locale = root.document?.documentElement?.lang
+      || (root.document?.documentElement?.dir === 'rtl' ? 'fa-IR' : undefined);
+    return date.toLocaleString(locale, {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
   }
   function render(order, editable = false) {
     if (!Array.isArray(order.kitchen_rounds)) return '';
     root.CaptainTransferScreen?.register(order);
-    const transfer = root.CaptainTransferScreen?.eligible(order) && order.item_transfer && window.canMergeOrders?.() ? `<div class="service-order-action"><button type="button" data-transfer-order="${escape(order._id)}">${root.I18N?.t('Transfer items') || 'Transfer items'}</button></div>` : '';
+    const transfer = root.CaptainTransferScreen?.eligible(order) && order.item_transfer && window.canMergeOrders?.() ? `<div class="service-order-action"><button type="button" data-transfer-order="${escape(order._id)}">${escape(t('Transfer items'))}</button></div>` : '';
     const takeaway = /^take[\s_-]*away$/i.test(order.dine_type || order.fulfilment || '');
     const serviceable = editable || (takeaway && order.payment_status === 'Paid' && !root.kotIsCancelled?.(order));
     const pending = order.kitchen_rounds.some(round => round.items.some(line => !line.held && line.remaining > 0));
-    const all = serviceable && pending ? `<div class="service-order-action service-action"><button type="button" data-serve-all data-serve-sale="${escape(order._id)}" data-serve-branch="${escape(order.branch_id || localStorage.getItem('branch_id') || '')}" aria-label="${takeaway?'Handed over':'Mark all served'}">${serveIcon}<span>${takeaway?'Handed over':'Serve all'}</span></button></div>` : '';
-    const options = editable && root.ServiceDetails?.supported(order.branch_id) ? `<details class="service-order-options"><summary><i class="fas fa-sliders-h" aria-hidden="true"></i> <span>Order options</span></summary><button type="button" data-delivery-sale="${escape(order._id)}">Kitchen delivery</button><button type="button" data-handover-sale="${escape(order._id)}" data-handover-branch="${escape(order.branch_id || localStorage.getItem('branch_id') || '')}">Assign staff</button><p class="service-assignee" translate="no">${escape(order.assigned_staff?.name || '')}</p></details>` : '';
+    const all = serviceable && pending ? `<div class="service-order-action service-action"><button type="button" data-serve-all data-serve-sale="${escape(order._id)}" data-serve-branch="${escape(order.branch_id || localStorage.getItem('branch_id') || '')}" aria-label="${escape(takeaway ? t('Handed over') : t('Mark all served'))}">${serveIcon}<span>${escape(takeaway ? t('Handed over') : t('Serve all'))}</span></button></div>` : '';
+    const options = editable && root.ServiceDetails?.supported(order.branch_id) ? `<details class="service-order-options"><summary><i class="fas fa-sliders-h" aria-hidden="true"></i> <span>${escape(t('Order options'))}</span></summary><button type="button" data-delivery-sale="${escape(order._id)}">${escape(t('Kitchen delivery'))}</button><button type="button" data-handover-sale="${escape(order._id)}" data-handover-branch="${escape(order.branch_id || localStorage.getItem('branch_id') || '')}">${escape(t('Assign staff'))}</button><p class="service-assignee" translate="no">${escape(order.assigned_staff?.name || '')}</p></details>` : '';
     const lineCounts = new Map();
     order.kitchen_rounds.forEach(round=>round.items.forEach(line=>lineCounts.set(line.line_key,(lineCounts.get(line.line_key)||0)+1)));
     return `<div class="service-toolbar">${transfer}${options}${all}</div>` + [...order.kitchen_rounds].sort((a,b) => (Date.parse(b.ordered_at) || 0) - (Date.parse(a.ordered_at) || 0)).map(round => `<section class="service-round">
-      <h3><span>Ordered at</span> <time translate="no">${escape(time(round.ordered_at))}</time></h3>
-      ${round.fired_at ? `<p><span>Sent to the kitchen</span> <time translate="no">${escape(time(round.fired_at))}</time></p>` : ''}
+      <h3><span>${escape(t('Ordered at'))}</span> <time translate="no">${escape(time(round.ordered_at))}</time></h3>
+      ${round.fired_at ? `<p><span>${escape(t('Sent to the kitchen'))}</span> <time translate="no">${escape(time(round.fired_at))}</time></p>` : ''}
       ${round.items.map(line => `<div class="service-line${line.remaining ? '' : ' is-served'}">
         <div class="service-dish"><strong translate="no"${editable && line.line_key && lineCounts.get(line.line_key)===1 ? ' role="button" tabindex="0" data-item-note' : ''}>${escape(line.name)}</strong>
         ${root.ServiceDetails?.summary(line) || ''}
         ${line.note ? `<p class="service-item-note" translate="no">${escape(line.note)}</p>` : ''}
-        ${line.served ? `<small><span>Served</span> <span translate="no">${line.served} / ${line.quantity}${line.served_at ? ' · ' + escape(time(line.served_at)) : ''}</span></small>` : ''}</div>
+        ${line.served ? `<small><span>${escape(t('Served'))}</span> <span translate="no">${line.served} / ${line.quantity}${line.served_at ? ' · ' + escape(time(line.served_at)) : ''}</span></small>` : ''}</div>
         <span class="service-quantity" translate="no">×${line.quantity}</span>
         ${editable && line.line_key ? root.FloorLineActions?.render(order,{line_id:line.line_key},{repeatOnly:lineCounts.get(line.line_key)>1}) || '' : ''}
-        ${editable && line.held && line.remaining > 0 ? `<div class="service-action"><button type="button" data-fire-line="${escape(line.id)}" data-fire-sale="${escape(order._id)}" data-fire-branch="${escape(order.branch_id || localStorage.getItem('branch_id') || '')}">Send to kitchen</button></div>` : ''}
+        ${editable && line.held && line.remaining > 0 ? `<div class="service-action"><button type="button" data-fire-line="${escape(line.id)}" data-fire-sale="${escape(order._id)}" data-fire-branch="${escape(order.branch_id || localStorage.getItem('branch_id') || '')}">${escape(t('Send to kitchen'))}</button></div>` : ''}
         ${serviceable && !line.held && line.remaining > 0 ? `<div class="service-action">
-          ${line.remaining > 1 ? `<input type="number" aria-label="Quantity to serve" min="0.001" max="${line.remaining}" step="any" value="${line.remaining}">` : ''}
-          <button type="button" data-serve-sale="${escape(order._id)}" data-serve-branch="${escape(order.branch_id || localStorage.getItem('branch_id') || '')}" data-serve-line="${escape(line.id)}" data-served="${line.served}" data-remaining="${line.remaining}" title="${takeaway?'Hand over item':'Mark served'}" aria-label="${takeaway?'Hand over item':'Mark served'}">${serveIcon}<span>${takeaway?'Handed over':'Served'}</span></button>
+          ${line.remaining > 1 ? `<input type="number" aria-label="${escape(t('Quantity to serve'))}" min="0.001" max="${line.remaining}" step="any" value="${line.remaining}">` : ''}
+          <button type="button" data-serve-sale="${escape(order._id)}" data-serve-branch="${escape(order.branch_id || localStorage.getItem('branch_id') || '')}" data-serve-line="${escape(line.id)}" data-served="${line.served}" data-remaining="${line.remaining}" title="${escape(takeaway ? t('Hand over item') : t('Mark served'))}" aria-label="${escape(takeaway ? t('Hand over item') : t('Mark served'))}">${serveIcon}<span>${escape(takeaway ? t('Handed over') : t('Served'))}</span></button>
         </div>` : ''}
       </div>`).join('')}</section>`).join('');
   }

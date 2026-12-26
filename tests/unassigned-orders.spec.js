@@ -9,6 +9,8 @@ test('tableless orders remain separate and open by sale ID',async({page})=>{
  await page.goto('/kot-management.html');
  await expect(page.locator('.floor-card[data-sale-id]')).toHaveCount(2);
  await page.locator('.floor-card[data-sale-id]').first().click();
- await expect.poll(()=>seen.some(f=>f._id===ids[0]&&!('table_number' in f))).toBe(true);
+ await expect.poll(()=>seen.some(f=>f._id===ids[0] && Object.keys(f).length===1)).toBe(true);
  await expect(page.locator('#panel-title')).toContainText('No table');
+ await expect(page.locator('#sliding-panel-content')).not.toContainText('Failed to load orders');
+ await expect(page.locator('.order-sheet')).toBeVisible();
 });

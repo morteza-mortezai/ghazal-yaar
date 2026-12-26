@@ -763,6 +763,13 @@ function isTakeawayName(name) {
     return String(name || '').replace(/\s+/g, '').toLowerCase() === 'takeaway';
 }
 
+function kotListFromResponse(data) {
+    if (!data || data.type !== 'success' || !data.data) return null;
+    if (Array.isArray(data.data.list)) return data.data.list;
+    if (Array.isArray(data.data.orders)) return data.data.orders;
+    return null;
+}
+
 let floorDetail = null, floorDetailRevision = 0, floorDetailLoading = false;
 async function selectTable(tableName, takeaway, options = {}) {
     if (window.InlineOrderEditor?.active) return false;
@@ -786,8 +793,14 @@ async function selectTable(tableName, takeaway, options = {}) {
         selectedTable.classList.add('active');
     }
 
-    // Update panel title
-    panelTitle.textContent = options.room ? options.roomLabel : options.saleId ? tableName : isTakeaway ? 'Takeaway Orders' : `Table ${tableName}`;
+    const panelHeading = () => {
+        if (options.room) return options.roomLabel;
+        if (options.saleId) return tableName;
+        if (isTakeaway) return window.I18N?.t('Takeaway Orders') || 'Takeaway Orders';
+        return window.I18N?.format('Table {0}', tableName) || `Table ${tableName}`;
+    };
+    panelTitle.textContent = panelHeading();
+    window.I18N?.apply(panelTitle);
     
     // Open the sliding panel
     openSlidingPanel();
@@ -825,16 +838,22 @@ async function selectTable(tableName, takeaway, options = {}) {
             // A paid takeaway still needs preparation and handover. Its stable
             // sale ID opens just this customer, without the old unpaid filter.
             filters = options.saleId ? {_id: options.saleId, dine_type: 'Take away'} : { ...stillOpen, dine_type: 'Take away' };
+        } else if (options.saleId) {
+            // Tableless tickets and any floor card keyed by sale_id: the floor
+            // already chose this ticket; asking again with table_number or
+            // unpaid filters is how a card opens to "Failed to load orders".
+            filters = {_id: options.saleId};
         } else {
-            filters = options.saleId ? { ...stillOpen, _id: options.saleId } : { ...stillOpen, table_number: tableName };
+            filters = { ...stillOpen, table_number: tableName };
         }
         const data = await POSNIC.api.get(
             `/sales/getListKot?page=1&limit=100` +
-            `&filters=${encodeURIComponent(JSON.stringify(filters))}&branchId=${branchId}`);
+            `&filters=${encodeURIComponent(JSON.stringify(filters))}&branchId=${encodeURIComponent(branchId || '')}`);
         
         if (revision !== floorDetailRevision) return false;
-        if (data.type !== 'success' || !Array.isArray(data.data?.list)) throw new Error('Failed to load orders');
-        if (data.data.list.length === 0) {
+        const list = kotListFromResponse(data);
+        if (!list) throw new Error('Failed to load orders');
+        if (list.length === 0) {
             panelContent.innerHTML = '<div class="empty-kot-message"><i class="fas fa-clipboard-list"></i><p>' +
                 (isTakeaway ? 'No active takeaway orders' : 'No active orders for this table') +
                 '</p></div>';
@@ -842,7 +861,7 @@ async function selectTable(tableName, takeaway, options = {}) {
             return true;
         }
 
-        const kots = data.data.list;
+        const kots = list;
         currentKotOrders = kots; // Store orders globally
         const kotCount = kots.length;
         const targetSaleId = isTakeaway ? String(options.saleId || '') : '';
@@ -852,7 +871,7 @@ async function selectTable(tableName, takeaway, options = {}) {
         // Header shown once
         let headerHtml = `
             <div class="kot-details-header">
-                <span class="active-kot-badge">${kotCount} orders</span>
+                <span class="active-kot-badge">${window.I18N?.format('{0} orders', kotCount) || kotCount + ' orders'}</span>
                 ${
                   isTakeaway && (!targetSaleId || alreadyPaid)
                     ? ''
@@ -864,6 +883,7 @@ async function selectTable(tableName, takeaway, options = {}) {
 
         panelContent.innerHTML = CaptainOrderView.render(kots, {takeaway:isTakeaway, financialActions:headerHtml});
         CaptainOrderView.mount(panelContent);
+        window.I18N?.apply(panelContent);
         window.OrderPhotos?.mount(panelContent);
         if (!options.refresh) panelContent.scrollTop = 0;
         return true;

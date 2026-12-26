@@ -1,23 +1,6 @@
 /* Vendored jalaali-js 1.2.8 — MIT. Browser + Node. */
 (function (root) {
   'use strict';
-/*
-  Expose functions.
-*/
-module.exports =
-  { toJalaali: toJalaali
-  , toGregorian: toGregorian
-  , isValidJalaaliDate: isValidJalaaliDate
-  , isLeapJalaaliYear: isLeapJalaaliYear
-  , jalaaliMonthLength: jalaaliMonthLength
-  , jalCal: jalCal
-  , j2d: j2d
-  , d2j: d2j
-  , g2d: g2d
-  , d2g: d2g
-  , jalaaliToDateObject: jalaaliToDateObject
-  , jalaaliWeek: jalaaliWeek
-  }
 
 /*
   Jalaali years starting the 33-year rule.

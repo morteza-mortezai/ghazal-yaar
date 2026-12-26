@@ -2,6 +2,7 @@
 (function(root){
  'use strict';
  const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const t=value=>root.I18N?.t(value)||value;
  function render(orders,{takeaway,financialActions}){
   return `<div class="order-workspace"><div class="order-scroll">${orders.map(order=>{
    const editable=order.payment_status!=='Paid'&&!root.kotIsCancelled(order);
@@ -9,13 +10,13 @@
    const rounds=Array.isArray(order.kitchen_rounds)?root.ServiceRounds.render({...order,dine_type:takeaway?'Take away':order.dine_type},editable):
     (order.items||[]).map(item=>`<div class="order-legacy-line${root.kotIsCancelled(order)||root.itemIsCancelled(item)?' is-cancelled':''}"><strong translate="no"${editable&&!root.itemIsCancelled(item)?' role="button" tabindex="0" data-item-note':''}>${esc(item.item_name||item.name)}</strong><span translate="no">×${esc(item.item_quantity??item.quantity)}</span>${(item.item_description??item.notes)?`<p class="order-legacy-note" translate="no">${esc(item.item_description??item.notes)}</p>`:''}${editable&&!root.itemIsCancelled(item)?root.FloorLineActions?.render(order,item)||'':''}</div>`).join('');
    return `<article class="kot-card order-sheet" data-order-id="${id}" data-takeaway="${Boolean(takeaway)}" data-payment-status="${esc(order.payment_status||'')}">
-    <div class="order-identity"><span translate="no">#${esc(order.sales_id||order._id)}</span><span>${takeaway?'Take Away':`<span>Guests</span> · <span translate="no">${esc(order.person_count||'—')}</span>`}</span></div>
-    <div class="order-items-heading"><h2>Order items</h2>${editable?`<button class="order-add" type="button" data-order-add="${id}"><i class="fas fa-plus" aria-hidden="true"></i> <span>Add items</span></button>`:''}</div>
+    <div class="order-identity"><span translate="no">#${esc(order.sales_id||order._id)}</span><span>${takeaway?esc(t('Take Away')):`<span>${esc(t('Guests'))}</span> · <span translate="no">${esc(order.person_count||'—')}</span>`}</span></div>
+    <div class="order-items-heading"><h2>${esc(t('Order items'))}</h2>${editable?`<button class="order-add" type="button" data-order-add="${id}"><i class="fas fa-plus" aria-hidden="true"></i> <span>${esc(t('Add items'))}</span></button>`:''}</div>
     <div class="kot-items-list">${rounds}</div>
-    ${editable&&order.preparation_notes?`<button class="order-note" type="button" data-floor-order-note="${id}"><span>Kitchen note</span>${order.preparation_note?`<span translate="no"> · ${esc(order.preparation_note)}</span>`:''}</button>`:order.preparation_note?`<p translate="no">${esc(order.preparation_note)}</p>`:''}
-    <div class="order-more"><button type="button" class="order-more-trigger" data-order-more aria-haspopup="dialog"><span aria-hidden="true">•••</span><span>More options</span></button><div class="order-more-content" hidden>${root.OrderPhotos?.render(order)||''}</div></div>
-    <div class="order-tax-summary" data-order-totals="${id}" data-bill-table="${takeaway?'':esc(order.table_number||'')}" aria-live="polite"><div class="order-summary"><span>Total:</span><strong>${root.CaptainMoney.html(Number(order.sales_total||0))}</strong></div><p class="order-tax-status">${esc(root.I18N?.t("Loading...")||"Loading...")}</p></div>
-    ${editable?`<div class="order-secondary">${!takeaway?`<button type="button" data-floor-move-order="${id}"><i class="fas fa-exchange-alt" aria-hidden="true"></i> <span>Move table</span></button>`:''}<button class="order-cancel" type="button" data-order-cancel="${id}"><i class="far fa-trash-alt" aria-hidden="true"></i> <span>Cancel order</span></button></div>`:''}
+    ${editable&&order.preparation_notes?`<button class="order-note" type="button" data-floor-order-note="${id}"><span>${esc(t('Kitchen note'))}</span>${order.preparation_note?`<span translate="no"> · ${esc(order.preparation_note)}</span>`:''}</button>`:order.preparation_note?`<p translate="no">${esc(order.preparation_note)}</p>`:''}
+    <div class="order-more"><button type="button" class="order-more-trigger" data-order-more aria-haspopup="dialog"><span aria-hidden="true">•••</span><span>${esc(t('More options'))}</span></button><div class="order-more-content" hidden>${root.OrderPhotos?.render(order)||''}</div></div>
+    <div class="order-tax-summary" data-order-totals="${id}" data-bill-table="${takeaway?'':esc(order.table_number||'')}" aria-live="polite"><div class="order-summary"><span>${esc(t('Total:'))}</span><strong>${root.CaptainMoney.html(Number(order.sales_total||0))}</strong></div><p class="order-tax-status">${esc(t('Loading...'))}</p></div>
+    ${editable?`<div class="order-secondary">${!takeaway?`<button type="button" data-floor-move-order="${id}"><i class="fas fa-exchange-alt" aria-hidden="true"></i> <span>${esc(t('Move table'))}</span></button>`:''}<button class="order-cancel" type="button" data-order-cancel="${id}"><i class="far fa-trash-alt" aria-hidden="true"></i> <span>${esc(t('Cancel order'))}</span></button></div>`:''}
    </article>`;
   }).join('')}</div><footer class="order-financial">${financialActions}</footer></div>`;
  }
@@ -109,6 +110,6 @@
   const split=workspace.querySelector('.order-financial [data-split-table]');
   if(split)workspace.querySelector('.order-more-content')?.prepend(split);
  }
- function mount(container){arrange(container);container.querySelectorAll('[data-order-totals]').forEach(node=>void loadTotals(node));}
+ function mount(container){arrange(container);root.I18N?.apply(container);container.querySelectorAll('[data-order-totals]').forEach(node=>void loadTotals(node));}
  root.CaptainOrderView={render,mount,arrange};
 })(window);
