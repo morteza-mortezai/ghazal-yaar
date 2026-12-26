@@ -17,6 +17,19 @@ const overrides = fs.existsSync(overridesPath)
 
 const wordMap = require('./fa-word-map.json');
 
+function replacementPattern(from) {
+  const escaped = from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // Word-boundary for ASCII tokens so "Add" does not match inside "address".
+  if (/^[A-Za-z][A-Za-z'-]*$/.test(from)) {
+    return new RegExp(`\\b${escaped}\\b`, 'gi');
+  }
+  return new RegExp(escaped, 'gi');
+}
+
+function isCorrupted(value) {
+  return /افزودنress|جفت‌سازیing|المتجر/.test(String(value || ''));
+}
+
 function gloss(text) {
   let out = applyGlossary(String(text));
   const pairs = Object.entries({ ...terminology, ...wordMap }).sort(
@@ -24,11 +37,7 @@ function gloss(text) {
   );
   for (const [from, to] of pairs) {
     if (!from || !to) continue;
-    const re = new RegExp(
-      from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
-      'gi',
-    );
-    out = out.replace(re, to);
+    out = out.replace(replacementPattern(from), to);
   }
   return out.replace(/\u064A/g, '\u06CC').replace(/\u0643/g, '\u06A9');
 }
@@ -43,7 +52,7 @@ function main() {
       continue;
     }
     const cur = fa[key];
-    if (!leaksEnglish(cur) && cur !== key) continue;
+    if (!leaksEnglish(cur) && cur !== key && !isCorrupted(cur)) continue;
     const swept = gloss(key);
     if (swept !== key && !leaksEnglish(swept)) {
       fa[key] = swept;
@@ -59,4 +68,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { gloss };
+module.exports = { gloss, replacementPattern, isCorrupted };

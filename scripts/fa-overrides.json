@@ -173,5 +173,22 @@
   "Let’s get you ready.": "بیایید آماده‌اش کنیم.",
   "Set up this phone": "راه‌اندازی این گوشی",
   "Sign in once": "یک‌بار وارد شوید",
-  "We’ll connect this phone to your shop, then help you sign in. You only need to set this up once.": "این گوشی را به فروشگاه وصل می‌کنیم، بعد کمکتان می‌کنیم وارد شوید. فقط یک‌بار لازم است."
+  "We’ll connect this phone to your shop, then help you sign in. You only need to set this up once.": "این گوشی را به فروشگاه وصل می‌کنیم، بعد کمکتان می‌کنیم وارد شوید. فقط یک‌بار لازم است.",
+  "Back": "بازگشت",
+  "Shop code or server address": "کد فروشگاه یا آدرس سرور",
+  "Shop code or address": "کد فروشگاه یا آدرس",
+  "Shop code or till address": "کد فروشگاه یا آدرس صندوق",
+  "Shop code, web address, or till address": "کد فروشگاه، آدرس وب یا آدرس صندوق",
+  "Shop address": "آدرس فروشگاه",
+  "Shop code \"demo\", a web address like shop.posnic.io, or the till on this Wi-Fi like 192.168.1.5.": "کد فروشگاه «demo»، آدرس وب مانند shop.posnic.io، یا صندوق روی این Wi-Fi مانند 192.168.1.5.",
+  "That is not a shop code or an address.": "این کد فروشگاه یا آدرس نیست.",
+  "That is not an address this app can use.": "این آدرسی نیست که این برنامه بتواند استفاده کند.",
+  "Type the address": "آدرس را وارد کنید",
+  "Pairing code": "کد جفت‌سازی",
+  "Shop Wi-Fi is fastest.": "Wi-Fi فروشگاه سریع‌ترین است.",
+  "Scan shop QR code": "اسکن QR فروشگاه",
+  "Sign in with your account": "ورود با حساب خود",
+  "Sign in with your password.": "با رمز عبور وارد شوید.",
+  "Select your till, then enter the manager’s pairing code.": "صندوق را انتخاب کنید، سپس کد جفت‌سازی مدیر را وارد کنید.",
+  "· Update required for pairing": "· برای جفت‌سازی به‌روزرسانی لازم است"
 }

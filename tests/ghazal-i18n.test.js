@@ -5,6 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { bundle } = require('../scripts/build-languages');
 const { applyGlossary } = require('../scripts/bootstrap-fa-locale');
+const { gloss } = require('../scripts/fa-sweep-glossary');
 
 const root = path.join(__dirname, '..');
 
@@ -128,6 +129,12 @@ test('fa catalog preserves interpolation and uses Persian letters', () => {
   assert.equal(applyGlossary('Arabic\u064Aeh'), 'Arabic\u06CCeh');
   assert.ok(!/\u064A|\u0643/.test(fa['Send to kitchen'] || ''), 'Persian ی/ک');
   assert.match(fa[', trying again in {0}s'] || '', /\{0\}/);
+});
+
+test('fa glossary sweep does not break "address" via "Add"', () => {
+  const swept = gloss('Shop code or server address');
+  assert.ok(!swept.includes('افزودنress'), swept);
+  assert.ok(!/\baddress\b/i.test(swept) || swept.includes('آدرس'), swept);
 });
 
 test('manifest registers Persian as RTL', () => {

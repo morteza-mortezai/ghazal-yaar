@@ -54,6 +54,12 @@ html[dir="rtl"] .setup-settings {
   margin-left: 0;
 }
 
+html[dir="rtl"] .connection-navigation .setup-back > span[aria-hidden="true"],
+html[dir="rtl"] #connection-orders > span[aria-hidden="true"] {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
 html[dir="rtl"] #captain-code-options input[type="checkbox"] {
   margin-inline-end: 6px;
   margin-right: 0;
