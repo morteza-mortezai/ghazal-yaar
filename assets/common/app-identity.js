@@ -12,5 +12,18 @@
     return DEV_LABEL;
   }
 
-  root.GHAZAL_APP = { NAME, BRAND, SUBTITLE, DEV_LABEL, versionLine };
+  const PERSIAN_ONLY = true;
+  const DEFAULT_LOCALE = 'fa';
+  const LOCALE_BCP47 = 'fa-IR';
+
+  root.GHAZAL_APP = {
+    NAME,
+    BRAND,
+    SUBTITLE,
+    DEV_LABEL,
+    PERSIAN_ONLY,
+    DEFAULT_LOCALE,
+    LOCALE_BCP47,
+    versionLine,
+  };
 })(window);

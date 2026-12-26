@@ -8,7 +8,7 @@ const english = require("../assets/common/locales/en.json");
 const { bundle } = require("../scripts/build-languages");
 const root = path.join(__dirname, "..");
 
-test("Captain ships 30 interface languages", () => {
+test("Captain ships 31 interface languages including Persian", () => {
   assert.deepEqual(
     manifest.map((l) => l.code).sort(),
     [
@@ -42,9 +42,10 @@ test("Captain ships 30 interface languages", () => {
       "tr",
       "vi",
       "ms",
+      "fa",
     ].sort(),
   );
-  for (const code of ["ar", "ur"])
+  for (const code of ["ar", "ur", "fa"])
     assert.equal(manifest.find((l) => l.code === code).dir, "rtl");
 });
 test("every language contains all messages and preserves substitutions", () => {

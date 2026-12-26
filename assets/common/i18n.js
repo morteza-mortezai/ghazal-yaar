@@ -4,6 +4,13 @@
   const packs = {}, patterns = {}, originals = new WeakMap(), attributes = new WeakMap();
   const ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
   const SKIP = 'script,style,noscript,textarea,[translate="no"],[data-i18n-ignore],[contenteditable="true"]';
+  const ghazal = () => root.GHAZAL_APP;
+  const persianOnly = () => !!ghazal()?.PERSIAN_ONLY;
+  const defaultLanguage = () =>
+    persianOnly() ? ghazal().DEFAULT_LOCALE || 'fa' : 'en';
+  const localeTag = code =>
+    code === 'fa' ? ghazal()?.LOCALE_BCP47 || 'fa-IR' : code;
+  const missingKeys = new Set();
   let current = 'en', watching = false, wording = null, wordingScope = '';
   const wordingKeys = { Takeaway: 'lang_takeaway', 'Take away': 'lang_take_away', 'Take Away': 'lang_take_away_2', Product: 'lang_product', Products: 'lang_products', 'Add product': 'lang_add_product' };
   function profileScope() { try { return [root.POSNIC?.server?.baseUrl || '', root.POSNIC?.session?.shopKey || '', localStorage.getItem('branch_id') || '', current].join('|'); } catch { return ''; } }
@@ -76,6 +83,11 @@
     if (source.includes(' · ')) return source.split(' · ').map(part => t(part)).join(' · ');
     const counted = source.match(/^(\d+(?:\.\d+)?)\s+(.+)$/);
     if (counted && words[counted[2]]) return counted[1] + ' ' + words[counted[2]];
+    if (persianOnly() && current === 'fa') {
+      missingKeys.add(source);
+      if (fallback != null) return fallback;
+      return '…';
+    }
     return fallback == null ? String(sentence ?? '') : fallback;
   }
   function format(sentence, values) {
@@ -119,7 +131,25 @@
     while ((text = walker.nextNode())) translateText(text);
     node.querySelectorAll(ATTRS.map(name => '[' + name + ']').join(',')).forEach(translateAttributes);
   }
-  function languages() { return root.CAPTAIN_LANGUAGES || [{code:'en',name:'English'}, {code:'ta',name:'தமிழ்'}]; }
+  function languages() {
+    const list = root.CAPTAIN_LANGUAGES || [{code:'en',name:'English'}, {code:'ta',name:'தமிழ்'}];
+    if (!persianOnly()) return list;
+    return list.filter(language => language.code === defaultLanguage());
+  }
+  function syncPersianOnlyUi() {
+    if (!persianOnly() || typeof document === 'undefined') return;
+    document.documentElement.dataset.ghazalPersianOnly = 'true';
+    document.querySelectorAll?.('[data-language-picker],#app-language,#setup-language').forEach(node => {
+      node.hidden = true;
+      node.setAttribute('aria-hidden', 'true');
+    });
+    document.querySelectorAll?.('a[href="#language"]').forEach(node => {
+      const row = node.closest('.me-row') || node;
+      row.hidden = true;
+    });
+    const languageSection = document.querySelector?.('[data-me-page="language"]');
+    if (languageSection) languageSection.hidden = true;
+  }
   function populate(select) {
     if (!select || select.dataset.languagesReady) return;
     select.dataset.languagesReady = 'true';
@@ -135,13 +165,21 @@
     select.value = current;
   }
   function use(code, options) {
-    current = code === 'en' || packs[code] ? code : 'en';
+    const fallbackCode = defaultLanguage();
+    current =
+      code === 'en' || packs[code]
+        ? code
+        : packs[fallbackCode]
+          ? fallbackCode
+          : 'en';
+    if (persianOnly() && current === 'en' && packs[fallbackCode]) current = fallbackCode;
     if (!options || options.remember !== false) {
       try { localStorage.setItem('posnic.language', current); } catch {}
     }
     if (typeof document !== 'undefined' && document.documentElement) {
-      document.documentElement.lang = current;
-      document.documentElement.dir = languages().find(language => language.code === current)?.dir || 'ltr';
+      document.documentElement.lang = localeTag(current);
+      document.documentElement.dir = languages().find(language => language.code === current)?.dir || (current === 'fa' ? 'rtl' : 'ltr');
+      syncPersianOnlyUi();
       apply(document.documentElement);
       document.querySelectorAll('[data-language-picker],#app-language,#me-language').forEach(select => {
         populate(select); select.value = current;
@@ -153,8 +191,12 @@
   }
   function start() {
     if (root.POSNIC_LANG_TA) { register('ta', root.POSNIC_LANG_TA); delete root.POSNIC_LANG_TA; }
-    let language = 'en';
-    try { language = localStorage.getItem('posnic.language') || 'en'; } catch {}
+    let language = defaultLanguage();
+    try {
+      const saved = localStorage.getItem('posnic.language');
+      if (saved && (saved === 'en' || packs[saved])) language = saved;
+      if (persianOnly()) language = defaultLanguage();
+    } catch {}
     use(language, {remember:false});
     document.querySelectorAll('[data-language-picker]').forEach(select => {
       populate(select);
@@ -175,7 +217,22 @@
       root[name] = (message, ...args) => original(t(message), ...args);
     }
   }
-  root.I18N = {register,t,format,use,start,apply,populate,languages,refreshWording,known:()=>['en', ...Object.keys(packs).filter(code=>code!=='en')],language:()=>current};
+  root.I18N = {
+    register,
+    t,
+    format,
+    use,
+    start,
+    apply,
+    populate,
+    languages,
+    refreshWording,
+    known: () => ['en', ...Object.keys(packs).filter(code => code !== 'en')],
+    language: () => current,
+    missingKeys: () => [...missingKeys],
+    defaultLanguage,
+    localeTag,
+  };
   if (typeof document !== 'undefined') {
     root.addEventListener('online', refreshWording);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshWording(); });

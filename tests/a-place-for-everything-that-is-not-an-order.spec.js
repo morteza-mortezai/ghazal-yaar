@@ -79,8 +79,7 @@ test('the hub leads to focused account, language and preference screens', async 
   await page.reload();
   await expect(page.locator('#me-copies')).toHaveValue('2');
   await page.locator('#me-back').click();
-  await page.locator('a[href="#language"]').click();
-  await expect(page.locator('#me-language option')).toHaveCount(30);
+  await expect(page.locator('a[href="#language"]')).toBeHidden();
   await page.goBack();
   await expect(page.locator('#me-server')).toBeVisible();
 });
@@ -93,7 +92,7 @@ test('and the build is readable without signing out', async ({ page }) => {
   await onTheFloor(page);
   await page.goto('/me.html');
 
-  await expect(page.locator('#me-version')).toContainText(/Captain/);
+  await expect(page.locator('#me-version')).toContainText(/ghazal yaar/i);
 });
 
 test('SIGNING OUT ENDS THE SESSION, not just the menu', async ({ page }) => {

@@ -26,8 +26,9 @@
 1. Add English key to `assets/common/locales/en.json` (sentence as key).
 2. Add Persian to `assets/common/locales/fa.json` (when created) — **same keys**.
 3. Run `npm run i18n:build` to regenerate `assets/common/languages.js`.
-4. Run `npm run check:translations`.
+4. Run `npm run check:translations` and `npm run check:fa`.
 5. In JS, prefer `I18N.t('English source')` or HTML text that matches catalog key exactly.
+6. For API errors in Ghazal builds, map `error.code` via `GhazalApiErrors.messageFor()` — do not rely on English `error.message` text.
 6. Mark shop-specific content `translate="no"`.
 
 ### Strict rules (Ghazal)
@@ -68,7 +69,7 @@
 
 | Change type | Minimum verification |
 |-------------|---------------------|
-| i18n | `check:translations`, `i18n:audit`, relevant language specs |
+| i18n | `check:translations`, `check:fa`, `i18n:audit`, `fa:gaps`, `tests/ghazal-i18n.test.js` |
 | RTL | `all-languages.spec.js` pattern for `fa` |
 | Payments | `captain-payments.spec.js`, `takeaway-billing.spec.js` |
 | Auth | `secure-access.test.js`, `login-csrf-recovery` |

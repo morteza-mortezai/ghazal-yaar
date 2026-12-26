@@ -178,5 +178,11 @@
     "name": "Bahasa Melayu",
     "dir": "ltr",
     "reviewed": false
+  },
+  {
+    "code": "fa",
+    "name": "فارسی",
+    "dir": "rtl",
+    "reviewed": false
   }
 ]

@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "npm run check:translations && npm run i18n:audit && npm run i18n:build && vite build && node scripts/check-web-package.js",
+    "build": "npm run check:translations && npm run check:fa && npm run i18n:audit && npm run i18n:build && vite build && node scripts/check-web-package.js",
     "test": "node --test tests/*.test.js",
     "check": "npm test && npx playwright test",
     "check:attribution": "node scripts/check-ai-attribution.js --all --commits",
@@ -28,6 +28,9 @@
     "build:ipa": "node build-ipa.js",
     "i18n:build": "node scripts/build-languages.js",
     "check:translations": "node scripts/check-translations.js",
+    "check:fa": "node scripts/check-fa-locale.js",
+    "fa:gaps": "node scripts/fa-gaps.js",
+    "i18n:bootstrap-fa": "node scripts/bootstrap-fa-locale.js",
     "i18n:audit": "node scripts/audit-translations.js"
   },
   "dependencies": {

@@ -4,6 +4,14 @@ All notable changes to the **ghazal yaar project documentation** are recorded he
 
 ## [Unreleased]
 
+### Added — 2026-12-26 (Phase 3: Persian localization infrastructure)
+
+- Persian locale `fa` (RTL) in `manifest.json`; full catalog `assets/common/locales/fa.json` (1311 keys).
+- Ghazal defaults: `GHAZAL_APP.DEFAULT_LOCALE` / `LOCALE_BCP47` (`fa-IR`), Persian-only UI (`PERSIAN_ONLY`), language picker hidden, missing-key fallback `…` (not English).
+- Tooling: `check:fa`, `fa:gaps`, `i18n:bootstrap-fa`, `scripts/fa-terminology.json`, placeholder repair scripts.
+- Tests: `tests/ghazal-i18n.test.js`; `all-languages.test.js` updated for 31 locales.
+- API error code reference: `assets/common/api-errors.js`, `assets/common/fa-api-errors.json`.
+
 ### Changed — 2026-12-26 (Phase 2: branding — ghazal yaar)
 
 Application identity rebranded from Captain/Posnic to **ghazal yaar** / **Ghazal POS** (English UI and i18n source keys).

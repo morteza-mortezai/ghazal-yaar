@@ -2,9 +2,10 @@
 
 ## Document status
 
-- **English source today:** `assets/common/locales/en.json` (**1311** string keys).
-- **No Persian locale** exists in `assets/common/locales/manifest.json` (30 languages; none `fa` / `fa-IR`).
-- This document defines **target behavior** for ghazal yaar and maps **existing mechanisms**.
+- **English source:** `assets/common/locales/en.json` (**1311** string keys — lookup keys are English sentences).
+- **Persian catalog:** `assets/common/locales/fa.json` (**1311** keys), registered in `manifest.json` as `"code": "fa"`, `"dir": "rtl"`, BCP‑47 tag **`fa-IR`** at runtime.
+- **Ghazal product mode:** `assets/common/app-identity.js` sets `GHAZAL_APP.PERSIAN_ONLY`, `DEFAULT_LOCALE: 'fa'`, `LOCALE_BCP47: 'fa-IR'`. `assets/common/i18n.js` applies defaults, hides language pickers, and never falls back to English for missing `fa` keys (shows `…` and records `I18N.missingKeys()`).
+- Phase **4** still needed for screen-by-screen hardcoded copy and linguistic review of the bulk-generated `fa.json`.
 
 ## Product language policy (ghazal yaar)
 
@@ -33,7 +34,9 @@
    - `MutationObserver` translates new DOM text nodes and attributes: `placeholder`, `title`, `aria-label`, `alt`
    - Wraps `alert`, `confirm`, `prompt`
 6. **Exclusions:** `translate="no"`, `[data-i18n-ignore]`, `SKIP` selectors in `i18n.js`
-7. **Checks:** `npm run check:translations`, `scripts/audit-translations.js`, Playwright `translation-completeness.spec.js`
+7. **Checks:** `npm run check:translations`, `npm run check:fa`, `npm run i18n:audit`, `npm run fa:gaps`, Playwright language specs
+8. **Terminology (approved):** `scripts/fa-terminology.json` — used by bootstrap/polish scripts; extend before editing large parts of `fa.json`
+9. **API errors (known codes):** `assets/common/api-errors.js` + reference JSON `assets/common/fa-api-errors.json` — map `error.code`; do not translate raw server message bodies
 
 ### Dynamic / server-driven wording
 
@@ -174,14 +177,41 @@ Restaurant and POS terms for ghazal yaar (draft for linguistic review):
 
 Expand during Phase 4 by diffing `en.json` thematically (errors, payments, permissions).
 
-## Persian-only migration strategy (recommended)
+## Persian-only migration (Phase 3 — implemented)
 
-1. Add `fa` or `fa-IR` to `manifest.json` with `"dir": "rtl"`, `"reviewed": false`.
-2. Create `fa.json` — duplicate structure of `en.json`; translate all keys.
-3. Change default language: `i18n.js` / Ghazal build flag — `localStorage` default `fa` for new installs.
-4. Remove or hide `#me-language` picker in Ghazal builds (keep code path if needed for dev).
-5. Update `scripts/translation-source-exclusions.json` for Ghazal brand strings.
-6. Run `npm run check:translations` — must pass with fa in catalog.
+| Step | Status |
+|------|--------|
+| `fa` in `manifest.json` (`rtl`, `reviewed: false`) | Done |
+| `fa.json` covers all `en.json` keys | Done (bootstrap + glossary polish; review in Phase 4) |
+| Default `fa` / `fa-IR` via `GHAZAL_APP` + `i18n.js` | Done |
+| Hide `#me-language`, `#setup-language`, `#language` nav | Done (`i18n.js` + `i18n.css`) |
+| Validation gates in `npm run build` | `check:translations`, `check:fa`, `i18n:audit` |
+
+### Adding or updating Persian copy
+
+1. Add the **English sentence** to `en.json` (if new UI).
+2. Add the Persian value to `fa.json` (same key).
+3. Prefer glossary terms from `scripts/fa-terminology.json`.
+4. Run `npm run i18n:build`, then `npm run check:translations && npm run check:fa && npm run i18n:audit`.
+5. In JS/HTML, use `I18N.t('English source')` or markup text that matches the catalog key.
+
+### Regenerating or backfilling `fa.json`
+
+| Command | Purpose |
+|---------|---------|
+| `npm run i18n:bootstrap-fa` | Machine-assist fill from MyMemory (`en\|fa`, `ar\|fa` fallback) |
+| `node scripts/fa-polish-identical.js` | Replace values still equal to English |
+| `node scripts/fa-fix-placeholders.js` | Restore `{0}` placeholders after edits |
+| `npm run fa:gaps` | Markup-only gap report (like `npm run tamil`) |
+
+## Dynamic API and server messages
+
+| Source | Handling |
+|--------|----------|
+| `ApiError.code` | Prefer `GhazalApiErrors.messageFor(error)` for Persian-only builds |
+| English `error.message` from server | Do not auto-translate; map codes in `fa-api-errors.json` |
+| `/settings/wording/bundle?locale=fa` | Supported via existing `refreshWording()` when branch is signed in |
+| Menu item names, table labels, prices | `translate="no"` — unchanged |
 
 ## Verification checklist
 

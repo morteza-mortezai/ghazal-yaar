@@ -43,19 +43,23 @@ Phases assume **documentation approval** before code changes. Tasks reference th
 
 ## Phase 3: Persian localization infrastructure
 
+**Status:** Complete (application code, 2026-12-26). Full linguistic review deferred to Phase 4.
+
 | Tasks | Affected areas |
 |-------|----------------|
-| Add `fa` or `fa-IR` to `manifest.json` (`dir: rtl`) | `assets/common/locales/` |
-| Create `fa.json` (1311 keys) | locales |
-| `npm run i18n:build` | `languages.js` |
-| Default language `fa` for Ghazal flavor (build flag or fork config) | `i18n.js` |
-| Hide/remove language picker | `me.html`, onboarding |
-| Persian font bundling | `design.css`, `vendor/` |
+| `fa` in `manifest.json` (`dir: rtl`) | `assets/common/locales/` |
+| `fa.json` (1311 keys) + `scripts/fa-terminology.json` | locales, scripts |
+| `GHAZAL_APP` default `fa` / `fa-IR`, no English fallback | `app-identity.js`, `i18n.js` |
+| Hide language picker | `i18n.js`, `i18n.css`, `index.html` script order |
+| Validation: `check:fa`, `fa:gaps`, `tests/ghazal-i18n.test.js` | `package.json`, tests |
+| API error code mapping (reference) | `api-errors.js`, `fa-api-errors.json` |
 
 **Dependencies:** Phase 2 for brand strings in catalog  
-**Risks:** Incomplete catalog shows English (tests catch)  
-**Acceptance:** `check:translations` passes; `fa` in manifest  
-**Testing:** `translation-completeness.spec.js`, `all-languages.spec.js` for `fa`  
+**Risks:** Bulk-generated `fa.json` needs human review; hardcoded JS templates still English until Phase 4  
+**Acceptance:** `check:translations` + `check:fa` + `i18n:audit` pass; default locale `fa`  
+**Testing:** `all-languages.test.js`, `ghazal-i18n.test.js`; Playwright me-language hidden  
+
+**Not in this phase:** Persian web font bundling (Phase 6/7), full RTL layout (Phase 5).
 
 ---
 

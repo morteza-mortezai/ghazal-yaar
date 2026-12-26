@@ -8,3 +8,9 @@ html[dir="rtl"] .ms-auto { margin-left:0 !important; margin-right:auto !importan
 html[dir="rtl"] .me-chevron, html[dir="rtl"] .fa-chevron-right, html[dir="rtl"] .fa-arrow-left { transform:scaleX(-1); }
 [translate="no"] { unicode-bidi:plaintext; }
 [data-language-picker], #app-language, #me-language { max-width:100%; }
+html[data-ghazal-persian-only] .setup-language,
+html[data-ghazal-persian-only] [data-language-picker],
+html[data-ghazal-persian-only] #app-language,
+html[data-ghazal-persian-only] #setup-language,
+html[data-ghazal-persian-only] a[href="#language"] { display:none !important; }
+html[data-ghazal-persian-only] [data-me-page="language"] { display:none !important; }

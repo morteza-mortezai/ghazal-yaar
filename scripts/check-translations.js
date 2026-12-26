@@ -17,6 +17,11 @@ for (const {code} of manifest) {
       continue;
     }
     if (fields(key) !== fields(value)) errors.push(`${code}: altered placeholders in ${key}`);
+    if (code === 'fa') {
+      if (/\u064A/.test(value) || /\u0643/.test(value)) {
+        errors.push(`${code}: Arabic ی/ک in ${key.slice(0, 50)}`);
+      }
+    }
   }
 }
 if (errors.length) { console.error(errors.join('\n')); process.exitCode=1; }
